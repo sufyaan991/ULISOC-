@@ -3,8 +3,6 @@ import { useEffect, useMemo, useState } from "react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { JummahSchedule } from "@/lib/jummah";
 import type { MonthRow, PrayerTimetable } from "@/lib/prayer-times";
-// DISABLED (Sufyan's API) — keep for comparison, do not delete
-// import LivePrayerTimes, { type PrayerTimes } from "@/components/live-prayer-times";
 
 type Choice = "early" | "late";
 type PrayerRoom = {
@@ -604,8 +602,6 @@ export function PrayerDashboard({
 }) {
   // DISABLED (Sufyan's hard-coded times) — fallback to the commented-out October table:
   // const timetable = scrapedTimetable ?? october2026Fallback;
-  // DISABLED (Sufyan's API) — keep for comparison, do not delete
-  // const [liveTimes, setLiveTimes] = useState<PrayerTimes | null>(null);
   const [now, setNow] = useState<Date | null>(null);
   const [choice, setChoice] = useState<Choice>("early");
   const [timetableOpen, setTimetableOpen] = useState(false);
@@ -670,25 +666,6 @@ export function PrayerDashboard({
   // Before the clock starts, show placeholders; after, a missing row means the data is unavailable.
   const unavailable = !timetable || (clock !== null && !row);
   const today = row ?? placeholderRow;
-  // DISABLED (Sufyan's API) — keep for comparison, do not delete
-  // const savedToday =
-  //   now && now.getFullYear() === 2026 && now.getMonth() === 9
-  //     ? october2026[now.getDate() - 1]
-  //     : october2026[0];
-  // const today: MonthRow = liveTimes
-  //   ? {
-  //       day: savedToday.day,
-  //       fajrEarly: liveTimes.fajr,
-  //       fajrLate: liveTimes.fajr,
-  //       sunrise: liveTimes.sunrise,
-  //       dhuhr: liveTimes.dhuhr,
-  //       asrEarly: liveTimes.asrEarly,
-  //       asrLate: liveTimes.asrLate,
-  //       maghrib: liveTimes.maghrib,
-  //       ishaEarly: liveTimes.isha,
-  //       ishaLate: liveTimes.isha,
-  //     }
-  //   : savedToday;
   const prayers = useMemo(
     () => [
       {
@@ -736,8 +713,6 @@ export function PrayerDashboard({
   const islamicDate = now ? formatHijriDate(now) : "";
   return (
     <div className="wrap">
-      {/* DISABLED (Sufyan's API) — keep for comparison, do not delete
-      <LivePrayerTimes onLoad={setLiveTimes} /> */}
       {fridayMode && <Jummah schedule={jummah} featured onShowRoom={showRoom} />}
       <section className="prayer-hero">
         <div>
