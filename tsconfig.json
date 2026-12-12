@@ -37,10 +37,6 @@
     "**/*.mts"
   ],
   "exclude": [
-    "node_modules",
-    "worker",
-    "examples",
-    "build",
-    "vite.config.ts"
+    "node_modules"
   ]
 }

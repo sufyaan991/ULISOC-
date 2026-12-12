@@ -71,7 +71,7 @@ export function WeekByWeek() {
       title: "Jumu’ah",
       body: "Two congregations on campus with talks before the khutbah. Space for sisters every week.",
       photo: {
-        src: "/events/jummah.jpg",
+        src: "/images/events/jummah.jpg",
         alt: "Brothers lined up for Jumu’ah prayer on campus",
         caption: "Jumu’ah on campus",
         landscape: true,
@@ -82,7 +82,7 @@ export function WeekByWeek() {
       when: "Weekly",
       title: "Roots",
       body: "Grounded, relaxed classes on the deen. Ask the questions you’ve always wanted to ask.",
-      photo: { src: "/events/roots.jpg", alt: "Roots Academy logo", caption: "Roots Academy", square: true },
+      photo: { src: "/images/events/roots.jpg", alt: "Roots Academy logo", caption: "Roots Academy", square: true },
     },
     {
       icon: Users,
@@ -90,7 +90,7 @@ export function WeekByWeek() {
       title: "Brothers’ events",
       body: "Sports, games nights and food. Come for the vibes, stay for the brotherhood.",
       photo: {
-        src: "/events/brothers-circle.jpg",
+        src: "/images/events/brothers-circle.jpg",
         alt: "Brothers sitting together in a circle at a ULISOC gathering",
         caption: "Brothers’ circle",
         landscape: true,
@@ -103,7 +103,7 @@ export function WeekByWeek() {
       title: "Sisters’ events",
       body: "Socials, circles and trips built by sisters, for sisters. A space to unwind and connect.",
       photo: {
-        src: "/events/sisters-henna.jpg",
+        src: "/images/events/sisters-henna.jpg",
         alt: "Sisters showing henna designs at a ULISOC charity henna stall",
         caption: "Henna for charity",
       },
@@ -114,7 +114,7 @@ export function WeekByWeek() {
       title: "Charity Week",
       body: "A week of challenges, bake sales and auctions raising thousands for children worldwide.",
       photo: {
-        src: "/events/charity-week-dinner.jpg",
+        src: "/images/events/charity-week-dinner.jpg",
         alt: "ULISOC members celebrating together at a Charity Week dinner",
         caption: "Charity Week dinner",
         focus: "50% 64%",
@@ -126,7 +126,7 @@ export function WeekByWeek() {
       title: "Free iftars",
       body: "Break your fast with hundreds of students. Nobody on campus should open their fast alone.",
       photo: {
-        src: "/events/iftar.jpg",
+        src: "/images/events/iftar.jpg",
         alt: "Students sitting together on the floor sharing iftar on campus",
         caption: "Iftar together",
       },

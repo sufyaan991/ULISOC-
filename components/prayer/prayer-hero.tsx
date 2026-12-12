@@ -4,7 +4,7 @@ import type { JummahSchedule } from "@/lib/jummah";
 import { formatFriday, londonToday, nextFriday, usualTimes } from "@/components/prayer/jummah-section";
 
 const heroPhoto = {
-  src: "/prayer/khutbah-sports-hall.jpg",
+  src: "/images/prayer/khutbah-sports-hall.jpg",
   alt: "Students listening to the Jumu'ah khutbah in the Charles Wilson sports hall",
   caption: "Jumu’ah khutbah · Sports hall",
 };

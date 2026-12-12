@@ -8,19 +8,19 @@ import { databaseFeaturesEnabled } from "@/lib/features";
 import { PodurVerification } from "./podur-verification";
 
 const offers = [
-  ["20% OFF", "Cali's Leicester", "Food", "Online only", "/calis.png", "155A Evington Rd, Leicester · LE2 1QJ"],
-  ["15% OFF", "La Maison Cafe", "Food & drink", "ISoc members only", "/la-maison-cafe.png", "43 Abbey St, Leicester · LE1 3TE"],
-  ["TBC", "Tribez Steak Grill", "Food", "", "/tribez-steak-grill.png", "60 London Rd, Leicester · LE2 0QD"],
-  ["TBC", "Chai Green", "Food", "", "/chai-green.png", "130 Evington Rd, Leicester · LE2 1HL"],
-  ["10% OFF", "Vivace", "Food", "", "/vivace.png", "99 Alum Rock Rd, Birmingham · B8 1ND"],
-  ["15% OFF", "Mango Twist", "Food", "", "/mango-twist.png", "2A Cank St, Leicester · LE1 5GW"],
-  ["10% OFF", "Karak Chai", "Food", "", "/karak-chai.png", "124C Green Ln Rd, Leicester · LE5 3TJ"],
-  ["15% OFF", "Rae's Cafe & Deli", "Food & drink", "ISoc members only", "/raes-cafe.png", "44 Cork St, Leicester • LE5 5AP"],
-  ["20% OFF", "Royal Oud", "Retail", "", "/royal-oud.png", "3 Clock Tower Mall, Leicester · LE1 3YA"],
-  ["20% OFF", "Maki & Ramen", "Food", "", "/maki-and-ramen.png", "Unit R22, 12 Highcross Ln, Bath House Ln, Leicester · LE1 4SA"],
-  ["20% OFF", "JusT", "Food", "", "/just.png", "117 Narborough Rd, Leicester · LE3 0PA"],
-  ["TBC", "Ma-Chaii", "Food", "", "/ma-chaii.png", "2 King St, Leicester · LE1 6RH"],
-  ["10% OFF", "PODUR", "Online", "", "/podur.png", "Online only · podur.co.uk"],
+  ["20% OFF", "Cali's Leicester", "Food", "Online only", "/images/perks/calis.png", "155A Evington Rd, Leicester · LE2 1QJ"],
+  ["15% OFF", "La Maison Cafe", "Food & drink", "ISoc members only", "/images/perks/la-maison-cafe.png", "43 Abbey St, Leicester · LE1 3TE"],
+  ["TBC", "Tribez Steak Grill", "Food", "", "/images/perks/tribez-steak-grill.png", "60 London Rd, Leicester · LE2 0QD"],
+  ["TBC", "Chai Green", "Food", "", "/images/perks/chai-green.png", "130 Evington Rd, Leicester · LE2 1HL"],
+  ["10% OFF", "Vivace", "Food", "", "/images/perks/vivace.png", "99 Alum Rock Rd, Birmingham · B8 1ND"],
+  ["15% OFF", "Mango Twist", "Food", "", "/images/perks/mango-twist.png", "2A Cank St, Leicester · LE1 5GW"],
+  ["10% OFF", "Karak Chai", "Food", "", "/images/perks/karak-chai.png", "124C Green Ln Rd, Leicester · LE5 3TJ"],
+  ["15% OFF", "Rae's Cafe & Deli", "Food & drink", "ISoc members only", "/images/perks/raes-cafe.png", "44 Cork St, Leicester • LE5 5AP"],
+  ["20% OFF", "Royal Oud", "Retail", "", "/images/perks/royal-oud.png", "3 Clock Tower Mall, Leicester · LE1 3YA"],
+  ["20% OFF", "Maki & Ramen", "Food", "", "/images/perks/maki-and-ramen.png", "Unit R22, 12 Highcross Ln, Bath House Ln, Leicester · LE1 4SA"],
+  ["20% OFF", "JusT", "Food", "", "/images/perks/just.png", "117 Narborough Rd, Leicester · LE3 0PA"],
+  ["TBC", "Ma-Chaii", "Food", "", "/images/perks/ma-chaii.png", "2 King St, Leicester · LE1 6RH"],
+  ["10% OFF", "PODUR", "Online", "", "/images/perks/podur.png", "Online only · podur.co.uk"],
 ];
 
 const placeDetails = {
@@ -464,7 +464,7 @@ export default function Perks() {
             <div className="pk-card" data-tilt data-spot aria-hidden="true">
               <span className="pk-card-holo" />
               <span className="pk-card-top">
-                <img src="/isoc-emblem.png" alt="" />
+                <img src="/images/brand/isoc-emblem.png" alt="" />
                 <span className="pk-card-brand">
                   <small>University of Leicester</small>
                   <b>ISLAMIC SOCIETY</b>
@@ -682,7 +682,7 @@ const perkStyles = String.raw`
 .pk-card-stage{display:flex;flex-direction:column;align-items:center;gap:30px;perspective:1200px}
 .pk-card{position:relative;isolation:isolate;overflow:hidden;width:min(440px,100%);aspect-ratio:1.586;padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:radial-gradient(120% 140% at 0% 0%,#d23a3a 0%,#b3222d 38%,#5c0f16 100%);border:1px solid #ffffff2e;box-shadow:0 40px 80px #000c,0 0 0 1px #00000080,inset 0 1px #ffffff40;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;animation:pk-float 6s ease-in-out infinite}
 @keyframes pk-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
-.pk-card:before{content:"";position:absolute;inset:0;z-index:-1;background:url(/assets/hero-banner.png) repeat-x 0 100%/520px auto;opacity:.12;mix-blend-mode:screen}
+.pk-card:before{content:"";position:absolute;inset:0;z-index:-1;background:url(/images/brand/hero-banner.png) repeat-x 0 100%/520px auto;opacity:.12;mix-blend-mode:screen}
 .pk-card-holo{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(300px circle at var(--mx,30%) var(--my,20%),#ffffff55,transparent 55%),linear-gradient(115deg,transparent 30%,#f6dfa840 45%,#9fe3ff30 52%,#ffb3e630 58%,transparent 70%);background-size:100% 100%,250% 100%;mix-blend-mode:overlay;animation:pk-holo 7s linear infinite}
 @keyframes pk-holo{0%{background-position:0 0,120% 0}100%{background-position:0 0,-130% 0}}
 .pk-card-top{display:flex;align-items:center;gap:12px}

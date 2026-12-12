@@ -1,17 +1,17 @@
 type Partner = { name: string; logo?: string; wide?: boolean; tall?: boolean };
 
 // Logos live in /public/partners. Partners without a logo yet show a wordmark;
-// add `logo: "/partners/<file>"` once we have theirs.
+// add `logo: "/images/partners/<file>"` once we have theirs.
 const partners: Partner[] = [
-  { name: "Islamic Relief", logo: "/partners/islamic-relief.svg", wide: true },
-  { name: "Al Buruj Press", logo: "/partners/al-buruj-press.svg", tall: true },
-  { name: "One Ummah", logo: "/partners/one-ummah.svg", tall: true },
-  { name: "Mercy Relief", logo: "/partners/mercy-relief.svg", wide: true },
-  { name: "Muslim Global Events", logo: "/partners/muslim-global-events.svg", wide: true, tall: true },
-  { name: "FOSIS", logo: "/partners/fosis.png", tall: true },
-  { name: "Simply Tajweed", logo: "/partners/simply-tajweed.svg" },
-  { name: "MyMadrassa Academy", logo: "/partners/mymadrassa.png", tall: true },
-  { name: "Roots Academy", logo: "/partners/roots-academy.jpg", tall: true },
+  { name: "Islamic Relief", logo: "/images/partners/islamic-relief.svg", wide: true },
+  { name: "Al Buruj Press", logo: "/images/partners/al-buruj-press.svg", tall: true },
+  { name: "One Ummah", logo: "/images/partners/one-ummah.svg", tall: true },
+  { name: "Mercy Relief", logo: "/images/partners/mercy-relief.svg", wide: true },
+  { name: "Muslim Global Events", logo: "/images/partners/muslim-global-events.svg", wide: true, tall: true },
+  { name: "FOSIS", logo: "/images/partners/fosis.png", tall: true },
+  { name: "Simply Tajweed", logo: "/images/partners/simply-tajweed.svg" },
+  { name: "MyMadrassa Academy", logo: "/images/partners/mymadrassa.png", tall: true },
+  { name: "Roots Academy", logo: "/images/partners/roots-academy.jpg", tall: true },
 ];
 
 function Tile({ p }: { p: Partner }) {

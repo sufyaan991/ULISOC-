@@ -51,7 +51,7 @@ export function JummahPoster({
         <div className="top-graphic-row">
           <img
             className="poster-logo"
-            src="/ulisoc-logo-red.png"
+            src="/images/brand/ulisoc-logo-red.png"
             alt=""
           />
 

@@ -8,7 +8,7 @@ export const homeStyles = String.raw`
 .home .hero{position:relative;isolation:isolate;min-height:min(calc(100svh - 82px),960px);display:flex;align-items:center;padding:64px 0 130px;overflow:hidden;border-bottom:1px solid var(--border)}
 .hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .hero-grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 70% 65% at 65% 40%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse 70% 65% at 65% 40%,#000 15%,transparent 75%);animation:grid-pan 24s linear infinite}
-.hero-callig{position:absolute;left:0;right:0;bottom:-40px;height:336px;background:url(/assets/hero-banner.png) repeat-x 0 0/1032px 336px;opacity:.075;translate:0 var(--py,0px);-webkit-mask-image:linear-gradient(to top,#000 20%,transparent);mask-image:linear-gradient(to top,#000 20%,transparent);animation:callig-drift 70s linear infinite}
+.hero-callig{position:absolute;left:0;right:0;bottom:-40px;height:336px;background:url(/images/brand/hero-banner.png) repeat-x 0 0/1032px 336px;opacity:.075;translate:0 var(--py,0px);-webkit-mask-image:linear-gradient(to top,#000 20%,transparent);mask-image:linear-gradient(to top,#000 20%,transparent);animation:callig-drift 70s linear infinite}
 .hero-glow{position:absolute;width:62vmax;height:62vmax;right:-18vmax;top:-24vmax;background:radial-gradient(closest-side,#b3222d5c,transparent);animation:glow-float 13s ease-in-out infinite alternate}
 .hero-glow:after{content:"";position:absolute;width:70%;height:70%;left:-70%;top:85%;background:radial-gradient(closest-side,#c9a96e1f,transparent);animation:glow-float 17s ease-in-out infinite alternate-reverse}
 .hero-spot{position:absolute;inset:0;background:radial-gradient(520px circle at var(--mx,70%) var(--my,35%),#b3222d26,transparent 55%);transition:background .2s}
@@ -84,7 +84,7 @@ export const homeStyles = String.raw`
 
 /* Next-prayer feature panel */
 .prayer-feature{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-height:460px;padding:34px;border:1px solid #b3222d;background:linear-gradient(150deg,#b3222d,#6d1018 68%,#3a0a0e);box-shadow:0 30px 70px #b3222d30}
-.feature-bg{position:absolute;inset:-20% -10%;z-index:-1;background:url(/assets/hero-banner.png) repeat 0 0/720px auto;opacity:.08;animation:callig-drift 90s linear infinite}
+.feature-bg{position:absolute;inset:-20% -10%;z-index:-1;background:url(/images/brand/hero-banner.png) repeat 0 0/720px auto;opacity:.08;animation:callig-drift 90s linear infinite}
 .prayer-feature:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(380px circle at var(--mx,80%) var(--my,20%),#ffffff1f,transparent 60%)}
 .feature-kicker{display:flex;align-items:center;gap:10px;margin:0;color:#fff;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
 .feature-kicker .pulse-dot{background:#fff}

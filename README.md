@@ -35,9 +35,3 @@ API routes. See DEPLOYMENT.md for setup steps.
 The original data may include encrypted records and hashed member emails. If
 preserving that data, obtain the original database export and encryption/HMAC
 secrets from its owner before migration.
-
-## Historical starter files
-
-`worker/`, `vite.config.ts`, `build/`, `examples/d1/`, `.openai/` and the Sites shell
-scripts came from the original Cloudflare/Vinext starter and are not used by the
-Vercel build. `app/chatgpt-auth.ts` is an unused legacy helper.

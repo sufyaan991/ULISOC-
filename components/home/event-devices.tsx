@@ -71,7 +71,7 @@ export function EventDevices() {
         <span className="ev-glare" aria-hidden="true"/>
         <div className="ev-stories">{events.map((e, k) => <span key={k === p ? `${e.src}-${i}` : e.src} className={k < p ? "done" : k === p ? (playing && visible ? "run" : "done") : ""} style={k === p ? {animationDuration: `${STEP}ms`} : undefined}/>)}</div>
         {events.map((e, k) => <Shot key={e.src} src={e.src} alt="" active={k === p}/>)}
-        <div className="ev-phone-cap"><img src="/isoc-emblem.png" alt=""/><span>ulisoc</span><em>{events[p].title}</em></div>
+        <div className="ev-phone-cap"><img src="/images/brand/isoc-emblem.png" alt=""/><span>ulisoc</span><em>{events[p].title}</em></div>
       </div>
     </div>
     </div>

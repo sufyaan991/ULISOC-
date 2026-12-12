@@ -12,8 +12,8 @@ export const metadata: Metadata = {
     statusBarStyle: "black-translucent",
   },
   icons: {
-    icon: "/ulisoc-favicon.png?v=2",
-    shortcut: "/ulisoc-favicon.png?v=2",
+    icon: "/images/brand/ulisoc-favicon.png?v=2",
+    shortcut: "/images/brand/ulisoc-favicon.png?v=2",
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 };

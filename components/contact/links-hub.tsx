@@ -95,7 +95,7 @@ export function LinksHub() {
         </Out>
         <Out href={INSTAGRAM_URL} className="bt bt-ig">
           <div className="bt-top"><span className="bt-ico"><FaInstagram aria-hidden/></span><ArrowUpRight className="bt-arr" aria-hidden/></div>
-          <div className="ig-grid" aria-hidden="true">{["/events/iftar.jpg", "/events/sisters-henna.jpg", "/events/brothers-circle.jpg"].map(src => <img key={src} src={src} alt="" loading="lazy"/>)}</div>
+          <div className="ig-grid" aria-hidden="true">{["/images/events/iftar.jpg", "/images/events/sisters-henna.jpg", "/images/events/brothers-circle.jpg"].map(src => <img key={src} src={src} alt="" loading="lazy"/>)}</div>
           <div className="bt-copy"><b className="display">@ulisoc</b><small>Events and announcements land here first.</small></div>
         </Out>
         <Out href={TIKTOK_URL} className="bt bt-tt"><div className="bt-top"><span className="bt-ico"><FaTiktok aria-hidden/></span><ArrowUpRight className="bt-arr" aria-hidden/></div><div className="bt-copy"><b className="display">TikTok</b><small>@ulisoc</small></div></Out>
@@ -117,7 +117,7 @@ export function LinksHub() {
       <div className="js-grid">
         <Out href={SU_MEMBERSHIP_URL} className="js-card js-mem">
           <div className="js-visual" aria-hidden="true">
-            <div className="mini-card"><span className="mc-holo"/><img src="/isoc-emblem.png" alt=""/><b className="display">ULISOC</b><small>MEMBER · 2026/27</small><i className="mc-chip"/></div>
+            <div className="mini-card"><span className="mc-holo"/><img src="/images/brand/isoc-emblem.png" alt=""/><b className="display">ULISOC</b><small>MEMBER · 2026/27</small><i className="mc-chip"/></div>
           </div>
           <div className="js-copy"><span className="js-tag"><UserPlus aria-hidden/>Membership</span><b className="display">BECOME A MEMBER</b><p>Sign up on the Students&apos; Union site. Your card unlocks discounts around Leicester.</p><span className="js-cta">Join now<ArrowUpRight aria-hidden/></span></div>
         </Out>

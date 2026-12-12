@@ -11,24 +11,24 @@ const venues = {
     detail: "Charles Wilson Building, University Road",
     sisters: "Space is available for sisters at the back of the sports hall.",
     maps: "https://www.google.com/maps/search/?api=1&query=Charles+Wilson+Building+University+of+Leicester",
-    photo: "/charles-wilson-building.png",
+    photo: "/images/campus/charles-wilson-building.png",
     credit: null,
     // Temporary walkthrough (same placeholder as the prayer room pop-up) until a real one is filmed.
-    video: { src: "/prayer-room-placeholder.mp4", poster: undefined },
+    video: { src: "/videos/prayer-room-placeholder.mp4", poster: undefined },
   },
   "studio-013": {
     name: "Percy Gee Building · Studio 0.13",
     detail: "Ground floor, SU Square (Atrium), behind Starbucks",
     sisters: "Sisters should use the Charles Wilson prayer room for Zuhr.",
     maps: "https://www.google.com/maps/search/?api=1&query=Percy+Gee+Building+University+of+Leicester",
-    photo: "/prayer/percy-gee-building.jpg",
+    photo: "/images/prayer/percy-gee-building.jpg",
     // CC BY-SA 2.0 requires the credit to stay with the photo.
     credit: {
       text: "Photo: Pierre Marshall, CC BY-SA 2.0",
       href: "https://commons.wikimedia.org/wiki/File:New_Percy_Gee_building_-_geograph.org.uk_-_6949940.jpg",
     },
     // Walkthrough from the SU atrium to Studio 0.13.
-    video: { src: "/prayer/percy-gee-directions.mp4", poster: "/prayer/percy-gee-directions-poster.jpg" },
+    video: { src: "/videos/percy-gee-directions.mp4", poster: "/images/prayer/percy-gee-directions-poster.jpg" },
   },
 } as const;
 type Venue = (typeof venues)[keyof typeof venues];
@@ -129,7 +129,7 @@ export function JummahSection({ schedule }: { schedule: JummahSchedule | null })
       </div>
 
       <div className="jm-banner" data-reveal>
-        <img src="/events/jummah.jpg" alt="Students praying Jumu’ah on campus" />
+        <img src="/images/events/jummah.jpg" alt="Students praying Jumu’ah on campus" />
         <span className="jm-banner-ar" lang="ar" aria-hidden="true">
           الجمعة
         </span>

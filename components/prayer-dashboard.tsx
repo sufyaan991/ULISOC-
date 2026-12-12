@@ -22,28 +22,28 @@ const prayerRooms: PrayerRoom[] = [
     name: "Charles Wilson",
     campus: "Main campus",
     maps: "https://www.google.com/maps/search/?api=1&query=Charles%20Wilson%20Building%2C%20University%20of%20Leicester",
-    image: "/charles-wilson-building.png",
+    image: "/images/campus/charles-wilson-building.png",
   },
   {
     id: "sir-bob-burgess",
     name: "Sir Bob Burgess",
     campus: "Main campus",
     maps: "https://www.google.com/maps/place/Sir+Bob+Burgess+Building/@52.6189849,-1.1313181,588m/data=!3m1!1e3!4m6!3m5!1s0x487761b83f98eb2b:0x27bd3de42f53a3ee!8m2!3d52.6189849!4d-1.1287431!16s%2Fg%2F11smfxrg22?entry=ttu&g_ep=EgoyMDI2MDgzMS4wIKXMDSoASAFQAw%3D%3D",
-    image: "/sir-bob-burgess-building.png",
+    image: "/images/campus/sir-bob-burgess-building.png",
   },
   {
     id: "maurice-shock",
     name: "Maurice Shock",
     campus: "Main campus",
     maps: "https://www.google.com/maps/place/University+of+Leicester+-+School+of+Biological+Sciences/@52.6236422,-1.1275003,588m/data=!3m2!1e3!4b1!4m6!3m5!1s0x487761253faf14f9:0x12b8c838407f32cc!8m2!3d52.6236422!4d-1.1249254!16s%2Fg%2F1thwzyp_?entry=ttu&g_ep=EgoyMDI2MDgzMS4wIKXMDSoASAFQAw%3D%3D",
-    image: "/maurice-shock-building.png",
+    image: "/images/campus/maurice-shock-building.png",
   },
   {
     id: "brookfield",
     name: "Brookfield Campus",
     campus: "Brookfield",
     maps: "https://www.google.com/maps/place/Brookfield/@52.6221412,-1.1239754,14.38z/data=!4m6!3m5!1s0x48776137d72d553b:0xa599cf351f6d051b!8m2!3d52.6206029!4d-1.1100511!16s%2Fg%2F11b6bkb7t2?entry=ttu&g_ep=EgoyMDI2MDgzMS4wIKXMDSoASAFQAw%3D%3D",
-    image: "/brookfield-campus.png",
+    image: "/images/campus/brookfield-campus.png",
   },
 ];
 const roomInformation: Record<
@@ -1484,7 +1484,7 @@ function PrayerRoomDetail({ room, onClose, closing }: { room: PrayerRoom; onClos
         </button>
         <div className="room-video">
           <video
-            src="/prayer-room-placeholder.mp4"
+            src="/videos/prayer-room-placeholder.mp4"
             title={`Sample walkthrough video for ${room.name} prayer room`}
             controls
             playsInline
@@ -1742,7 +1742,7 @@ function MonthlyTimetable({
             {title}
           </h2>
           <div className="monthly-brand" aria-label="University of Leicester Islamic Society">
-            <img src="/isoc-emblem.png" alt="" />
+            <img src="/images/brand/isoc-emblem.png" alt="" />
             <span>
               <small>UNIVERSITY OF LEICESTER</small>
               <strong>ISLAMIC SOCIETY</strong>

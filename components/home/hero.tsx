@@ -116,7 +116,7 @@ function ArchPortal() {
           <circle cx="250" cy="164" r="4" className="lantern-flame" />
         </g>
       </svg>
-      <img className="arch-emblem" src="/isoc-emblem.png" alt="" />
+      <img className="arch-emblem" src="/images/brand/isoc-emblem.png" alt="" />
     </div>
   );
 }
