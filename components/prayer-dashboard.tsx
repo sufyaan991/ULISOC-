@@ -1,8 +1,12 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import type { JummahSchedule } from "@/lib/jummah";
 import type { MonthRow, PrayerTimetable } from "@/lib/prayer-times";
+import { INSTAGRAM_URL } from "@/lib/links";
+import { homeStyles } from "@/components/home/home-styles";
+import { prayerStyles } from "@/components/prayer/prayer-styles";
+import { Moon, MoonStar, Sun, SunDim, Sunrise, Sunset, type LucideIcon } from "lucide-react";
 
 type Choice = "early" | "late";
 type PrayerRoom = {
@@ -50,8 +54,7 @@ const roomInformation: Record<
   }
 > = {
   "charles-wilson": {
-    summary:
-      "Access to the building and prayer facilities depends on the time of day and the university calendar.",
+    summary: "Access to the building and prayer facilities depends on the time of day and the university calendar.",
     facts: [
       {
         label: "Wudhu facilities",
@@ -71,8 +74,7 @@ const roomInformation: Record<
     ],
   },
   "sir-bob-burgess": {
-    summary:
-      "The prayer room requires card access, while the wudhu facilities can be entered without scanning an ID card.",
+    summary: "The prayer room requires card access, while the wudhu facilities can be entered without scanning an ID card.",
     facts: [
       {
         label: "Wudhu facilities",
@@ -84,19 +86,17 @@ const roomInformation: Record<
     ],
   },
   "maurice-shock": {
-    summary:
-      "Access arrangements for this prayer space have not yet been confirmed.",
+    summary: "The prayer room needs your student ID card to get in. There are no wudhu facilities, so make wudhu before you come.",
     facts: [
       { label: "Wudhu facilities", value: "Not available", tone: "no" },
-      { label: "Access information", value: "Not currently confirmed" },
+      { label: "Prayer room access", value: "ID card required" },
     ],
   },
   brookfield: {
-    summary:
-      "Access arrangements for this prayer space have not yet been confirmed.",
+    summary: "The prayer room needs your student ID card to get in. There are no wudhu facilities, so make wudhu before you come.",
     facts: [
       { label: "Wudhu facilities", value: "Not available", tone: "no" },
-      { label: "Access information", value: "Not currently confirmed" },
+      { label: "Prayer room access", value: "ID card required" },
     ],
   },
 };
@@ -534,8 +534,7 @@ function formatHijriDate(date: Date) {
     year: "numeric",
     timeZone: "Europe/London",
   }).formatToParts(date);
-  const part = (type: Intl.DateTimeFormatPartTypes) =>
-    parts.find((item) => item.type === type)?.value ?? "";
+  const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((item) => item.type === type)?.value ?? "";
   return `${part("day")} ${hijriMonths[Number(part("month")) - 1]} ${part("year")} AH`;
 }
 type LondonClock = {
@@ -558,17 +557,13 @@ function londonClock(now: Date): LondonClock {
     second: "numeric",
     hourCycle: "h23",
   }).formatToParts(now);
-  const value = (type: Intl.DateTimeFormatPartTypes) =>
-    parts.find((item) => item.type === type)?.value ?? "";
+  const value = (type: Intl.DateTimeFormatPartTypes) => parts.find((item) => item.type === type)?.value ?? "";
   return {
     year: Number(value("year")),
     month: Number(value("month")),
     day: Number(value("day")),
     weekday: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(value("weekday")),
-    seconds:
-      Number(value("hour")) * 3600 +
-      Number(value("minute")) * 60 +
-      Number(value("second")),
+    seconds: Number(value("hour")) * 3600 + Number(value("minute")) * 60 + Number(value("second")),
   };
 }
 const placeholderRow: MonthRow = {
@@ -583,22 +578,47 @@ const placeholderRow: MonthRow = {
   ishaEarly: "--:--",
   ishaLate: "--:--",
 };
-function countdown(clock: LondonClock | null, target: string, tomorrow = false) {
-  if (!clock || !/^\d{2}:\d{2}$/.test(target)) return "--h --m --s";
-  let total = mins(target) * 60 - clock.seconds;
-  if (tomorrow || total <= 0) total += 24 * 3600;
-  const hours = Math.floor(total / 3600);
-  const minutes = Math.floor((total % 3600) / 60);
-  const seconds = total % 60;
-  return `${hours}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+const prayerMeta: Record<string, { arabic: string; icon: LucideIcon }> = {
+  Fajr: { arabic: "الفجر", icon: MoonStar },
+  Sunrise: { arabic: "الشروق", icon: Sunrise },
+  Dhuhr: { arabic: "الظهر", icon: Sun },
+  Asr: { arabic: "العصر", icon: SunDim },
+  Maghrib: { arabic: "المغرب", icon: Sunset },
+  Isha: { arabic: "العشاء", icon: Moon },
+};
+// Key facts shown on each room card, taken from the room's details.
+function roomChips(id: string) {
+  const facts = roomInformation[id]?.facts ?? [];
+  const wudhu = facts.find((f) => f.label === "Wudhu facilities");
+  const chips: Array<{ label: string; tone?: "yes" | "no" }> = [];
+  if (wudhu) chips.push(wudhu.tone === "yes" ? { label: "Wudhu on site", tone: "yes" } : { label: "No wudhu", tone: "no" });
+  if (facts.some((f) => f.label === "Prayer room access" && /ID card required/.test(f.value))) chips.push({ label: "Student ID" });
+  else if (facts.some((f) => /not currently confirmed/i.test(f.value))) chips.push({ label: "Access TBC" });
+  return chips;
+}
+function untilShort(clock: LondonClock | null, target: string) {
+  if (!clock || !/^\d{2}:\d{2}$/.test(target)) return "soon";
+  let total = Math.ceil((mins(target) * 60 - clock.seconds) / 60);
+  if (total <= 0) total += 24 * 60;
+  const h = Math.floor(total / 60);
+  const m = total % 60;
+  return h ? `in ${h}h ${m}m` : `in ${m}m`;
 }
 
+// compact: home-page version (no "Where to pray" section; room link goes to the Prayer tab).
+// hero / jummah: server-rendered blocks the Prayer page slots in above and below today's times.
 export function PrayerDashboard({
-  jummah,
   timetable,
+  compact = false,
+  hero,
+  jummah,
+  after,
 }: {
-  jummah: JummahSchedule | null;
   timetable: PrayerTimetable | null;
+  compact?: boolean;
+  hero?: ReactNode;
+  jummah?: ReactNode;
+  after?: ReactNode;
 }) {
   // DISABLED (Sufyan's hard-coded times) — fallback to the commented-out October table:
   // const timetable = scrapedTimetable ?? october2026Fallback;
@@ -616,10 +636,6 @@ export function PrayerDashboard({
       setTimetableClosing(false);
     }, 220);
   };
-  const showRoom = (roomId: string) => {
-    const room = prayerRooms.find((item) => item.id === roomId);
-    if (room) setActiveRoom(room);
-  };
   const closeRoom = () => {
     if (roomClosing) return;
     setRoomClosing(true);
@@ -633,10 +649,21 @@ export function PrayerDashboard({
     const timer = setInterval(() => setNow(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
+  // Any link to #timetable (e.g. in the Prayer page hero) opens the monthly timetable.
+  useEffect(() => {
+    if (!timetable) return;
+    const onClick = (event: MouseEvent) => {
+      const link = (event.target as Element | null)?.closest?.('a[href="#timetable"]');
+      if (!link) return;
+      event.preventDefault();
+      setTimetableOpen(true);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [timetable]);
   useEffect(() => {
     if (!timetableOpen) return;
-    const onKey = (event: KeyboardEvent) =>
-      event.key === "Escape" && closeTimetable();
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && closeTimetable();
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
@@ -646,8 +673,7 @@ export function PrayerDashboard({
   }, [timetableOpen]);
   useEffect(() => {
     if (!activeRoom) return;
-    const onKey = (event: KeyboardEvent) =>
-      event.key === "Escape" && closeRoom();
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && closeRoom();
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
@@ -657,10 +683,7 @@ export function PrayerDashboard({
   }, [activeRoom]);
   const clock = now ? londonClock(now) : null;
   const row =
-    timetable &&
-    clock &&
-    clock.year === timetable.year &&
-    clock.month === timetable.month
+    timetable && clock && clock.year === timetable.year && clock.month === timetable.month
       ? (timetable.days[clock.day - 1] ?? null)
       : null;
   // Before the clock starts, show placeholders; after, a missing row means the data is unavailable.
@@ -692,17 +715,32 @@ export function PrayerDashboard({
   const nextIndex = prayers.findIndex((p) => mins(p.begins) > current);
   const active = nextIndex === -1 ? 0 : nextIndex;
   const tomorrow = nextIndex === -1;
-  const next = prayers[active];
-  const displayedTimes = [
-    prayers[0],
-    { name: "Sunrise", short: "Sunrise", begins: today.sunrise },
-    ...prayers.slice(1),
-  ];
+  const displayedTimes = [prayers[0], { name: "Sunrise", short: "Sunrise", begins: today.sunrise }, ...prayers.slice(1)];
   const activeDisplay = active === 0 ? 0 : active + 1;
-  const fridayMode = clock
-    ? clock.weekday === 5 ||
-      (clock.weekday === 4 && current >= mins(today.maghrib))
-    : false;
+  // Day timeline: nodes sit at the centre of each column; the fill tracks "now" between them.
+  const nowMinutes = clock ? clock.seconds / 60 : 0;
+  const nodeTimes = displayedTimes.map((p) => mins(p.begins));
+  const next = prayers[active];
+  // Share of the gap between the previous time and the next prayer that has already passed.
+  let windowProgress = 0;
+  if (clock && nodeTimes.every(Number.isFinite)) {
+    const target = mins(next.begins) + (tomorrow ? 1440 : 0);
+    const earlier = nodeTimes.filter((t) => t <= nowMinutes);
+    const prev = earlier.length ? earlier[earlier.length - 1] : nodeTimes[nodeTimes.length - 1] - 1440;
+    windowProgress = Math.min(1, Math.max(0, (nowMinutes - prev) / (target - prev)));
+  }
+  let progress = 0;
+  if (clock && nodeTimes.every(Number.isFinite)) {
+    const n = nodeTimes.length;
+    if (nowMinutes < nodeTimes[0]) progress = (nowMinutes / nodeTimes[0]) * (0.5 / n);
+    else if (nowMinutes >= nodeTimes[n - 1])
+      progress = (n - 0.5) / n + ((nowMinutes - nodeTimes[n - 1]) / (1440 - nodeTimes[n - 1])) * (0.5 / n);
+    else {
+      let k = 0;
+      while (k < n - 1 && nodeTimes[k + 1] <= nowMinutes) k++;
+      progress = (k + 0.5 + (nowMinutes - nodeTimes[k]) / (nodeTimes[k + 1] - nodeTimes[k])) / n;
+    }
+  }
   const date =
     now?.toLocaleDateString("en-GB", {
       weekday: "long",
@@ -712,152 +750,206 @@ export function PrayerDashboard({
     }) ?? "Today";
   const islamicDate = now ? formatHijriDate(now) : "";
   return (
-    <div className="wrap">
-      {fridayMode && <Jummah schedule={jummah} featured onShowRoom={showRoom} />}
-      <section className="prayer-hero">
-        <div>
-          <div className="date-lockup">
-            <p className="eyebrow">{date}</p>
-            {islamicDate && (
-              <p className="eyebrow islamic-date">{islamicDate}</p>
-            )}
+    <div className={compact ? "prayer-compact" : "home prayer-page"}>
+      {!compact && (
+        <style>
+          {homeStyles}
+          {prayerStyles}
+        </style>
+      )}
+      {hero}
+      {compact && (
+      <section className="wrap prayer-section" id={compact ? "prayer" : "today"} aria-labelledby="prayer-title">
+        <div className="prayer-head" data-reveal>
+          <div>
+            <div className="date-lockup">
+              <p className="eyebrow">{date}</p>
+              {islamicDate && <p className="eyebrow islamic-date">{islamicDate}</p>}
+            </div>
+            <h2 className="display section-title" id="prayer-title">
+              {compact ? (
+                <>
+                  PRAYER <span className="red">TIMES</span>
+                </>
+              ) : (
+                <>
+                  TODAY&apos;S <span className="red">TIMES</span>
+                </>
+              )}
+            </h2>
           </div>
-          <h1 className="display page-title">
-            PRAYER
-            <br />
-            <span className="red">TIMES</span>
-          </h1>
-          <div className="preferences">
-            <Preference label="Prayer time preference">
-              <Tabs
-                value={choice}
-                onValueChange={(v) => setChoice(v as Choice)}
-              >
-                <TabsList className="choice-list">
-                  <TabsTrigger value="early" className="choice">
-                    Early
-                  </TabsTrigger>
-                  <TabsTrigger value="late" className="choice">
-                    Late
-                  </TabsTrigger>
-                </TabsList>
-              </Tabs>
-            </Preference>
+          <div className="prayer-pref">
+            <span className="prayer-pref-label">Timing</span>
+            <Tabs value={choice} onValueChange={(v) => setChoice(v as Choice)}>
+              <TabsList className="choice-list">
+                <TabsTrigger value="early" className="choice">
+                  Early
+                </TabsTrigger>
+                <TabsTrigger value="late" className="choice">
+                  Late
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
           </div>
         </div>
         {unavailable ? (
-          <div className="countdown-card">
-            <span className="eyebrow">Prayer times</span>
-            <div className="target">
-              <span>
-                Prayer times are currently unavailable. Please visit our{" "}
-                <a className="unavailable-link" href="https://www.instagram.com/ulisoc/" target="_blank" rel="noopener noreferrer">
-                  Instagram
-                </a>{" "}
-                to download the timetables.
-              </span>
+          <>
+            <p className="prayer-unavailable" data-reveal>
+              Prayer times are currently unavailable. Please visit our{" "}
+              <a className="unavailable-link" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+                Instagram
+              </a>{" "}
+              to download the timetables.
+            </p>
+            <div className="prayer-links" data-reveal>
+              {timetable && (
+                <button className="feature-btn" type="button" onClick={() => setTimetableOpen(true)}>
+                  Monthly timetable <span aria-hidden="true">↗</span>
+                </button>
+              )}
+              <a className="feature-link" href={compact ? "/prayer" : "#rooms"}>
+                Find a prayer room <span aria-hidden="true">↓</span>
+              </a>
             </div>
-          </div>
+          </>
         ) : (
-          <div className="countdown-card">
-            <span className="eyebrow">
-              Time until {next.short}
-              {tomorrow ? " tomorrow" : ""}
-            </span>
-            <div className="countdown">
-              {countdown(clock, next.begins, tomorrow)}
+          <div className="prayer-layout">
+            <div className="prayer-feature" data-reveal data-spot>
+              <div className="feature-bg" aria-hidden="true" />
+              <p className="feature-kicker">
+                <span className="pulse-dot" aria-hidden="true" />
+                {tomorrow ? "Next prayer · tomorrow" : "Next prayer"}
+              </p>
+              <div className="feature-main">
+                <div className="feature-name">
+                  <h3 className="display">{next.short}</h3>
+                  <span className="feature-ar" lang="ar">
+                    {prayerMeta[next.short].arabic}
+                  </span>
+                </div>
+                <div className="feature-time">
+                  <strong className="display">{next.begins}</strong>
+                  <span>{untilShort(clock, next.begins)}</span>
+                </div>
+              </div>
+              <div className="feature-bar" aria-hidden="true">
+                <span style={{ width: `${(windowProgress * 100).toFixed(1)}%` }} />
+              </div>
+              <div className="feature-actions">
+                {compact ? (
+                  <Link className="feature-btn" href="/prayer">
+                    Find a prayer room <span aria-hidden="true">→</span>
+                  </Link>
+                ) : (
+                  <>
+                    {timetable && (
+                      <button className="feature-btn" type="button" onClick={() => setTimetableOpen(true)}>
+                        Monthly timetable <span aria-hidden="true">↗</span>
+                      </button>
+                    )}
+                    <a className="feature-link" href="#rooms">
+                      Find a prayer room <span aria-hidden="true">↓</span>
+                    </a>
+                  </>
+                )}
+              </div>
             </div>
-            <div className="target">
-              <span>{next.short} begins</span>
-              <strong>{next.begins}</strong>
-            </div>
+            <ol
+              className="prayer-list"
+              aria-label="Today's selected prayer times and sunrise"
+              style={{ "--progress": progress } as CSSProperties}
+              data-reveal
+            >
+              <span className="prayer-rail" aria-hidden="true">
+                <span />
+              </span>
+              {displayedTimes.map((p, i) => {
+                const meta = prayerMeta[p.short];
+                const Icon = meta.icon;
+                const isActive = i === activeDisplay;
+                const passed = !isActive && (tomorrow || nodeTimes[i] <= nowMinutes);
+                const state = isActive ? " active" : passed ? " passed" : p.short === "Sunrise" ? " sunrise" : "";
+                const status = isActive
+                  ? tomorrow
+                    ? "Next · tomorrow"
+                    : "Next"
+                  : passed
+                    ? p.short === "Sunrise"
+                      ? "Fajr ended"
+                      : "Passed"
+                    : p.short === "Sunrise"
+                      ? "Fajr ends"
+                      : "Upcoming";
+                return (
+                  <li className={`prayer-row${state}`} key={p.short}>
+                    <span className="row-node" aria-hidden="true" />
+                    <Icon aria-hidden="true" className="row-icon" />
+                    <span className="row-name">
+                      {p.short}
+                      <small>{status}</small>
+                    </span>
+                    <span className="row-ar" lang="ar">
+                      {meta.arabic}
+                    </span>
+                    <strong className="row-time">{p.begins}</strong>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
         )}
       </section>
-      {!unavailable && (
-        <section
-          className="prayer-strip"
-          aria-label="Today's selected prayer times and sunrise"
-        >
-          {displayedTimes.map((p, i) => (
-            <article
-              className={
-                i === activeDisplay
-                  ? "prayer-cell active"
-                  : p.short === "Sunrise"
-                    ? "prayer-cell sunrise"
-                    : "prayer-cell"
-              }
-              key={p.short}
-            >
-              <span>{p.short}</span>
-              <strong>{p.begins}</strong>
-            </article>
-          ))}
+      )}
+      {jummah}
+      {!compact && (
+        <section className="wrap info-grid" id="rooms" aria-labelledby="rooms-title">
+          <div className="rooms-intro" data-reveal>
+            <p className="eyebrow">On campus</p>
+            <h2 className="display section-title" id="rooms-title">
+              WHERE TO
+              <br />
+              <span className="red">PRAY</span>
+            </h2>
+            <p className="rooms-copy">
+              Four prayer spaces across campus. Tap a room for access details, wudhu facilities and directions.
+            </p>
+          </div>
+          <div className="room-grid">
+            {prayerRooms.map((room, index) => (
+              <button
+                className="room-card"
+                type="button"
+                key={room.id}
+                onClick={() => setActiveRoom(room)}
+                data-reveal
+                data-tilt
+                style={{ "--d": index } as CSSProperties}
+              >
+                {room.image && (
+                  <span className="room-photo" style={{ backgroundImage: `url(${room.image})` }} aria-hidden="true" />
+                )}
+                <span className="room-number">0{index + 1}</span>
+                <span className="room-campus">{room.campus}</span>
+                <strong>{room.name}</strong>
+                <span className="room-chips">
+                  {roomChips(room.id).map((chip) => (
+                    <span className={`room-chip${chip.tone ? ` is-${chip.tone}` : ""}`} key={chip.label}>
+                      {chip.label}
+                    </span>
+                  ))}
+                </span>
+                <span className="room-open">
+                  View room <b>↗</b>
+                </span>
+              </button>
+            ))}
+          </div>
         </section>
       )}
-      <div className="quick-actions">
-        {timetable && (
-          <button
-            className="action red-action"
-            type="button"
-            onClick={() => setTimetableOpen(true)}
-          >
-            View monthly timetable <span>↗</span>
-          </button>
-        )}
-        <a className="action" href="#rooms">
-          Find a prayer room <span>↗</span>
-        </a>
-      </div>
-      {!fridayMode && <Jummah schedule={jummah} onShowRoom={showRoom} />}
-      <section className="info-grid" id="rooms">
-        <div>
-          <p className="eyebrow">On campus</p>
-          <h2 className="display section-title">
-            WHERE TO
-            <br />
-            PRAY
-          </h2>
-        </div>
-        <div className="room-grid">
-          {prayerRooms.map((room, index) => (
-            <button
-              className="room-card"
-              type="button"
-              key={room.id}
-              onClick={() => setActiveRoom(room)}
-            >
-              {room.image && (
-                <span
-                  className="room-photo"
-                  style={{ backgroundImage: `url(${room.image})` }}
-                  aria-hidden="true"
-                />
-              )}
-              <span className="room-number">0{index + 1}</span>
-              <span className="room-campus">{room.campus}</span>
-              <strong>{room.name}</strong>
-              <span className="room-open">
-                View room <b>↗</b>
-              </span>
-            </button>
-          ))}
-        </div>
-      </section>
-      {activeRoom && (
-        <PrayerRoomDetail
-          room={activeRoom}
-          onClose={closeRoom}
-          closing={roomClosing}
-        />
-      )}{" "}
+      {!compact && after}
+      {activeRoom && <PrayerRoomDetail room={activeRoom} onClose={closeRoom} closing={roomClosing} />}
       {timetableOpen && timetable && (
-        <MonthlyTimetable
-          timetable={timetable}
-          onClose={closeTimetable}
-          closing={timetableClosing}
-        />
+        <MonthlyTimetable timetable={timetable} onClose={closeTimetable} closing={timetableClosing} />
       )}
       <style>{`
         .prayer-hero {
@@ -1376,15 +1468,7 @@ export function PrayerDashboard({
     </div>
   );
 }
-function PrayerRoomDetail({
-  room,
-  onClose,
-  closing,
-}: {
-  room: PrayerRoom;
-  onClose: () => void;
-  closing: boolean;
-}) {
+function PrayerRoomDetail({ room, onClose, closing }: { room: PrayerRoom; onClose: () => void; closing: boolean }) {
   const information = roomInformation[room.id];
   return (
     <div className={`room-backdrop${closing ? " closing" : ""}`} role="presentation" onMouseDown={onClose}>
@@ -1395,12 +1479,7 @@ function PrayerRoomDetail({
         aria-labelledby="room-detail-title"
         onMouseDown={(event) => event.stopPropagation()}
       >
-        <button
-          className="room-close"
-          type="button"
-          onClick={onClose}
-          aria-label="Close prayer room details"
-        >
+        <button className="room-close" type="button" onClick={onClose} aria-label="Close prayer room details">
           ×
         </button>
         <div className="room-video">
@@ -1421,27 +1500,14 @@ function PrayerRoomDetail({
             {information.facts.map((fact) => (
               <div className="room-fact" key={fact.label}>
                 <span>{fact.label}</span>
-                <strong
-                  className={
-                    fact.tone === "yes"
-                      ? "facility-yes"
-                      : fact.tone === "no"
-                        ? "facility-no"
-                        : undefined
-                  }
-                >
+                <strong className={fact.tone === "yes" ? "facility-yes" : fact.tone === "no" ? "facility-no" : undefined}>
                   {fact.value}
                 </strong>
               </div>
             ))}
           </div>
           {room.maps ? (
-            <a
-              className="room-map"
-              href={room.maps}
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a className="room-map" href={room.maps} target="_blank" rel="noreferrer">
               Open in Google Maps ↗
             </a>
           ) : (
@@ -1663,11 +1729,7 @@ function MonthlyTimetable({
     .toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" })
     .toUpperCase();
   return (
-    <div
-      className={`timetable-backdrop${closing ? " closing" : ""}`}
-      role="presentation"
-      onMouseDown={onClose}
-    >
+    <div className={`timetable-backdrop${closing ? " closing" : ""}`} role="presentation" onMouseDown={onClose}>
       <section
         className="monthly-sheet"
         role="dialog"
@@ -1679,10 +1741,7 @@ function MonthlyTimetable({
           <h2 id="monthly-title" className="display">
             {title}
           </h2>
-          <div
-            className="monthly-brand"
-            aria-label="University of Leicester Islamic Society"
-          >
+          <div className="monthly-brand" aria-label="University of Leicester Islamic Society">
             <img src="/isoc-emblem.png" alt="" />
             <span>
               <small>UNIVERSITY OF LEICESTER</small>
@@ -1690,12 +1749,7 @@ function MonthlyTimetable({
             </span>
           </div>
           <div className="monthly-actions">
-            <button
-              type="button"
-              className="close-timetable"
-              onClick={onClose}
-              aria-label="Close monthly timetable"
-            >
+            <button type="button" className="close-timetable" onClick={onClose} aria-label="Close monthly timetable">
               Close ×
             </button>
             <button type="button" onClick={() => window.print()}>
@@ -1754,8 +1808,7 @@ function MonthlyTimetable({
         </div>
         <footer className="monthly-note">
           <span>
-            Early / Late follows the preference used on the prayer page.
-            Times from Islamic Da&apos;wah Academy and Markaz Quba.
+            Early / Late follows the preference used on the prayer page. Times from Islamic Da&apos;wah Academy and Markaz Quba.
           </span>
           <strong>ulisoc.com</strong>
         </footer>
@@ -2008,173 +2061,13 @@ function MonthlyTimetable({
     </div>
   );
 }
-function Preference({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="preference">
-      <span className="preference-label">{label}</span>
-      {children}
-    </div>
-  );
-}
-function TimeRow({
-  label,
-  time,
-  selected = false,
-}: {
-  label: string;
-  time: string;
-  selected?: boolean;
-}) {
+function TimeRow({ label, time, selected = false }: { label: string; time: string; selected?: boolean }) {
   return (
     <div className="time-row">
       <span>{label}</span>
       {selected && <em className="selected">Selected</em>}
       <strong>{time}</strong>
     </div>
-  );
-}
-const jummahVenues = {
-  "sports-hall": {
-    name: "Charles Wilson Sports Hall",
-    // Opens this room in "Where to pray"; venues without one link to Google Maps.
-    room: "charles-wilson",
-    detail: "Charles Wilson Building, University Road",
-    sisters: "Space is available for sisters at the back of the sports hall.",
-    maps: "https://www.google.com/maps/search/?api=1&query=Charles+Wilson+Building+University+of+Leicester",
-  },
-  "studio-013": {
-    name: "Percy Gee Building · Studio 0.13",
-    detail: "Ground floor, SU Square (Atrium), behind Starbucks",
-    sisters: "Sisters should use the Charles Wilson prayer room for Zuhr.",
-    maps: "https://www.google.com/maps/search/?api=1&query=Percy+Gee+Building+University+of+Leicester",
-  },
-} as const satisfies Record<
-  string,
-  { name: string; detail: string; sisters: string; maps: string; room?: string }
->;
-function Jummah({
-  schedule,
-  featured = false,
-  onShowRoom,
-}: {
-  schedule: JummahSchedule | null;
-  featured?: boolean;
-  onShowRoom: (roomId: string) => void;
-}) {
-  const noCampus = schedule?.venue === "no-campus";
-  const venue =
-    schedule && !noCampus
-      ? (jummahVenues[schedule.venue as keyof typeof jummahVenues] as {
-          name: string;
-          detail: string;
-          sisters: string;
-          maps: string;
-          room?: string;
-        })
-      : null;
-  const friday = schedule
-    ? new Date(`${schedule.fridayDate}T12:00:00`).toLocaleDateString("en-GB", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-      })
-    : "This Friday";
-  return (
-    <section className={featured ? "jummah featured" : "jummah"}>
-      <div className="jummah-head">
-        <div>
-          <p
-            className="eyebrow"
-            style={featured ? { color: "white" } : undefined}
-          >
-            {friday}
-          </p>
-          <h2 className="display jummah-title">JUMU&apos;AH</h2>
-        </div>
-        <div className="jummah-place">
-          {noCampus ? (
-            <>
-              <p className="jummah-venue">No on-campus Jumu‘ah</p>
-              <p className="jummah-detail">
-                There is no Jumu‘ah prayer on campus during the university
-                holidays.
-              </p>
-            </>
-          ) : venue ? (
-            <>
-              <p className="jummah-venue">{venue.name}</p>
-              <p className="jummah-detail">{venue.detail}</p>
-              {venue.room ? (
-                <button
-                  className="directions"
-                  type="button"
-                  onClick={() => onShowRoom(venue.room!)}
-                >
-                  Get directions ↗
-                </button>
-              ) : (
-                <a
-                  className="directions"
-                  href={venue.maps}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Get directions ↗
-                </a>
-              )}
-            </>
-          ) : (
-            <p className="pending">
-              This week&apos;s venue and times will be published shortly.
-            </p>
-          )}
-        </div>
-      </div>
-      {schedule && !noCampus && <JummahTable schedule={schedule} />}
-      {schedule?.announcement && (
-        <p className="jummah-announcement">{schedule.announcement}</p>
-      )}
-    </section>
-  );
-}
-// Both Jumu‘ahs side by side so each stage lines up across the row.
-function JummahTable({ schedule }: { schedule: JummahSchedule }) {
-  const rows = [
-    { label: "Adhān", first: schedule.firstAdhan, second: schedule.secondAdhan },
-    ...(schedule.firstTalk
-      ? [{ label: "Talk", first: schedule.firstTalk, second: null, text: !/^\d{2}:\d{2}$/.test(schedule.firstTalk) }]
-      : []),
-    { label: "Khuṭbah", first: schedule.firstKhutbah, second: schedule.secondKhutbah },
-    { label: "Ṣalāh", first: schedule.firstSalah, second: schedule.secondSalah, salah: true },
-  ];
-  return (
-    <>
-      <table className="jummah-table">
-        <thead>
-          <tr>
-            <th scope="col"><span className="sr-only">Stage</span></th>
-            <th scope="col">1st Jumu‘ah</th>
-            <th scope="col">2nd Jumu‘ah</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.label} className={row.salah ? "salah-row" : undefined}>
-              <th scope="row">{row.label}</th>
-              <td className={row.text ? "text-cell" : undefined}>{row.first}</td>
-              <td className={row.text ? "text-cell" : undefined}>{row.second ?? "—"}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="jummah-note">Khuṭbah and ṣalāh times are approximate.</p>
-    </>
   );
 }
 function Location({ name, detail }: { name: string; detail: string }) {
