@@ -42,7 +42,7 @@ export function currentLondonMonth(now = new Date()) {
 
 async function fetchPage(url: string) {
   const response = await fetch(url, {
-    headers: { "user-agent": "ULISOC website prayer timetable (su-islamic@le.ac.uk)" },
+    headers: { "user-agent": "ULISOC website prayer timetable (ulisocsec@gmail.com)" },
     signal: AbortSignal.timeout(8000),
     next: { revalidate: REVALIDATE_SECONDS },
   });

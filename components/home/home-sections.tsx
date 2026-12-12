@@ -238,7 +238,7 @@ export function MemberPerks() {
         <ul>
           <li>Member prices on selected ISoc events</li>
           <li>
-            Exclusive <Link href="/discounts">student discounts</Link> at local spots
+            Exclusive <Link href="/perks">student discounts</Link> at local spots
           </li>
           <li>A vote at the AGM and a say in what we do</li>
           <li>The best community on campus, in sha Allah</li>
@@ -268,7 +268,7 @@ export function Faq() {
     },
     {
       q: "How do I get into the WhatsApp group chats?",
-      a: "Email su-islamic@le.ac.uk and the committee will send you the right link for brothers or sisters.",
+      a: "Email ulisocsec@gmail.com and the committee will send you the right link for brothers or sisters.",
     },
     {
       q: "Can I help run events or join the committee?",

@@ -7,10 +7,15 @@ export const INSTAGRAM_URL = "https://www.instagram.com/ulisoc/";
 export const TIKTOK_URL = "https://www.tiktok.com/@ulisoc";
 export const YOUTUBE_URL = "https://www.youtube.com/@ulisoc";
 export const FACEBOOK_URL = "https://www.facebook.com/ulisoc/";
-export const WHATSAPP_REQUEST_URL = "mailto:su-islamic@le.ac.uk?subject=Request%20for%20ULISOC%20WhatsApp%20link";
-export const EMAIL_URL = "mailto:su-islamic@le.ac.uk";
+export const WHATSAPP_REQUEST_URL = "mailto:ulisocsec@gmail.com?subject=Request%20for%20ULISOC%20WhatsApp%20link";
+export const EMAIL_URL = "mailto:ulisocsec@gmail.com";
 // Placeholder until the real mailing list signup exists: swap this for the Mailchimp (or similar) form URL.
-export const MAILING_LIST_URL = "mailto:su-islamic@le.ac.uk?subject=Add%20me%20to%20the%20ULISOC%20mailing%20list";
-export const PRAYER_FEEDBACK_URL = "mailto:su-islamic@le.ac.uk?subject=Prayer%20page%20correction";
+export const MAILING_LIST_URL = "mailto:ulisocsec@gmail.com?subject=Add%20me%20to%20the%20ULISOC%20mailing%20list";
+export const PRAYER_FEEDBACK_URL = "mailto:ulisocsec@gmail.com?subject=Prayer%20page%20correction";
 // Ramadan 2027 fundraising appeal (home page banner).
 export const RAMADAN_APPEAL_URL = "https://www.muslimgiving.org/Ramadan2027";
+
+// Google Forms for the Contact page. Leave empty until the forms exist:
+// the buttons fall back to a pre-filled email to the committee.
+export const GET_INVOLVED_FORM_URL = "";
+export const RAMADAN_VOLUNTEER_FORM_URL = "";

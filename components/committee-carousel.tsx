@@ -9,7 +9,8 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 
-const slides=Array.from({length:10},(_,index)=>`/committee/${index+1}.jpg`);
+// Order shown in the carousel. Add or remove a file name to change it.
+const slides=["1.jpg","2.jpg","3.jpg","rahimah-atif.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg"].map(f=>`/committee/${f}`);
 
 export function CommitteeCarousel(){
   const [api,setApi]=useState<CarouselApi>();
