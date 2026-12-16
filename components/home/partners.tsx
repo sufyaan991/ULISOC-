@@ -1,3 +1,5 @@
+import {partnerStyles} from "@/components/home/partner-styles";
+
 type Partner = { name: string; logo?: string; wide?: boolean; tall?: boolean };
 
 // Logos live in /public/partners. Partners without a logo yet show a wordmark;
@@ -35,6 +37,7 @@ function Row({ list, reverse }: { list: Partner[]; reverse?: boolean }) {
 export function Partners() {
   const shifted = [...partners.slice(3), ...partners.slice(0, 3)];
   return <section className="pt" aria-labelledby="pt-title">
+    <style>{partnerStyles}</style>
     <div className="wrap pt-head" data-reveal>
       <div>
         <p className="eyebrow">Partnerships &amp; collaborators</p>
