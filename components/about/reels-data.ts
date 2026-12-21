@@ -18,7 +18,7 @@ export const reelCategories: ReelCategory[] = ["Ramadan", "Knowledge", "Sisters"
 export const reels: Reel[] = [
   {slug: "ramadan-overview", title: "ULISOC Ramadan Overview", category: "Ramadan", blurb: "A month of daily iftars, taraweeh and a khatam to close it out.", duration: 90},
   {slug: "ramadan-day-in-the-life", title: "A Day in the Life in Ramadan", category: "Ramadan", blurb: "From Qur'an recitation to setting up iftar and the post-taraweeh halaqah.", duration: 66},
-  {slug: "roots-academy-talk", title: "Roots Academy Talk", category: "Knowledge", blurb: "A full lecture theatre, a talk and a Q&A after.", duration: 29},
+  {slug: "roots-academy-talk", title: "Evening with the Quran", category: "Knowledge", blurb: "A full lecture theatre, a talk and a Q&A after.", duration: 29},
   {slug: "charity-week-hike", title: "Charity Week Hike", category: "Charity", blurb: "Up at 4:30am, through the fog and over the summit to raise funds for children abroad.", duration: 72},
   {slug: "charity-dinner", title: "Charity Dinner", category: "Charity", blurb: "An evening of auctions and generosity in a grand hall.", duration: 36},
   {slug: "henna-chai-night", title: "Sisters' Henna & Chai Night", category: "Sisters", blurb: "A sisters' evening of henna, chai and good company.", duration: 101},
