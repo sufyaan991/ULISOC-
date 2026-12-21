@@ -1,11 +1,15 @@
 import {CommitteeCarousel} from "@/components/committee-carousel";
 import {SiteFrame} from "@/components/site-frame";
 import {aboutStyles} from "@/components/about/about-styles";
+import {reelStyles} from "@/components/about/reel-styles";
+import {ReelRoom} from "@/components/about/reel-room";
 
 const star = "M50 0 L61.8 21.5 L85.4 14.6 L78.5 38.2 L100 50 L78.5 61.8 L85.4 85.4 L61.8 78.5 L50 100 L38.2 78.5 L14.6 85.4 L21.5 61.8 L0 50 L21.5 38.2 L14.6 14.6 L38.2 21.5 Z";
 
 export default function About(){return <SiteFrame active="about" flush><div className="ab">
-  <style>{aboutStyles}</style>
+  <style>{aboutStyles+reelStyles}</style>
+
+  <ReelRoom/>
 
   <section className="cm" aria-labelledby="cm-title">
     <div className="cm-bg" aria-hidden="true">
