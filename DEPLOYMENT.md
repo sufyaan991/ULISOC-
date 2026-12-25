@@ -42,9 +42,10 @@ security enabled, so Supabase's public REST API cannot read the app's data.
 
 The database is used by the committee tools (the Jumu'ah editor and poster
 generator) and the committee login's lockout. The site has no memberships or
-member sign-in. The old membership tables (`members`, `discount_secrets`,
-`wallet_membership_passes`) are still in the database and schema but nothing
-uses them; dropping them would need a separate migration.
+member sign-in. Migration `0003_drop_member_tables` permanently deletes the old
+membership tables (`members`, `discount_secrets`, `wallet_membership_passes`)
+and any records in them, so export anything worth keeping before running it.
+It skips tables that have already been deleted.
 
 1. Create the Supabase project in the London (eu-west-2) region to match Vercel.
 2. Run the migrations from your machine with the session pooler or direct URL:
