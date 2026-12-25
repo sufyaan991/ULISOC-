@@ -1,56 +1,25 @@
 "use client";
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
-import { ArrowUpRight, BadgePercent, CreditCard, LockKeyhole, Smartphone, Store, UserPlus, Utensils } from "lucide-react";
-import { SU_MEMBERSHIP_URL } from "@/lib/links";
+import { ArrowUpRight, BadgePercent, Store, Utensils } from "lucide-react";
 import { SiteFrame } from "@/components/site-frame";
-import { databaseFeaturesEnabled } from "@/lib/features";
-import { PodurVerification } from "./podur-verification";
 
 const offers = [
-  ["20% OFF", "Cali's Leicester", "Food", "Online only", "/images/perks/calis.png", "155A Evington Rd, Leicester · LE2 1QJ"],
-  ["15% OFF", "La Maison Cafe", "Food & drink", "ISoc members only", "/images/perks/la-maison-cafe.png", "43 Abbey St, Leicester · LE1 3TE"],
+  ["15% OFF", "La Maison Cafe", "Food & drink", "", "/images/perks/la-maison-cafe.png", "43 Abbey St, Leicester · LE1 3TE"],
   ["TBC", "Tribez Steak Grill", "Food", "", "/images/perks/tribez-steak-grill.png", "60 London Rd, Leicester · LE2 0QD"],
   ["TBC", "Chai Green", "Food", "", "/images/perks/chai-green.png", "130 Evington Rd, Leicester · LE2 1HL"],
   ["10% OFF", "Vivace", "Food", "", "/images/perks/vivace.png", "99 Alum Rock Rd, Birmingham · B8 1ND"],
   ["15% OFF", "Mango Twist", "Food", "", "/images/perks/mango-twist.png", "2A Cank St, Leicester · LE1 5GW"],
   ["10% OFF", "Karak Chai", "Food", "", "/images/perks/karak-chai.png", "124C Green Ln Rd, Leicester · LE5 3TJ"],
-  ["15% OFF", "Rae's Cafe & Deli", "Food & drink", "ISoc members only", "/images/perks/raes-cafe.png", "44 Cork St, Leicester • LE5 5AP"],
+  ["15% OFF", "Rae's Cafe & Deli", "Food & drink", "", "/images/perks/raes-cafe.png", "44 Cork St, Leicester • LE5 5AP"],
   ["20% OFF", "Royal Oud", "Retail", "", "/images/perks/royal-oud.png", "3 Clock Tower Mall, Leicester · LE1 3YA"],
   ["20% OFF", "Maki & Ramen", "Food", "", "/images/perks/maki-and-ramen.png", "Unit R22, 12 Highcross Ln, Bath House Ln, Leicester · LE1 4SA"],
   ["20% OFF", "JusT", "Food", "", "/images/perks/just.png", "117 Narborough Rd, Leicester · LE3 0PA"],
   ["TBC", "Ma-Chaii", "Food", "", "/images/perks/ma-chaii.png", "2 King St, Leicester · LE1 6RH"],
-  ["10% OFF", "PODUR", "Online", "", "/images/perks/podur.png", "Online only · podur.co.uk"],
 ];
 
 const placeDetails = {
   0: {
-    saving: "20% OFF",
-    name: "Cali's Leicester",
-    description:
-      "Big burgers, loaded fries, crispy chicken, wings, wraps and shakes served from Cali's colourful Evington Road spot.",
-    offer:
-      "20% off online for verified ISoc members, available Monday–Thursday from 1 October 2026. There is no minimum spend and there are no exclusions. Confirm your listed member email to reveal the checkout code.",
-    hours: (
-      <>
-        Monday–Sunday
-        <br />
-        12:00–01:00
-      </>
-    ),
-    address: (
-      <>
-        155A Evington Rd, Leicester
-        <br />
-        LE2 1QJ
-      </>
-    ),
-    directions:
-      "https://www.google.com/maps/place/Calis+Leicester/@52.6255477,-1.1118625,17z/data=!3m1!4b1!4m6!3m5!1s0x487761efe4af6ddd:0xe02a25b43dbc96d5!8m2!3d52.6255477!4d-1.1092876!16s%2Fg%2F11ypgl24xn?entry=ttu&g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D",
-    website: "https://www.calis.uk/",
-    websiteLabel: "Order online ↗",
-  },
-  1: {
     saving: "15% OFF",
     name: "La Maison Cafe",
     description:
@@ -74,12 +43,12 @@ const placeDetails = {
     website: "https://www.lamaisoncafe.co.uk/leicester/",
     websiteLabel: "Visit website ↗",
   },
-  2: {
+  1: {
     saving: "TBC",
     name: "Tribez Steak Grill",
     description:
       "A lively London Road steakhouse built for serious cravings, serving flame-grilled steaks and generous comfort-food plates in a relaxed setting.",
-    offer: "The member discount and full redemption details are being finalised. Check back before visiting.",
+    offer: "The discount and full redemption details are being finalised. Check back before visiting.",
     hours: (
       <>
         Sun–Thu · 11:45–23:00
@@ -98,12 +67,12 @@ const placeDetails = {
     website: "https://www.instagram.com/tribezsteakgrill/",
     websiteLabel: "View Instagram ↗",
   },
-  3: {
+  2: {
     saving: "TBC",
     name: "Chai Green",
     description:
       "A colourful South Asian street-food spot serving loaded breakfasts, warming karak chai, signature curry bowls and burgers made for proper comfort-food cravings.",
-    offer: "The member discount and full redemption details are being finalised. Check back before visiting.",
+    offer: "The discount and full redemption details are being finalised. Check back before visiting.",
     hours: (
       <>
         Monday–Sunday
@@ -122,12 +91,12 @@ const placeDetails = {
     website: "https://chaigreen1823.com/",
     websiteLabel: "Visit website ↗",
   },
-  4: {
+  3: {
     saving: "10% OFF",
     name: "Vivace Cafe & Pizzeria",
     description:
       "An Italian-inspired halal café where stone-baked pizzas, fresh pasta, proper espresso and indulgent desserts meet a warm, lively atmosphere.",
-    offer: "10% off for members. Full redemption details are being finalised, so check back before visiting.",
+    offer: "10% off. Full redemption details are being finalised, so check back before visiting.",
     hours: (
       <>
         Monday–Sunday
@@ -146,12 +115,12 @@ const placeDetails = {
     website: "https://vivacecafeandpizzeria.co.uk/",
     websiteLabel: "Visit website ↗",
   },
-  5: {
+  4: {
     saving: "15% OFF",
     name: "Mango Twist",
     description:
       "A bright little tropical escape bringing South American flavours to Leicester through fresh fruit, loaded açaí bowls, vibrant smoothies and wildly addictive spicy-sweet mango creations.",
-    offer: "15% off for members. Full redemption details are being finalised, so check back before visiting.",
+    offer: "15% off. Full redemption details are being finalised, so check back before visiting.",
     hours: (
       <>
         Mon–Thu · 11:00–21:00
@@ -170,12 +139,12 @@ const placeDetails = {
     website: "https://mangotwists.com/",
     websiteLabel: "Visit website ↗",
   },
-  6: {
+  5: {
     saving: "10% OFF",
     name: "Karak Chaii",
     description:
       "A stylish home for proper South Asian comfort food, pairing richly brewed karak chaii with street-food favourites, loaded breakfasts and desserts worth staying for.",
-    offer: "10% off for members. Full redemption details are being finalised, so check back before visiting.",
+    offer: "10% off. Full redemption details are being finalised, so check back before visiting.",
     hours: (
       <>
         Monday–Sunday
@@ -194,7 +163,7 @@ const placeDetails = {
     website: "https://karakchaii.co.uk/",
     websiteLabel: "Visit website ↗",
   },
-  7: {
+  6: {
     saving: "15% OFF",
     name: "Rae's Cafe & Deli",
     description: "A welcoming independent café and deli serving fresh food and drinks in the heart of Leicester.",
@@ -223,12 +192,12 @@ const placeDetails = {
     website: "https://www.instagram.com/raescafeanddeli/",
     websiteLabel: "Visit Instagram ↗",
   },
-  8: {
+  7: {
     saving: "20% OFF",
     name: "Royal Oud",
     description:
       "A city-centre fragrance destination packed with rich Arabian ouds, contemporary perfumes, oils and gift-worthy scents that smell considerably more expensive than they need to.",
-    offer: "20% off for members. Full redemption details are being finalised, so check back before visiting.",
+    offer: "20% off. Full redemption details are being finalised, so check back before visiting.",
     hours: (
       <>
         Mon–Sat · 09:00–18:00
@@ -247,12 +216,12 @@ const placeDetails = {
     website: "https://royaloudleicester.com/",
     websiteLabel: "Visit website ↗",
   },
-  9: {
+  8: {
     saving: "20% OFF",
     name: "Maki & Ramen",
     description:
       "An award-winning Japanese spot bringing bold bowls of ramen, beautifully made sushi and comforting donburi to Highcross in a bright, modern setting.",
-    offer: "20% off for members. Full redemption details are being finalised, so check back before visiting.",
+    offer: "20% off. Full redemption details are being finalised, so check back before visiting.",
     hours: (
       <>
         Monday–Sunday
@@ -271,12 +240,12 @@ const placeDetails = {
     website: "https://www.makiramen.com/leicester-highcross/",
     websiteLabel: "Visit website ↗",
   },
-  10: {
+  9: {
     saving: "20% OFF",
     name: "JusT",
     description:
       "A late-opening Leicester café built for every kind of craving, from fresh doughnuts and desserts to hot drinks and easy comfort-food favourites.",
-    offer: "20% off for members. Full redemption details are being finalised, so check back before visiting.",
+    offer: "20% off. Full redemption details are being finalised, so check back before visiting.",
     hours: (
       <>
         Monday–Sunday
@@ -295,12 +264,12 @@ const placeDetails = {
     website: "https://www.instagram.com/jus.t_leicester/",
     websiteLabel: "View Instagram ↗",
   },
-  11: {
+  10: {
     saving: "TBC",
     name: "Ma-Chaii",
     description:
       "A beautifully considered matcha and chai bar serving precision-made drinks, playful flavour combinations and the kind of calm city-centre aesthetic that makes every cup camera-ready.",
-    offer: "The member discount and full redemption details are still being confirmed. Check back before visiting.",
+    offer: "The discount and full redemption details are still being confirmed. Check back before visiting.",
     hours: (
       <>
         Monday–Sunday
@@ -319,42 +288,15 @@ const placeDetails = {
     website: "https://www.instagram.com/drink.machaii/",
     websiteLabel: "View Instagram ↗",
   },
-  12: {
-    saving: "10% OFF",
-    name: "PODUR Abaya",
-    description:
-      "An online abaya label pairing modest silhouettes with clean, contemporary detailing for polished everyday and occasion dressing.",
-    offer: "10% off online for verified ISoc members. Confirm your listed member email to reveal the private checkout code.",
-    hours: (
-      <>
-        Online store
-        <br />
-        Open 24 hours
-      </>
-    ),
-    address: (
-      <>
-        Online only
-        <br />
-        podur.co.uk
-      </>
-    ),
-    directions: "https://www.podur.co.uk/",
-    website: "https://www.podur.co.uk/",
-    websiteLabel: "Shop PODUR ↗",
-  },
 } as const;
 
 type DetailIndex = keyof typeof placeDetails;
 type Filter = "all" | "eat" | "shop";
 
-// Members-only codes are revealed inside the pop-up after email verification.
-const codeLocked = new Set<number>([12]);
 const percentOf = (saving: string) => Number(saving.match(/\d+/)?.[0] ?? 0);
 const groupOf = (category: string): Exclude<Filter, "all"> => (category.startsWith("Food") ? "eat" : "shop");
 
-// Hidden: closed partners and offers that aren't confirmed yet ("TBC"). Their data stays above in case they return.
-const hiddenPartners = new Set(["Cali's Leicester"]);
+// Hidden: offers that aren't confirmed yet ("TBC"). Their data stays above for when they are.
 
 const perks = offers
   .map(([saving, name, category, note, image, address], index) => ({
@@ -369,20 +311,13 @@ const perks = offers
     area: address.split(/ · | • /)[1] ?? "",
     city: address.startsWith("Online") ? "Online" : address.includes("Birmingham") ? "Birmingham" : "Leicester",
     group: groupOf(category),
-    locked: codeLocked.has(index),
   }))
-  .filter((p) => p.percent > 0 && !hiddenPartners.has(p.name));
+  .filter((p) => p.percent > 0);
 
 const filters: Array<{ id: Filter; label: string; icon: typeof Utensils }> = [
   { id: "all", label: "All perks", icon: BadgePercent },
   { id: "eat", label: "Eat & drink", icon: Utensils },
   { id: "shop", label: "Shop", icon: Store },
-];
-
-const steps = [
-  { icon: UserPlus, title: "Join ULISOC", body: "Become a member through our Leicester SU society page." },
-  { icon: Smartphone, title: "Get your digital card", body: "Verify your email and add your ULISOC card to Google Wallet." },
-  { icon: CreditCard, title: "Show it, save", body: "Flash your card at the counter, or unlock the code for online perks." },
 ];
 
 export default function Perks() {
@@ -432,91 +367,34 @@ export default function Perks() {
         <section className="pk-hero">
           <div className="pk-hero-copy">
             <p className="eyebrow" data-reveal>
-              Members only
+              Student perks
             </p>
             <h1 className="display pk-title">
               <span className="pk-line" style={{ "--d": 0 } as CSSProperties}>
-                <span>YOUR CARD.</span>
+                <span>YOUR PERKS.</span>
               </span>
               <span className="pk-line" style={{ "--d": 1 } as CSSProperties}>
                 <span className="red">YOUR CITY.</span>
               </span>
             </h1>
             <p className="pk-lede" data-reveal>
-              Your ULISOC membership saves you money at {perks.length} spots, from late-night burgers to proper karak and oud.
-              Flash your card, unlock the code, keep the change.
+              Save money at {perks.length} spots, from late-night burgers to proper karak and oud.
             </p>
-            <dl className="pk-stats" data-reveal>
-              <div>
-                <dt>Up to</dt>
-                <dd className="display">
-                  {best}%<small>off</small>
-                </dd>
-              </div>
-              <div>
-                <dt>Partners</dt>
-                <dd className="display">{perks.length}</dd>
-              </div>
-            </dl>
           </div>
 
-          <div className="pk-card-stage">
-            <div className="pk-card" data-tilt data-spot aria-hidden="true">
-              <span className="pk-card-holo" />
-              <span className="pk-card-top">
-                <img src="/images/brand/isoc-emblem.png" alt="" />
-                <span className="pk-card-brand">
-                  <small>University of Leicester</small>
-                  <b>ISLAMIC SOCIETY</b>
-                </span>
-              </span>
-              <span className="pk-chip" />
-              <span className="pk-card-bottom">
-                <span>
-                  <small>Member</small>
-                  <b className="display">YOU, HOPEFULLY</b>
-                </span>
-                <span>
-                  <small>Valid</small>
-                  <b className="display">2026/27</b>
-                </span>
-              </span>
+          <dl className="pk-stats" data-reveal>
+            <div>
+              <dt>Up to</dt>
+              <dd className="display">
+                {best}%<small>off</small>
+              </dd>
             </div>
-            <div className="pk-wallet" data-reveal>
-              {databaseFeaturesEnabled ? (
-                <>
-                  <a className="pk-wallet-btn" href="/membership">
-                    Get your digital card <ArrowUpRight aria-hidden="true" />
-                  </a>
-                  <small>Google Wallet available · Apple Wallet coming soon</small>
-                </>
-              ) : (
-                <>
-                  <a className="pk-wallet-btn" href="/membership">
-                    Membership service status <ArrowUpRight aria-hidden="true" />
-                  </a>
-                  <small>Digital membership temporarily unavailable</small>
-                </>
-              )}
-              <a className="pk-join" href={SU_MEMBERSHIP_URL} target="_blank" rel="noopener noreferrer">
-                Not a member yet? Join on the SU site →
-              </a>
+            <div>
+              <dt>Partners</dt>
+              <dd className="display">{perks.length}</dd>
             </div>
-          </div>
+          </dl>
         </section>
-
-        <ol className="pk-steps" aria-label="How it works">
-          {steps.map(({ icon: Icon, title, body }, i) => (
-            <li key={title} data-reveal style={{ "--d": i } as CSSProperties}>
-              <span className="pk-step-num display">0{i + 1}</span>
-              <Icon aria-hidden="true" className="pk-step-icon" />
-              <span>
-                <b>{title}</b>
-                <small>{body}</small>
-              </span>
-            </li>
-          ))}
-        </ol>
 
         <div className="pk-bar" data-reveal>
           <h2 className="display pk-bar-title">
@@ -566,7 +444,7 @@ export default function Perks() {
               <div className="pk-perf" aria-hidden="true" />
               <div className="pk-body">
                 <div
-                  className={`pk-img${p.name === "PODUR" ? " is-logo" : ""}`}
+                  className="pk-img"
                   style={{
                     backgroundImage: `url(${p.image})`,
                     backgroundPosition:
@@ -576,11 +454,6 @@ export default function Perks() {
                 <div className="pk-tags">
                   <span>{p.category}</span>
                   {p.city !== "Leicester" && <span className="pk-tag-gold">{p.city}</span>}
-                  {p.locked && (
-                    <span className="pk-tag-lock">
-                      <LockKeyhole aria-hidden="true" /> Code inside
-                    </span>
-                  )}
                 </div>
                 <h3>{p.name}</h3>
                 <p className="pk-addr">
@@ -616,7 +489,7 @@ export default function Perks() {
             }}
           >
             <section
-              className={`place-modal${activeDetail !== 12 ? " no-map" : ""}`}
+              className="place-modal no-map"
               role="dialog"
               aria-modal="true"
               aria-labelledby="place-detail-title"
@@ -625,7 +498,7 @@ export default function Perks() {
                 ×
               </button>
               <div className="detail-panel">
-                <div className="detail-kicker">Member perk</div>
+                <div className="detail-kicker">ULISOC perk</div>
                 <div className="display detail-saving">{detail.saving}</div>
                 <h2 id="place-detail-title">{detail.name}</h2>
                 <p className="description">{detail.description}</p>
@@ -652,7 +525,6 @@ export default function Perks() {
                   </a>
                 </div>
               </div>
-              {activeDetail === 12 ? <PodurVerification /> : null}
             </section>
           </div>
         )}
@@ -665,55 +537,19 @@ export default function Perks() {
 const perkStyles = String.raw`
 .pk{--ease:cubic-bezier(.16,1,.3,1)}
 /* Hero */
-.pk-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;padding:10px 0 70px}
+.pk-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px 60px;align-items:end;padding:10px 0 70px;border-bottom:1px solid var(--border)}
 .pk-title{margin:16px 0 0;font-size:clamp(72px,10vw,150px);line-height:.84}
 .pk-line{display:block;overflow:hidden;padding-bottom:.04em}
 .pk-line>span{display:block;animation:pk-rise 1.1s var(--ease) both;animation-delay:calc(.12s + var(--d,0) * .12s)}
 @keyframes pk-rise{from{transform:translateY(105%)}to{transform:none}}
 .pk-lede{max-width:470px;margin:26px 0 0;color:#bdb4b0;font-size:17px;line-height:1.65}
-.pk-stats{display:flex;gap:0;margin:36px 0 0;border:1px solid var(--border);width:max-content;max-width:100%}
+.pk-stats{display:flex;gap:0;margin:0;border:1px solid var(--border);width:max-content;max-width:100%}
 .pk-stats div{padding:16px 24px;border-right:1px solid var(--border)}
 .pk-stats div:last-child{border-right:0}
 .pk-stats dt{color:#8c8480;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
 .pk-stats dd{margin:6px 0 0;font-size:46px;line-height:.9;color:#fff}
 .pk-stats dd small{margin-left:4px;font-size:.42em;color:#ef4b3f}
 
-/* 3D member card */
-.pk-card-stage{display:flex;flex-direction:column;align-items:center;gap:30px;perspective:1200px}
-.pk-card{position:relative;isolation:isolate;overflow:hidden;width:min(440px,100%);aspect-ratio:1.586;padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:radial-gradient(120% 140% at 0% 0%,#d23a3a 0%,#b3222d 38%,#5c0f16 100%);border:1px solid #ffffff2e;box-shadow:0 40px 80px #000c,0 0 0 1px #00000080,inset 0 1px #ffffff40;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;animation:pk-float 6s ease-in-out infinite}
-@keyframes pk-float{0%,100%{translate:0 0}50%{translate:0 -10px}}
-.pk-card:before{content:"";position:absolute;inset:0;z-index:-1;background:url(/images/brand/hero-banner.png) repeat-x 0 100%/520px auto;opacity:.12;mix-blend-mode:screen}
-.pk-card-holo{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(300px circle at var(--mx,30%) var(--my,20%),#ffffff55,transparent 55%),linear-gradient(115deg,transparent 30%,#f6dfa840 45%,#9fe3ff30 52%,#ffb3e630 58%,transparent 70%);background-size:100% 100%,250% 100%;mix-blend-mode:overlay;animation:pk-holo 7s linear infinite}
-@keyframes pk-holo{0%{background-position:0 0,120% 0}100%{background-position:0 0,-130% 0}}
-.pk-card-top{display:flex;align-items:center;gap:12px}
-.pk-card-top img{width:54px;height:42px;object-fit:contain;filter:brightness(0) invert(1)}
-.pk-card-brand{display:flex;flex-direction:column;line-height:1}
-.pk-card-brand small{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
-.pk-card-brand b{margin-top:4px;font:400 22px/1 var(--font-display);letter-spacing:.03em}
-.pk-chip{width:48px;height:36px;border-radius:6px;background:linear-gradient(135deg,#f6dfa8,#b08a4a 60%,#e8c983);box-shadow:inset 0 0 0 1px #0000004d;position:relative}
-.pk-chip:after{content:"";position:absolute;inset:8px 10px;border:1px solid #0000004d;border-radius:3px}
-.pk-card-bottom{display:flex;justify-content:space-between;align-items:flex-end}
-.pk-card-bottom>span{display:flex;flex-direction:column;gap:4px}
-.pk-card-bottom small{font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
-.pk-card-bottom b{font-size:24px;font-weight:400;letter-spacing:.04em}
-.pk-wallet{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-.pk-wallet-btn{display:inline-flex;align-items:center;gap:12px;padding:16px 22px;background:#f3efec;color:#0a0909;font:800 12px/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;transition:background-color .3s ease,color .3s ease}
-.pk-wallet-btn svg{width:16px;height:16px;transition:transform .4s var(--ease)}
-.pk-wallet-btn:hover{background:#b3222d;color:#fff}
-.pk-wallet-btn:hover svg{transform:translate(3px,-3px)}
-.pk-wallet small{color:#8c8480;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
-.pk-join{color:#e6c98f;font-size:13px;font-weight:700;border-bottom:1px solid #c9a96e66}
-.pk-join:hover{color:#fff;border-color:#fff}
-
-/* How it works */
-.pk-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border)}
-.pk-steps li{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:start;padding:24px;border-right:1px solid var(--border)}
-.pk-steps li:last-child{border-right:0}
-.pk-steps li:not(:last-child):after{content:"";position:absolute;right:-9px;top:50%;z-index:2;width:16px;height:16px;border-top:1px solid #6b2a2e;border-right:1px solid #6b2a2e;background:#0a0909;transform:translateY(-50%) rotate(45deg)}
-.pk-step-num{position:absolute;right:12px;top:-8px;font-size:84px;line-height:1;color:transparent;-webkit-text-stroke:1px #f3efec14}
-.pk-step-icon{width:26px;height:26px;color:#ef4b3f;margin-top:2px}
-.pk-steps b{display:block;font-size:17px}
-.pk-steps small{display:block;margin-top:6px;color:#9c9490;font-size:14px;line-height:1.55}
 
 /* Filter bar */
 .pk-bar{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap;margin:90px 0 26px}
@@ -747,12 +583,10 @@ const perkStyles = String.raw`
 .pk-body{position:relative;display:flex;flex-direction:column;padding:20px 22px 18px;overflow:hidden}
 .pk-img{position:absolute;inset:0 0 0 40%;background-size:cover;background-position:center;opacity:.55;transition:opacity .5s ease,scale .8s var(--ease)}
 .pk-img:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100e0e 0%,#100e0ecc 30%,#100e0e33 100%)}
-.pk-img.is-logo{background-size:cover}
 .pk-voucher:hover .pk-img{opacity:.8;scale:1.05}
 .pk-tags{position:relative;display:flex;flex-wrap:wrap;gap:6px}
 .pk-tags span{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid #ffffff2e;background:#0a0909b3;color:#cfc6c2;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .pk-tags .pk-tag-gold{border-color:#c9a96e80;color:#e6c98f}
-.pk-tags .pk-tag-lock{border-color:#ef4b3f80;color:#ff9a90}
 .pk-tags svg{width:11px;height:11px}
 .pk-body h3{position:relative;margin:auto 0 0;padding-top:22px;font-size:24px;line-height:1.1;max-width:14ch}
 .pk-addr{position:relative;margin:8px 0 0;color:#9c9490;font-size:13px;line-height:1.4;max-width:26ch}
@@ -796,11 +630,7 @@ const perkStyles = String.raw`
           .detail-actions a:hover{background:#fff;border-color:#fff;color:#090808}
           
 @media(max-width:900px){
-  .pk-hero{grid-template-columns:1fr;gap:50px;padding-bottom:50px}
-  .pk-steps{grid-template-columns:1fr}
-  .pk-steps li{border-right:0;border-bottom:1px solid var(--border)}
-  .pk-steps li:last-child{border-bottom:0}
-  .pk-steps li:not(:last-child):after{right:auto;left:34px;top:auto;bottom:-9px;transform:rotate(135deg)}
+  .pk-hero{grid-template-columns:1fr;gap:32px;padding-bottom:50px}
 }
 @media(max-width:760px){
   .pk-title{font-size:clamp(64px,19vw,100px)}
@@ -820,6 +650,6 @@ const perkStyles = String.raw`
   .modal-backdrop{padding:0;place-items:stretch}.place-modal{width:100%;max-height:none;min-height:100dvh;display:block;overflow:auto}.detail-panel{padding:76px 24px 32px}.detail-saving{font-size:64px;margin-top:22px}.detail-panel h2{font-size:31px}.detail-grid{grid-template-columns:1fr;gap:22px}.detail-actions{flex-direction:column}.detail-actions a{width:100%}.close-modal{position:fixed}
 }
 @media(prefers-reduced-motion:reduce){
-  .pk-line>span,.pk-card,.pk-card-holo,.pk-voucher{animation:none}
+  .pk-line>span,.pk-voucher{animation:none}
 }
 `;

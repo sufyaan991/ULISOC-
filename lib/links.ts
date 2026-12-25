@@ -1,8 +1,7 @@
-// Leicester SU society page. Tickets and memberships are both sold here as SU products;
+// Leicester SU society page. Event tickets are sold here as SU products;
 // the SU does not expose a separate ULISOC-only events URL.
 export const SU_SOCIETY_URL = "https://www.leicesterunion.com/sportsandsocs/societies/ulisoc/";
 export const SU_TICKETS_URL = SU_SOCIETY_URL;
-export const SU_MEMBERSHIP_URL = SU_SOCIETY_URL;
 export const INSTAGRAM_URL = "https://www.instagram.com/ulisoc/";
 export const TIKTOK_URL = "https://www.tiktok.com/@ulisoc";
 export const YOUTUBE_URL = "https://www.youtube.com/@ulisoc";
