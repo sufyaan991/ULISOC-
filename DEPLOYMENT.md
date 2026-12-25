@@ -7,9 +7,8 @@ Deploy the repository root as **Next.js**, with Node **22.x**, install command
 `vercel.json` supplies the framework and London function region.
 
 No database or environment variables are required in this phase. Public prayer,
-about, contact and discount pages work. Database-backed verification, Wallet
-passes, committee tools and APIs show temporary-unavailability messages (APIs
-return HTTP 503). No membership data is stored by this deployment.
+about, contact and perks pages work. The database-backed committee tools and
+their APIs show temporary-unavailability messages (APIs return HTTP 503).
 
 Validate with `npm test` before deploying. Existing full-project lint findings
 in UI components are separate from the hosting migration.
@@ -41,20 +40,11 @@ The data layer runs on Supabase Postgres (`db/client.ts`, `db/sql.ts`,
 connects with the Postgres connection string. Every table has row-level
 security enabled, so Supabase's public REST API cannot read the app's data.
 
-Members-only content uses Supabase Auth. The committee adds each member's email
-and full name to the `members` table in the Supabase Table Editor (or by CSV
-import). A visitor enters their email and Supabase emails them a sign-in code,
-but only if that email is on the list. Every members-only request checks the
-list again, so deleting a row removes access immediately. All Supabase Auth
-calls run in the site's API routes (`lib/supabase-server.ts`, `lib/members.ts`),
-so no Supabase keys reach the browser.
-
-Supabase dashboard settings this needs:
-- **Authentication → Email Templates → Magic Link:** include `{{ .Token }}` so
-  the email contains the 6-digit code.
-- **Authentication → Providers → Email:** set the email OTP length to 6.
-- **Authentication → Emails → SMTP Settings:** set up a custom SMTP provider,
-  such as Brevo. Supabase's built-in sender only allows a few emails per hour.
+The database is used by the committee tools (the Jumu'ah editor and poster
+generator) and the committee login's lockout. The site has no memberships or
+member sign-in. The old membership tables (`members`, `discount_secrets`,
+`wallet_membership_passes`) are still in the database and schema but nothing
+uses them; dropping them would need a separate migration.
 
 1. Create the Supabase project in the London (eu-west-2) region to match Vercel.
 2. Run the migrations from your machine with the session pooler or direct URL:
@@ -65,9 +55,7 @@ Supabase dashboard settings this needs:
    or `false`, the site behaves as in phase 1.
 
 The old SQLite migrations are kept in `db/sqlite-legacy/` for reference only.
-Before importing any real records, obtain the original encryption and HMAC keys
-securely. Brevo email and Google Wallet also require access to their original
-service accounts. Keep secrets and database exports out of Git and chat.
+Keep secrets and database exports out of Git and chat.
 
 References:
 - https://vercel.com/docs/frameworks/full-stack/nextjs

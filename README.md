@@ -4,9 +4,10 @@ University of Leicester Islamic Society website, using Next.js on Vercel.
 
 ## Current deployment
 
-The public website runs without a database. Membership verification, Wallet
-passes, committee tools and API routes use Supabase Postgres and stay disabled
-until `NEXT_PUBLIC_DATABASE_FEATURES_ENABLED=true` is set.
+The public website runs without a database. The committee tools (Jumu'ah
+editor, poster generator) and their API routes use Supabase Postgres and stay
+disabled until `NEXT_PUBLIC_DATABASE_FEATURES_ENABLED=true` is set. The site has
+no memberships; `/membership` redirects to `/perks`.
 
 ## Development
 
@@ -31,7 +32,3 @@ and secrets. After editing `db/schema.ts`, run `npm run db:generate` to create a
 migration. Run `npm run db:migrate` to apply migrations. `lib/features.ts` reads
 the feature flag. While the flag is off, `proxy.ts` returns a no-store 503 from
 API routes. See DEPLOYMENT.md for setup steps.
-
-The original data may include encrypted records and hashed member emails. If
-preserving that data, obtain the original database export and encryption/HMAC
-secrets from its owner before migration.
