@@ -10,4 +10,4 @@ import {currentLondonMonth,getPrayerTimetable} from "@/lib/prayer-times";
 
 export const dynamic="force-dynamic";
 
-export default async function Home(){const {year,month}=currentLondonMonth();const timetable=await getPrayerTimetable(year,month).catch(()=>null);return <SiteFrame active="home" flush><div className="home"><style>{homeStyles}</style><Hero/><Marquee/><RamadanAppeal/><PrayerDashboard timetable={timetable} compact/><EventShowcase/><Partners/><JoinPanels/></div></SiteFrame>}
+export default async function Home(){const {year,month}=currentLondonMonth();/* Disabled Dec 2026: using hardcoded timetable: const timetable=await getPrayerTimetable(year,month).catch(()=>null); */const timetable=getPrayerTimetable(year,month);return <SiteFrame active="home" flush><div className="home home-index"><style>{homeStyles}</style><Hero/><Marquee/><RamadanAppeal/><PrayerDashboard timetable={timetable} compact/><EventShowcase/><Partners/><JoinPanels/></div></SiteFrame>}

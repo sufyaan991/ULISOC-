@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import type { MonthRow, PrayerTimetable } from "@/lib/prayer-times";
-import { INSTAGRAM_URL } from "@/lib/links";
+import { getPrayerTimetable, TIMETABLE_COMING_SOON, type MonthRow, type PrayerTimetable } from "@/lib/prayer-times";
 import { homeStyles } from "@/components/home/home-styles";
 import { prayerStyles } from "@/components/prayer/prayer-styles";
 import { Moon, MoonStar, Sun, SunDim, Sunrise, Sunset, type LucideIcon } from "lucide-react";
@@ -509,34 +509,36 @@ const roomInformation: Record<
 //   sources: { ida: false, markazQuba: false },
 // };
 
-const hijriMonths = [
-  "Muḥarram",
-  "Ṣafar",
-  "Rabīʿ al-Awwal",
-  "Rabīʿ al-Thānī",
-  "Jumādā al-Ūlā",
-  "Jumādā al-Thāniyah",
-  "Rajab",
-  "Shaʿbān",
-  "Ramaḍān",
-  "Shawwāl",
-  "Dhū al-Qaʿdah",
-  "Dhū al-Ḥijjah",
-];
+// Disabled Dec 2026: using hardcoded timetable
+// const hijriMonths = [
+//   "Muḥarram",
+//   "Ṣafar",
+//   "Rabīʿ al-Awwal",
+//   "Rabīʿ al-Thānī",
+//   "Jumādā al-Ūlā",
+//   "Jumādā al-Thāniyah",
+//   "Rajab",
+//   "Shaʿbān",
+//   "Ramaḍān",
+//   "Shawwāl",
+//   "Dhū al-Qaʿdah",
+//   "Dhū al-Ḥijjah",
+// ];
 function mins(value: string) {
   const [h, m] = value.split(":").map(Number);
   return h * 60 + m;
 }
-function formatHijriDate(date: Date) {
-  const parts = new Intl.DateTimeFormat("en-GB-u-ca-islamic-umalqura", {
-    day: "numeric",
-    month: "numeric",
-    year: "numeric",
-    timeZone: "Europe/London",
-  }).formatToParts(date);
-  const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((item) => item.type === type)?.value ?? "";
-  return `${part("day")} ${hijriMonths[Number(part("month")) - 1]} ${part("year")} AH`;
-}
+// Disabled Dec 2026: using hardcoded timetable
+// function formatHijriDate(date: Date) {
+//   const parts = new Intl.DateTimeFormat("en-GB-u-ca-islamic-umalqura", {
+//     day: "numeric",
+//     month: "numeric",
+//     year: "numeric",
+//     timeZone: "Europe/London",
+//   }).formatToParts(date);
+//   const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((item) => item.type === type)?.value ?? "";
+//   return `${part("day")} ${hijriMonths[Number(part("month")) - 1]} ${part("year")} AH`;
+// }
 type LondonClock = {
   year: number;
   month: number;
@@ -568,6 +570,7 @@ function londonClock(now: Date): LondonClock {
 }
 const placeholderRow: MonthRow = {
   day: 0,
+  hijri: "",
   fajrEarly: "--:--",
   fajrLate: "--:--",
   sunrise: "--:--",
@@ -608,7 +611,7 @@ function untilShort(clock: LondonClock | null, target: string) {
 // compact: home-page version (no "Where to pray" section; room link goes to the Prayer tab).
 // hero / jummah: server-rendered blocks the Prayer page slots in above and below today's times.
 export function PrayerDashboard({
-  timetable,
+  timetable: initialTimetable,
   compact = false,
   hero,
   jummah,
@@ -651,7 +654,6 @@ export function PrayerDashboard({
   }, []);
   // Any link to #timetable (e.g. in the Prayer page hero) opens the monthly timetable.
   useEffect(() => {
-    if (!timetable) return;
     const onClick = (event: MouseEvent) => {
       const link = (event.target as Element | null)?.closest?.('a[href="#timetable"]');
       if (!link) return;
@@ -660,7 +662,7 @@ export function PrayerDashboard({
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
-  }, [timetable]);
+  }, []);
   useEffect(() => {
     if (!timetableOpen) return;
     const onKey = (event: KeyboardEvent) => event.key === "Escape" && closeTimetable();
@@ -682,35 +684,31 @@ export function PrayerDashboard({
     };
   }, [activeRoom]);
   const clock = now ? londonClock(now) : null;
-  const row =
-    timetable && clock && clock.year === timetable.year && clock.month === timetable.month
-      ? (timetable.days[clock.day - 1] ?? null)
-      : null;
+  // Follow the UK clock, not the page load, so a tab left open never shows last month's times.
+  const timetable = clock ? getPrayerTimetable(clock.year, clock.month) : initialTimetable;
+  const row = clock ? (timetable?.days[clock.day - 1] ?? null) : null;
   // Before the clock starts, show placeholders; after, a missing row means the data is unavailable.
   const unavailable = !timetable || (clock !== null && !row);
   const today = row ?? placeholderRow;
-  const prayers = useMemo(
-    () => [
-      {
-        name: "Fajr",
-        short: "Fajr",
-        begins: choice === "early" ? today.fajrEarly : today.fajrLate,
-      },
-      { name: "Dhuhr", short: "Dhuhr", begins: today.dhuhr },
-      {
-        name: "Asr",
-        short: "Asr",
-        begins: choice === "late" ? today.asrLate : today.asrEarly,
-      },
-      { name: "Maghrib", short: "Maghrib", begins: today.maghrib },
-      {
-        name: "Isha",
-        short: "Isha",
-        begins: choice === "early" ? today.ishaEarly : today.ishaLate,
-      },
-    ],
-    [choice, today],
-  );
+  const prayers = [
+    {
+      name: "Fajr",
+      short: "Fajr",
+      begins: choice === "early" ? today.fajrEarly : today.fajrLate,
+    },
+    { name: "Dhuhr", short: "Dhuhr", begins: today.dhuhr },
+    {
+      name: "Asr",
+      short: "Asr",
+      begins: choice === "late" ? today.asrLate : today.asrEarly,
+    },
+    { name: "Maghrib", short: "Maghrib", begins: today.maghrib },
+    {
+      name: "Isha",
+      short: "Isha",
+      begins: choice === "early" ? today.ishaEarly : today.ishaLate,
+    },
+  ];
   const current = clock ? Math.floor(clock.seconds / 60) : 0;
   const nextIndex = prayers.findIndex((p) => mins(p.begins) > current);
   const active = nextIndex === -1 ? 0 : nextIndex;
@@ -720,7 +718,17 @@ export function PrayerDashboard({
   // Day timeline: nodes sit at the centre of each column; the fill tracks "now" between them.
   const nowMinutes = clock ? clock.seconds / 60 : 0;
   const nodeTimes = displayedTimes.map((p) => mins(p.begins));
-  const next = prayers[active];
+  // After Isha the next prayer is tomorrow's Fajr, which may be missing from the timetable.
+  let tomorrowRow: MonthRow | null = null;
+  if (clock) {
+    const date = new Date(Date.UTC(clock.year, clock.month - 1, clock.day + 1));
+    tomorrowRow = getPrayerTimetable(date.getUTCFullYear(), date.getUTCMonth() + 1)?.days[date.getUTCDate() - 1] ?? null;
+  }
+  const nextMissing = clock !== null && tomorrow && !tomorrowRow;
+  const next =
+    tomorrow && tomorrowRow
+      ? { ...prayers[0], begins: choice === "early" ? tomorrowRow.fajrEarly : tomorrowRow.fajrLate }
+      : prayers[active];
   // Share of the gap between the previous time and the next prayer that has already passed.
   let windowProgress = 0;
   if (clock && nodeTimes.every(Number.isFinite)) {
@@ -748,7 +756,9 @@ export function PrayerDashboard({
       month: "long",
       timeZone: "Europe/London",
     }) ?? "Today";
-  const islamicDate = now ? formatHijriDate(now) : "";
+  // Disabled Dec 2026: using hardcoded timetable
+  // const islamicDate = now ? formatHijriDate(now) : "";
+  const islamicDate = row?.hijri ?? "";
   return (
     <div className={compact ? "prayer-compact" : "home prayer-page"}>
       {!compact && (
@@ -795,11 +805,7 @@ export function PrayerDashboard({
         {unavailable ? (
           <>
             <p className="prayer-unavailable" data-reveal>
-              Prayer times are currently unavailable. Please visit our{" "}
-              <a className="unavailable-link" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
-                Instagram
-              </a>{" "}
-              to download the timetables.
+              {TIMETABLE_COMING_SOON}
             </p>
             <div className="prayer-links" data-reveal>
               {timetable && (
@@ -820,21 +826,31 @@ export function PrayerDashboard({
                 <span className="pulse-dot" aria-hidden="true" />
                 {tomorrow ? "Next prayer · tomorrow" : "Next prayer"}
               </p>
-              <div className="feature-main">
-                <div className="feature-name">
-                  <h3 className="display">{next.short}</h3>
-                  <span className="feature-ar" lang="ar">
-                    {prayerMeta[next.short].arabic}
-                  </span>
+              {nextMissing ? (
+                <div className="feature-main">
+                  <div className="feature-time" style={{ textAlign: "left", marginBottom: "var(--s-5)" }}>
+                    <strong className="display">{TIMETABLE_COMING_SOON}</strong>
+                  </div>
                 </div>
-                <div className="feature-time">
-                  <strong className="display">{next.begins}</strong>
-                  <span>{untilShort(clock, next.begins)}</span>
-                </div>
-              </div>
-              <div className="feature-bar" aria-hidden="true">
-                <span style={{ width: `${(windowProgress * 100).toFixed(1)}%` }} />
-              </div>
+              ) : (
+                <>
+                  <div className="feature-main">
+                    <div className="feature-name">
+                      <h3 className="display">{next.short}</h3>
+                      <span className="feature-ar" lang="ar">
+                        {prayerMeta[next.short].arabic}
+                      </span>
+                    </div>
+                    <div className="feature-time">
+                      <strong className="display">{next.begins}</strong>
+                      <span>{untilShort(clock, next.begins)}</span>
+                    </div>
+                  </div>
+                  <div className="feature-bar" aria-hidden="true">
+                    <span style={{ width: `${(windowProgress * 100).toFixed(1)}%` }} />
+                  </div>
+                </>
+              )}
               <div className="feature-actions">
                 {compact ? (
                   <Link className="feature-btn" href="/prayer">
@@ -866,7 +882,7 @@ export function PrayerDashboard({
               {displayedTimes.map((p, i) => {
                 const meta = prayerMeta[p.short];
                 const Icon = meta.icon;
-                const isActive = i === activeDisplay;
+                const isActive = !nextMissing && i === activeDisplay;
                 const passed = !isActive && (tomorrow || nodeTimes[i] <= nowMinutes);
                 const state = isActive ? " active" : passed ? " passed" : p.short === "Sunrise" ? " sunrise" : "";
                 const status = isActive
@@ -891,7 +907,7 @@ export function PrayerDashboard({
                     <span className="row-ar" lang="ar">
                       {meta.arabic}
                     </span>
-                    <strong className="row-time">{p.begins}</strong>
+                    <strong className="row-time">{isActive ? next.begins : p.begins}</strong>
                   </li>
                 );
               })}
@@ -948,8 +964,8 @@ export function PrayerDashboard({
       )}
       {!compact && after}
       {activeRoom && <PrayerRoomDetail room={activeRoom} onClose={closeRoom} closing={roomClosing} />}
-      {timetableOpen && timetable && (
-        <MonthlyTimetable timetable={timetable} onClose={closeTimetable} closing={timetableClosing} />
+      {timetableOpen && clock && (
+        <MonthlyTimetable year={clock.year} month={clock.month} timetable={timetable} onClose={closeTimetable} closing={timetableClosing} />
       )}
       <style>{`
         .prayer-hero {
@@ -1717,18 +1733,23 @@ function PrayerRoomDetail({ room, onClose, closing }: { room: PrayerRoom; onClos
   );
 }
 function MonthlyTimetable({
+  year,
+  month,
   timetable,
   onClose,
   closing,
 }: {
-  timetable: PrayerTimetable;
+  year: number;
+  month: number;
+  timetable: PrayerTimetable | null;
   onClose: () => void;
   closing: boolean;
 }) {
-  const title = new Date(Date.UTC(timetable.year, timetable.month - 1, 1))
+  const title = new Date(Date.UTC(year, month - 1, 1))
     .toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" })
     .toUpperCase();
-  return (
+  // Attached to <body> so printing can hide the rest of the page.
+  return createPortal(
     <div className={`timetable-backdrop${closing ? " closing" : ""}`} role="presentation" onMouseDown={onClose}>
       <section
         className="monthly-sheet"
@@ -1752,11 +1773,14 @@ function MonthlyTimetable({
             <button type="button" className="close-timetable" onClick={onClose} aria-label="Close monthly timetable">
               Close ×
             </button>
-            <button type="button" onClick={() => window.print()}>
-              Print or save PDF ↓
-            </button>
+            {timetable && (
+              <button type="button" onClick={() => window.print()}>
+                Print or save PDF ↓
+              </button>
+            )}
           </div>
         </header>
+        {timetable ? (
         <div className="monthly-scroll">
           <table>
             <thead>
@@ -1780,7 +1804,7 @@ function MonthlyTimetable({
             </thead>
             <tbody>
               {timetable.days.map((row) => {
-                const date = new Date(Date.UTC(timetable.year, timetable.month - 1, row.day));
+                const date = new Date(Date.UTC(year, month - 1, row.day));
                 const friday = date.getUTCDay() === 5;
                 return (
                   <tr key={row.day} className={friday ? "friday" : undefined}>
@@ -1806,9 +1830,12 @@ function MonthlyTimetable({
             </tbody>
           </table>
         </div>
+        ) : (
+          <p className="prayer-unavailable">{TIMETABLE_COMING_SOON}</p>
+        )}
         <footer className="monthly-note">
           <span>
-            Early / Late follows the preference used on the prayer page. Times from Islamic Da&apos;wah Academy and Markaz Quba.
+            Early / Late follows the preference used on the prayer page. Prayer times in accordance with the local masājid.
           </span>
           <strong>ulisoc.com</strong>
         </footer>
@@ -2011,6 +2038,36 @@ function MonthlyTimetable({
             size: A4 landscape;
             margin: 8mm;
           }
+          body {
+            overflow: visible !important;
+          }
+          body > *:not(.timetable-backdrop) {
+            display: none !important;
+          }
+          body > .timetable-backdrop,
+          body > .timetable-backdrop .monthly-sheet {
+            position: static;
+            animation: none;
+          }
+          body > .timetable-backdrop .monthly-sheet {
+            padding: 0 !important;
+          }
+          body > .timetable-backdrop .monthly-header {
+            grid-template-columns: 1fr auto;
+          }
+          body > .timetable-backdrop .monthly-scroll {
+            max-height: none !important;
+            overflow: visible !important;
+            margin-inline: 0 !important;
+            padding-inline: 0 !important;
+          }
+          body > .timetable-backdrop table {
+            width: 100% !important;
+            min-width: 0 !important;
+          }
+          body > .timetable-backdrop table th {
+            position: static !important;
+          }
           .timetable-backdrop {
             position: absolute;
             inset: 0;
@@ -2046,7 +2103,7 @@ function MonthlyTimetable({
           }
           th,
           td {
-            padding: 3px 4px;
+            padding: 2px 4px;
             font-size: 8.5px;
           }
           thead th {
@@ -2058,7 +2115,8 @@ function MonthlyTimetable({
           }
         }
       `}</style>
-    </div>
+    </div>,
+    document.body,
   );
 }
 function TimeRow({ label, time, selected = false }: { label: string; time: string; selected?: boolean }) {

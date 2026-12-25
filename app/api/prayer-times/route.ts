@@ -1,4 +1,4 @@
-import { currentLondonMonth, getPrayerTimetable } from "@/lib/prayer-times";
+import { currentLondonMonth, getPrayerTimetable, TIMETABLE_COMING_SOON } from "@/lib/prayer-times";
 
 export const dynamic = "force-dynamic";
 
@@ -7,9 +7,12 @@ export const dynamic = "force-dynamic";
 export async function GET(request: Request) {
   const requested = new URL(request.url).searchParams.get("month")?.match(/^(\d{4})-(0[1-9]|1[0-2])$/);
   const { year, month } = requested ? { year: Number(requested[1]), month: Number(requested[2]) } : currentLondonMonth();
-  const timetable = await getPrayerTimetable(year, month);
+  // Disabled Dec 2026: using hardcoded timetable
+  // const timetable = await getPrayerTimetable(year, month);
+  const timetable = getPrayerTimetable(year, month);
   if (!timetable) {
-    return Response.json({ error: "Prayer times are temporarily unavailable." }, { status: 502, headers: { "cache-control": "no-store" } });
+    return Response.json({ error: TIMETABLE_COMING_SOON }, { status: 404, headers: { "cache-control": "no-store" } });
   }
-  return Response.json(timetable, { headers: { "cache-control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400" } });
+  // Not cached, so one month's times are never served in the next.
+  return Response.json(timetable, { headers: { "cache-control": "no-store" } });
 }

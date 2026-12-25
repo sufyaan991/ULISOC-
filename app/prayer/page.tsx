@@ -18,6 +18,9 @@ async function loadJummah():Promise<JummahSchedule|null>{
 
 export default async function Prayer(){
   const {year,month}=currentLondonMonth();
-  const [timetable,jummah]=await Promise.all([getPrayerTimetable(year,month).catch(()=>null),loadJummah()]);
+  // Disabled Dec 2026: using hardcoded timetable
+  // const [timetable,jummah]=await Promise.all([getPrayerTimetable(year,month).catch(()=>null),loadJummah()]);
+  const timetable=getPrayerTimetable(year,month);
+  const jummah=await loadJummah();
   return <SiteFrame active="prayer" flush><PrayerDashboard timetable={timetable} hero={<PrayerHero schedule={jummah}/>} jummah={<JummahSection schedule={jummah}/>} after={<PrayerGuide/>}/></SiteFrame>;
 }
