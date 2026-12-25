@@ -23,36 +23,6 @@ export const jummahSchedules = pgTable("jummah_schedules", {
   updatedAt: updatedTimestamp("updated_at"),
 }).enableRLS();
 
-// Maintained by the committee in the Supabase Table Editor (or CSV import).
-// Sign-in is through Supabase Auth; lib/members.ts checks emails case-insensitively.
-export const members = pgTable("members", {
-  email: text("email").primaryKey(),
-  fullName: text("full_name").notNull(),
-  addedAt: timestamp("added_at", { withTimezone: true, mode: "string" }).defaultNow(),
-}).enableRLS();
-
-export const discountSecrets = pgTable("discount_secrets", {
-  key: text("key").primaryKey(),
-  encryptedValue: text("encrypted_value").notNull(),
-  iv: text("iv").notNull(),
-  updatedAt: updatedTimestamp("updated_at"),
-}).enableRLS();
-
-// `member_email` (lowercase) links a pass to its `members` row, so deleting the
-// member makes the pass fail verification.
-export const walletMembershipPasses = pgTable("wallet_membership_passes", {
-  emailHash: text("email_hash").primaryKey(),
-  memberEmail: text("member_email"),
-  objectId: text("object_id").notNull().unique(),
-  membershipId: text("membership_id").unique(),
-  encryptedName: text("encrypted_name").notNull(),
-  nameIv: text("name_iv").notNull(),
-  academicYear: text("academic_year").notNull().default("2026/27"),
-  expiresAt: epochMs("expires_at").notNull().default(1817074800000),
-  status: text("status").notNull().default("ACTIVE"),
-  createdAt: updatedTimestamp("created_at"),
-}).enableRLS();
-
 export const adminLoginAttempts = pgTable("admin_login_attempts", {
   id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
   ipHash: text("ip_hash").notNull(),
