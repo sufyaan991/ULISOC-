@@ -5,10 +5,10 @@ export const metadata: Metadata = {
   title: "Leicester ISoc | Prayer times & student discounts",
   description: "Prayer and Jumu'ah information, Leicester student discounts and contact details for Leicester Islamic Society.",
   manifest: "/manifest.webmanifest",
-  applicationName: "ULISOC Membership",
+  applicationName: "ULISOC",
   appleWebApp: {
     capable: true,
-    title: "ULISOC Membership",
+    title: "ULISOC",
     statusBarStyle: "black-translucent",
   },
   icons: {

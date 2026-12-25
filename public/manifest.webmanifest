@@ -1,9 +1,8 @@
 {
-  "name": "ULISOC Membership",
+  "name": "ULISOC",
   "short_name": "ULISOC",
-  "description": "Your University of Leicester Islamic Society digital membership card.",
   "id": "/membership",
-  "start_url": "/membership",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#090808",
