@@ -11,7 +11,7 @@ export default function Contact(){return <SiteFrame active="contact" flush><div 
       <h1 className="display ct-title"><span className="ct-l"><span>EVERY LINK.</span></span><span className="ct-l"><span className="red">ONE PAGE.</span></span></h1>
       <p className="ct-lede">Join a team, volunteer for Ramadan, find the group chats or just message us. Bookmark this instead of digging through our story highlights.</p>
       <nav className="ct-jump" aria-label="Jump to">
-        <a href="#involved">Get involved</a><a href="#updated">Stay updated</a><a href="#join">Join &amp; support</a><a href="#help">On campus &amp; help</a>
+        <a href="#involved">Get involved</a><a href="#updated">Stay updated</a><a href="#join">Support us</a><a href="#help">On campus &amp; help</a>
       </nav>
     </div>
   </header>

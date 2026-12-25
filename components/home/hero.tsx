@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { SU_MEMBERSHIP_URL, SU_TICKETS_URL } from "@/lib/links";
+import { SU_TICKETS_URL } from "@/lib/links";
 
 export function Hero() {
   return (
@@ -26,10 +26,7 @@ export function Hero() {
             and a community that feels like family.
           </p>
           <div className="hero-ctas">
-            <a className="btn btn-red" data-magnet href={SU_MEMBERSHIP_URL} target="_blank" rel="noopener noreferrer">
-              <span>Become a member</span> <b aria-hidden="true">↗</b>
-            </a>
-            <a className="btn btn-ghost" data-magnet href={SU_TICKETS_URL} target="_blank" rel="noopener noreferrer">
+            <a className="btn btn-red" data-magnet href={SU_TICKETS_URL} target="_blank" rel="noopener noreferrer">
               <span>Get your tickets</span> <b aria-hidden="true">↗</b>
             </a>
           </div>

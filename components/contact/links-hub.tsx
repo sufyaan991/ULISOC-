@@ -2,9 +2,9 @@
 
 import {useState, type ComponentType} from "react";
 import Link from "next/link";
-import {ArrowUpRight, BookOpen, Camera, Check, Code2, Copy, HandHeart, HeartHandshake, Mail, MapPin, Moon, PartyPopper, PiggyBank, Sparkles, Tag, UserPlus, X} from "lucide-react";
+import {ArrowUpRight, BookOpen, Camera, Check, Code2, Copy, HandHeart, HeartHandshake, Mail, MapPin, Moon, PartyPopper, PiggyBank, Sparkles, Tag, X} from "lucide-react";
 import {FaFacebookF, FaInstagram, FaTiktok, FaWhatsapp, FaYoutube} from "react-icons/fa6";
-import {EMAIL_URL, FACEBOOK_URL, GET_INVOLVED_FORM_URL, INSTAGRAM_URL, MAILING_LIST_URL, PRAYER_FEEDBACK_URL, RAMADAN_APPEAL_URL, RAMADAN_VOLUNTEER_FORM_URL, SU_MEMBERSHIP_URL, TIKTOK_URL, WHATSAPP_REQUEST_URL, YOUTUBE_URL} from "@/lib/links";
+import {EMAIL_URL, FACEBOOK_URL, GET_INVOLVED_FORM_URL, INSTAGRAM_URL, MAILING_LIST_URL, PRAYER_FEEDBACK_URL, RAMADAN_APPEAL_URL, RAMADAN_VOLUNTEER_FORM_URL, TIKTOK_URL, WHATSAPP_REQUEST_URL, YOUTUBE_URL} from "@/lib/links";
 
 const EMAIL = "ulisocsec@gmail.com";
 type Icon = ComponentType<{className?: string; "aria-hidden"?: boolean}>;
@@ -111,16 +111,10 @@ export function LinksHub() {
 
     <section className="js" id="join" aria-labelledby="js-title">
       <div className="ct-shead">
-        <p className="eyebrow">Join &amp; support</p>
+        <p className="eyebrow">Support us</p>
         <h2 className="display" id="js-title">BE PART<br/><span className="red">OF IT.</span></h2>
       </div>
       <div className="js-grid">
-        <Out href={SU_MEMBERSHIP_URL} className="js-card js-mem">
-          <div className="js-visual" aria-hidden="true">
-            <div className="mini-card"><span className="mc-holo"/><img src="/images/brand/isoc-emblem.png" alt=""/><b className="display">ULISOC</b><small>MEMBER · 2026/27</small><i className="mc-chip"/></div>
-          </div>
-          <div className="js-copy"><span className="js-tag"><UserPlus aria-hidden/>Membership</span><b className="display">BECOME A MEMBER</b><p>Sign up on the Students&apos; Union site. Your card unlocks discounts around Leicester.</p><span className="js-cta">Join now<ArrowUpRight aria-hidden/></span></div>
-        </Out>
         <Out href={RAMADAN_APPEAL_URL} className="js-card js-don">
           <div className="js-visual" aria-hidden="true">
             <svg className="lantern" viewBox="0 0 60 120"><path d="M30 2v14" stroke="currentColor" strokeWidth="2"/><path d="M18 16h24l6 14H12z" fill="currentColor"/><path d="M14 30h32c4 18 4 42 0 60H14c-4-18-4-42 0-60z" fill="none" stroke="currentColor" strokeWidth="2.5"/><path d="M24 34c-3 16-3 36 0 52M36 34c3 16 3 36 0 52" fill="none" stroke="currentColor" strokeWidth="1.5" opacity=".6"/><ellipse className="flame" cx="30" cy="62" rx="6" ry="10"/><path d="M12 90h36l-6 12H18z" fill="currentColor"/></svg>
@@ -138,7 +132,7 @@ export function LinksHub() {
       <div className="hp-grid">
         {[
           {n: "01", href: "/prayer", icon: MapPin, t: "Prayer times & rooms", s: "Jumu'ah, every prayer space on campus and the monthly timetable."},
-          {n: "02", href: "/perks", icon: Tag, t: "Member perks", s: "Every discount your card gets you around Leicester."},
+          {n: "02", href: "/perks", icon: Tag, t: "Student perks", s: "Discounts at spots around Leicester."},
           {n: "03", href: PRAYER_FEEDBACK_URL, icon: Sparkles, t: "Report a problem", s: "Wrong time, broken link, locked room? Tell us and we'll fix it."},
         ].map(({n, href, icon: I, t, s: sub}) => <Out key={n} href={href} className="hp-tile">
           <span className="hp-n display">{n}</span>

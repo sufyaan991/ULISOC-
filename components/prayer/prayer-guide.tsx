@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { ArrowUpRight, Footprints, MapPin } from "lucide-react";
-import { PRAYER_FEEDBACK_URL, SU_MEMBERSHIP_URL } from "@/lib/links";
+import { PRAYER_FEEDBACK_URL } from "@/lib/links";
 
 // Mosques near the University of Leicester. Links search Google Maps by name, so no addresses to keep up to date.
 const ORIGIN = "University of Leicester, University Road, Leicester";
@@ -77,11 +77,8 @@ export function PrayerGuide() {
           <h2 className="display">TELL US. WE FIX IT FAST.</h2>
         </div>
         <div className="pg-cta-actions">
-          <a className="btn btn-ghost pg-cta-ghost" href={PRAYER_FEEDBACK_URL}>
+          <a className="btn btn-red" data-magnet href={PRAYER_FEEDBACK_URL}>
             Email the committee <span aria-hidden="true">→</span>
-          </a>
-          <a className="btn btn-red pg-cta-red" data-magnet href={SU_MEMBERSHIP_URL} target="_blank" rel="noopener noreferrer">
-            Become a member <span aria-hidden="true">→</span>
           </a>
         </div>
       </section>

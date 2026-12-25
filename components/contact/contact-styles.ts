@@ -119,23 +119,13 @@ export const contactStyles = `
 .bt-ml:hover .ml-btn{transform:translateX(4px)}
 
 /* join & support */
-.js-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.js-card{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:20px;min-height:300px;padding:28px;overflow:hidden;color:#fff;transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s}
+.js-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.js-card{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(140px,.45fr) minmax(0,1.55fr);align-items:center;gap:20px;min-height:300px;padding:28px;overflow:hidden;color:#fff;transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s}
 .js-card:hover{transform:translateY(-6px)}
-.js-mem{background:linear-gradient(135deg,#b3222d,#5e0f15);box-shadow:0 30px 60px -30px #b3222d}
-.js-mem:hover{box-shadow:0 40px 70px -26px #ef4b3f}
 .js-don{background:linear-gradient(135deg,#d8bb84,#9b7c45);color:#1a0f0f;box-shadow:0 30px 60px -30px #c9a96e}
 .js-don:hover{box-shadow:0 40px 70px -26px #e8d3a3}
 .js-card:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(45deg,#ffffff08 0 2px,transparent 2px 14px)}
 .js-visual{display:grid;place-items:center;perspective:800px}
-.mini-card{position:relative;width:min(100%,220px);aspect-ratio:1.586;padding:16px;border-radius:14px;background:linear-gradient(135deg,#1a0d0e,#0a0909);border:1px solid #ffffff2a;box-shadow:0 20px 40px #0009;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;transform:rotateY(-18deg) rotateX(8deg) rotate(-4deg);transition:transform .7s cubic-bezier(.16,1,.3,1)}
-.js-mem:hover .mini-card{transform:rotateY(10deg) rotateX(-4deg) rotate(2deg) scale(1.04)}
-.mini-card img{position:absolute;top:14px;left:14px;width:30px;height:30px;object-fit:contain}
-.mini-card b{font-size:26px;line-height:1;color:#fff}
-.mini-card small{font-size:9px;letter-spacing:.18em;color:#c9a96e;font-weight:800}
-.mc-chip{position:absolute;top:16px;right:16px;width:30px;height:22px;border-radius:5px;background:linear-gradient(135deg,#e8d3a3,#9b7c45)}
-.mc-holo{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ef4b3f44 45%,#c9a96e55 50%,#4f5bd544 55%,transparent 70%);background-size:250% 100%;background-position:100% 0;transition:background-position 1s;mix-blend-mode:screen}
-.js-mem:hover .mc-holo{background-position:0 0}
 .lantern{width:96px;color:#1a0f0f;animation:lantern-swing 4s ease-in-out infinite;transform-origin:50% 0}
 .lantern .flame{fill:#fff3c4;filter:drop-shadow(0 0 10px #fff3c4);animation:flame 1.4s ease-in-out infinite alternate}
 .js-tag{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
@@ -144,7 +134,6 @@ export const contactStyles = `
 .js-copy p{margin:0 0 20px;font-size:15px;line-height:1.55;opacity:.85}
 .js-cta{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border:1.5px solid currentColor;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;transition:background .25s,color .25s}
 .js-cta svg{width:16px;transition:transform .25s}
-.js-mem:hover .js-cta{background:#fff;color:#b3222d;border-color:#fff}
 .js-don:hover .js-cta{background:#1a0f0f;color:#e8d3a3;border-color:#1a0f0f}
 .js-card:hover .js-cta svg{transform:translate(3px,-3px)}
 
@@ -232,7 +221,6 @@ export const contactStyles = `
   .ml-btn{align-self:stretch;justify-content:center}
   .js-card{grid-template-columns:minmax(0,1fr);padding:22px;min-height:0}
   .js-visual{justify-items:start}
-  .mini-card{width:180px}
   .lantern{width:70px}
   .hp-grid{grid-template-columns:minmax(0,1fr)}
   .hp-tile{min-height:190px}

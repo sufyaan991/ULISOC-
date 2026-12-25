@@ -1,10 +1,9 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { BookOpen, HandHeart, Mail, MessageCircle, Moon, Sparkles, UserPlus, Users, UtensilsCrossed } from "lucide-react";
-import { MAILING_LIST_URL, SU_MEMBERSHIP_URL, WHATSAPP_REQUEST_URL } from "@/lib/links";
+import { BookOpen, HandHeart, Mail, MessageCircle, Moon, Sparkles, Users, UtensilsCrossed } from "lucide-react";
+import { MAILING_LIST_URL, WHATSAPP_REQUEST_URL } from "@/lib/links";
 
 const d = (n: number) => ({ "--d": n }) as CSSProperties;
-const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 const greetings = [
   "أهلاً وسهلاً",
@@ -196,18 +195,7 @@ export function JoinPanels() {
         <span className="red">STAY FOR THE FAMILY.</span>
       </h2>
       <div className="join-grid">
-        <a className="join-main" href={SU_MEMBERSHIP_URL} {...external} data-reveal data-spot>
-          <span className="join-arch" aria-hidden="true" />
-          <span className="join-icon">
-            <UserPlus aria-hidden="true" />
-          </span>
-          <strong className="display">BECOME A MEMBER</strong>
-          <span className="join-copy">Sign up through Leicester SU for £5. Your membership keeps every event running.</span>
-          <span className="join-btn">
-            Join on the SU site <b aria-hidden="true">→</b>
-          </span>
-        </a>
-        <a className="join-card" href={WHATSAPP_REQUEST_URL} data-reveal style={d(1)} data-spot>
+        <a className="join-card" href={WHATSAPP_REQUEST_URL} data-reveal data-spot>
           <span className="join-card-head">
             <MessageCircle aria-hidden="true" /> Get in the group chats
           </span>
@@ -216,7 +204,7 @@ export function JoinPanels() {
             Request the link <b aria-hidden="true">→</b>
           </span>
         </a>
-        <a className="join-card" href={MAILING_LIST_URL} data-reveal style={d(2)} data-spot>
+        <a className="join-card" href={MAILING_LIST_URL} data-reveal style={d(1)} data-spot>
           <span className="join-card-head">
             <Mail aria-hidden="true" /> Join the mailing list
           </span>
@@ -230,24 +218,6 @@ export function JoinPanels() {
   );
 }
 
-export function MemberPerks() {
-  return (
-    <section className="wrap member-perks" aria-label="Member perks">
-      <div className="join-perks" data-reveal>
-        <p className="eyebrow">Member perks</p>
-        <ul>
-          <li>Member prices on selected ISoc events</li>
-          <li>
-            Exclusive <Link href="/perks">student discounts</Link> at local spots
-          </li>
-          <li>A vote at the AGM and a say in what we do</li>
-          <li>The best community on campus, in sha Allah</li>
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 export function Faq() {
   const faqs = [
     {
@@ -255,12 +225,8 @@ export function Faq() {
       a: "Not at all. Our events are open to everyone. If you’re curious about Islam, come say salam. Nobody will put you on the spot.",
     },
     {
-      q: "How do I become a member?",
-      a: "Membership is £5 for the year and is bought through the Leicester SU website. Log in with your university account on our SU page and add ULISOC membership.",
-    },
-    {
       q: "Where do I buy event tickets?",
-      a: "When we run a ticketed event, tickets go on sale through our Leicester SU society page and we announce it on Instagram. Some events have member prices, so it’s worth joining first.",
+      a: "When we run a ticketed event, tickets go on sale through our Leicester SU society page and we announce it on Instagram.",
     },
     {
       q: "Is there space for sisters at Jumu’ah?",
