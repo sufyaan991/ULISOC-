@@ -1,8 +1,8 @@
 export const eventShowcaseStyles = `
-.ev{position:relative;padding:110px 0 120px;border-bottom:1px solid var(--border);background:radial-gradient(ellipse 60% 50% at 70% 55%,#b3222d1f,transparent 70%)}
-.ev-grid{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:56px;align-items:center}
-.ev .section-title{font-size:clamp(48px,5.4vw,80px)}
-.ev-head p:last-child{color:#b9b0ac;font-size:17px;line-height:1.65;margin:22px 0 0;max-width:340px}
+.ev{position:relative;padding:var(--section-y) 0}
+/* Heading column is wide enough for the shared section-title size. */
+.ev-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--col-gap);align-items:center}
+.ev-head p:last-child{color:#b9b0ac;font-size:17px;line-height:1.65;margin:var(--s-5) 0 0;max-width:340px}
 .ev-stage{position:relative;padding:0 0 0;perspective:1600px}
 .ev-orbit{position:absolute;width:86%;aspect-ratio:1;left:7%;top:50%;translate:0 -54%;border-radius:50%;border:1px dashed #c9a96e40;z-index:-1;animation:ev-spin 80s linear infinite}
 .ev-orbit:before{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#c9a96e;top:-5px;left:50%;box-shadow:0 0 18px #c9a96e}
@@ -10,7 +10,7 @@ export const eventShowcaseStyles = `
 .ev-devices{position:relative;padding-bottom:40px;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s cubic-bezier(.16,1,.3,1)}
 .ev-devices:after{content:"";position:absolute;left:4%;right:16%;bottom:8px;height:40px;border-radius:50%;background:radial-gradient(ellipse,#000e,transparent 70%);filter:blur(8px);z-index:-1}
 .ev-laptop{position:relative;width:84%;transform-origin:50% 100%;transform:rotateX(24deg) translateY(50px);opacity:0;transition:transform 1.3s cubic-bezier(.16,1,.3,1),opacity .9s}
-.ev-laptop:before{content:"";position:absolute;inset:6% 4% 10%;background:radial-gradient(ellipse,#ef4b3f40,transparent 70%);filter:blur(50px);z-index:-1;opacity:.9}
+.ev-laptop:before{display:none}
 .ev-stage.is-in .ev-laptop{transform:none;opacity:1}
 .ev-lid{position:relative;padding:3px;border-radius:22px 22px 8px 8px;background:linear-gradient(160deg,#77716f,#3a3637 30%,#2a2728 70%,#5c5658);box-shadow:0 40px 80px #000c,0 0 0 1px #00000099}
 .ev-screen{position:relative;padding:18px 12px 12px;border-radius:19px 19px 6px 6px;background:#050505;box-shadow:inset 0 0 0 1px #ffffff10}
@@ -56,15 +56,14 @@ export const eventShowcaseStyles = `
 .ev-phone-cap img{grid-row:span 2;width:24px;height:24px;border-radius:50%;background:#0a0909;border:1.5px solid #ef4b3f;object-fit:contain;padding:2px}
 .ev-phone-cap em{font-style:normal;font-weight:500;color:#ddd;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-.ev-controls{display:flex;align-items:center;gap:10px;margin:22px 0 0;width:86%;justify-content:center}
-.ev-controls>button{flex:none;width:40px;height:40px;display:grid;place-items:center;border:1px solid #463b39;background:#100e0e;color:#fff;cursor:pointer;transition:background .2s,border-color .2s}
+.ev-controls{display:flex;align-items:center;gap:var(--s-2);margin:var(--s-5) 0 0;width:86%;justify-content:center}
+.ev-controls>button{flex:none;width:var(--ctl);height:var(--ctl);display:grid;place-items:center;border:1px solid #463b39;background:#100e0e;color:#fff;cursor:pointer;transition:background .2s,border-color .2s}
 .ev-controls>button:hover{background:#b3222d;border-color:#b3222d}
 .ev-controls svg{width:17px}
-.ev-play{border-radius:50%}
 .ev-grid>*,.cm-grid>*{min-width:0}
-.ev-thumbs{min-width:0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px}
+.ev-thumbs{min-width:0;display:flex;gap:var(--s-2);overflow-x:auto;scrollbar-width:none;padding:var(--s-1)}
 .ev-thumbs::-webkit-scrollbar{display:none}
-.ev-thumbs button{flex:none;width:52px;height:38px;padding:0;border:1px solid #3a2f2d;background:#000;cursor:pointer;opacity:.5;transition:opacity .3s,transform .3s,border-color .3s}
+.ev-thumbs button{flex:none;width:56px;height:var(--ctl);padding:0;border:1px solid #3a2f2d;background:#000;cursor:pointer;opacity:.5;transition:opacity .3s,transform .3s,border-color .3s}
 .ev-thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
 .ev-thumbs button:hover{opacity:.85}
 .ev-thumbs button.on{opacity:1;border-color:#ef4b3f;transform:translateY(-3px);box-shadow:0 6px 16px #b3222d55}
@@ -76,11 +75,10 @@ export const eventShowcaseStyles = `
 @keyframes ev-story{to{transform:scaleX(1)}}
 @keyframes ev-spin{to{rotate:360deg}}
 @media(max-width:960px){
-  .ev-grid{grid-template-columns:minmax(0,1fr);gap:48px}
+  .ev-grid{grid-template-columns:minmax(0,1fr);gap:var(--stack-gap)}
   .ev-head p:last-child{max-width:520px}
 }
-@media(max-width:700px){
-  .ev{padding:76px 0 84px}
+@media(max-width:760px){
   .ev-laptop{width:92%}
   .ev-lid{padding:2px;border-radius:13px 13px 5px 5px}
   .ev-screen{padding:11px 6px 6px;border-radius:11px 11px 4px 4px}
@@ -100,8 +98,8 @@ export const eventShowcaseStyles = `
   .ev-phone-cap{left:7px;right:7px;bottom:9px;font-size:8px}
   .ev-phone-cap img{width:16px;height:16px}
   .ev-phone-cap em{font-size:8px}
-  .ev-controls{width:100%;margin-top:18px;gap:6px}
-  .ev-thumbs button{width:42px;height:32px}
+  .ev-controls{width:100%;margin-top:var(--s-4)}
+  .ev-thumbs button{width:48px}
 }
 @media(prefers-reduced-motion:reduce){
   .ev-orbit{animation:none}
