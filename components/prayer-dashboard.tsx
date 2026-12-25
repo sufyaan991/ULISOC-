@@ -762,10 +762,7 @@ export function PrayerDashboard({
   return (
     <div className={compact ? "prayer-compact" : "home prayer-page"}>
       {!compact && (
-        <style>
-          {homeStyles}
-          {prayerStyles}
-        </style>
+        <style dangerouslySetInnerHTML={{ __html: homeStyles + prayerStyles }} />
       )}
       {hero}
       {compact && (
@@ -967,7 +964,7 @@ export function PrayerDashboard({
       {timetableOpen && clock && (
         <MonthlyTimetable year={clock.year} month={clock.month} timetable={timetable} onClose={closeTimetable} closing={timetableClosing} />
       )}
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .prayer-hero {
           display: grid;
           grid-template-columns: 1.15fr 1fr;
@@ -1321,8 +1318,8 @@ export function PrayerDashboard({
             padding: 64px 0;
           }
         }
-      `}</style>
-      <style>{`
+      ` }} />
+      <style dangerouslySetInnerHTML={{ __html: `
         .date-lockup {
           display: flex;
           flex-direction: column;
@@ -1387,8 +1384,8 @@ export function PrayerDashboard({
             width: 544px;
           }
         }
-      `}</style>
-      <style>{`
+      ` }} />
+      <style dangerouslySetInnerHTML={{ __html: `
         .room-grid {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1480,7 +1477,7 @@ export function PrayerDashboard({
             min-height: 220px;
           }
         }
-      `}</style>
+      ` }} />
     </div>
   );
 }
@@ -1533,7 +1530,7 @@ function PrayerRoomDetail({ room, onClose, closing }: { room: PrayerRoom; onClos
           )}
         </div>
       </section>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .room-backdrop {
           position: fixed;
           z-index: 1000;
@@ -1728,7 +1725,7 @@ function PrayerRoomDetail({ room, onClose, closing }: { room: PrayerRoom; onClos
             text-align: left;
           }
         }
-      `}</style>
+      ` }} />
     </div>
   );
 }
@@ -1837,10 +1834,10 @@ function MonthlyTimetable({
           <span>
             Early / Late follows the preference used on the prayer page. Prayer times in accordance with the local masājid.
           </span>
-          <strong>ulisoc.com</strong>
+          <strong>ulisoc.uk</strong>
         </footer>
       </section>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         .timetable-backdrop {
           position: fixed;
           z-index: 100;
@@ -2114,7 +2111,7 @@ function MonthlyTimetable({
             font-size: 8px;
           }
         }
-      `}</style>
+      ` }} />
     </div>,
     document.body,
   );
