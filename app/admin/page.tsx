@@ -10,20 +10,13 @@ export const dynamic = "force-dynamic";
 const tools = [
   {
     number: "01",
-    title: "Member Access",
-    description: "Manage the member list, verification access and digital membership setup.",
-    href: "/admin/discounts",
-    action: "Open member access",
-  },
-  {
-    number: "02",
     title: "Jumu’ah Editor",
     description: "Set this Friday’s venue, prayer times and announcements.",
     href: "/admin/jummah",
     action: "Open Jumu’ah editor",
   },
   {
-    number: "03",
+    number: "02",
     title: "Poster Generator",
     description: "Create the weekly ULISOC Jumu’ah announcement poster.",
     href: "/admin/posters",

@@ -11,7 +11,7 @@ export function jsonNoStore(body: unknown, init: ResponseInit = {}) {
   return new Response(JSON.stringify(body), { ...init, headers });
 }
 
-export function runtimeSecret(name: "AUTH_SESSION_SECRET" | "MEMBERSHIP_HMAC_SECRET" | "DATA_ENCRYPTION_SECRET") {
+export function runtimeSecret(name: "AUTH_SESSION_SECRET" | "MEMBERSHIP_HMAC_SECRET") {
   const value = runtime()[name];
   if (!value || value.length < 32) throw new Error(`${name} is not configured securely.`);
   return value;
@@ -21,6 +21,17 @@ export async function hmacBytes(secret: string, value: string) {
   const key = await crypto.subtle.importKey("raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   return new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(value)));
 }
+
+function bytesToBase64(bytes: Uint8Array) {
+  return btoa(String.fromCharCode(...bytes));
+}
+// Keyed with MEMBERSHIP_HMAC_SECRET (name kept from the old membership code so existing
+// hashes, such as stored login-attempt IP hashes, stay identical).
+async function hmac(value: string) {
+  return bytesToBase64(await hmacBytes(runtimeSecret("MEMBERSHIP_HMAC_SECRET"), value));
+}
+// Used by the committee login to rate-limit by IP without storing raw IP addresses.
+export async function hashIp(value: string) { return hmac(`ip:${value || "unknown"}`); }
 
 export function bytesToBase64Url(bytes: Uint8Array) {
   return btoa(String.fromCharCode(...bytes)).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");

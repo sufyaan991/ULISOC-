@@ -1,7 +1,6 @@
 import { database } from "@/db/sql";
 import { editorCookie, passwordMatches } from "@/lib/jummah-auth";
-import { hashIp } from "@/lib/member-discounts";
-import { jsonNoStore, rejectOversizedRequest, requestIp, requireSameOrigin } from "@/lib/security";
+import { hashIp, jsonNoStore, rejectOversizedRequest, requestIp, requireSameOrigin } from "@/lib/security";
 
 export const dynamic="force-dynamic";
 

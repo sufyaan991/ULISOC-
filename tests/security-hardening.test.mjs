@@ -9,30 +9,25 @@ test("admin authentication has per-IP throttling and expiring unique sessions",a
   assert.match(login,/admin_login_blocks/);assert.match(login,/900000/);assert.match(login,/3600000/);assert.match(login,/ipHash/);
   assert.match(login,/recent>=3/);assert.match(login,/after\?\.recent\?\?0\)>=3/);
   assert.match(auth,/crypto\.randomUUID\(\)/);assert.match(auth,/iat/);assert.match(auth,/exp/);assert.match(auth,/payload\.exp>now/);assert.match(auth,/AUTH_SESSION_SECRET/);
+  // The login's IP hashing lives in lib/security.ts (moved out of the removed membership code), still keyed by MEMBERSHIP_HMAC_SECRET.
+  const security=await source("lib/security.ts");
+  assert.match(login,/import \{[^}]*hashIp[^}]*\} from "@\/lib\/security"/);
+  assert.match(security,/export async function hashIp/);assert.match(security,/MEMBERSHIP_HMAC_SECRET/);
 });
 
 test("sensitive routes use no-store and admin writes verify origin",async()=>{
-  const paths=["app/api/admin/discounts/route.ts","app/api/discounts/code/route.ts","app/api/member/request-code/route.ts","app/api/member/verify-code/route.ts","app/api/member/session/route.ts","app/api/membership/create-pass/route.ts"];
-  for(const path of paths)assert.match(await source(path),/jsonNoStore/);
-  for(const path of ["app/api/admin/login/route.ts","app/api/admin/logout/route.ts","app/api/admin/discounts/route.ts","app/api/admin/jummah/route.ts","app/api/member/request-code/route.ts","app/api/member/verify-code/route.ts","app/api/member/sign-out/route.ts","app/api/discounts/code/route.ts","app/api/membership/create-pass/route.ts"])assert.match(await source(path),/requireSameOrigin/);
+  for(const path of ["app/api/admin/login/route.ts","app/api/admin/jummah/route.ts"])assert.match(await source(path),/jsonNoStore/);
+  for(const path of ["app/api/admin/login/route.ts","app/api/admin/logout/route.ts","app/api/admin/jummah/route.ts"])assert.match(await source(path),/requireSameOrigin/);
 });
 
-test("members-only routes re-check the member list on every request",async()=>{
-  const [code,pass,members,request]=await Promise.all([source("app/api/discounts/code/route.ts"),source("app/api/membership/create-pass/route.ts"),source("lib/members.ts"),source("app/api/member/request-code/route.ts")]);
-  assert.match(code,/currentMember\(\)/);assert.match(pass,/currentMember\(\)/);
-  assert.match(members,/auth\.getUser\(\)/);assert.match(members,/lower\(email\) = lower\(\?\)/);
-  // Codes are only sent to emails on the member list.
-  assert.match(request,/if \(!await findMember\(email\)\)/);assert.match(request,/status: 404/);
-});
-
-test("discounts contain no embedded map or Cali's secret",async()=>{
-  const [page,code]=await Promise.all([source("app/discounts/page.tsx"),source("app/api/discounts/code/route.ts")]);
-  assert.doesNotMatch(page,/<iframe|output=embed/);assert.doesNotMatch(code,/ULISOC20/);assert.match(code,/calis_code/);
-});
-
-test("Wallet passes use signed longer IDs and an expiry interval",async()=>{
-  const wallet=await source("lib/google-wallet.ts");
-  assert.match(wallet,/slice\(0,16\)/);assert.match(wallet,/validTimeInterval/);assert.match(wallet,/createMembershipQrToken/);assert.match(wallet,/https:\/\/ulisoc\.uk/);assert.doesNotMatch(wallet,/talho-walho/);
+test("memberships are removed: no member code, card or codes left",async()=>{
+  const {access}=await import("node:fs/promises");
+  const gone=["app/api/membership","app/api/member","app/api/discounts","app/api/admin/discounts","app/admin/discounts","app/membership/wallet-generator.tsx","app/perks/podur-verification.tsx","components/member-notice.tsx","lib/google-wallet.ts","lib/members.ts","lib/member-discounts.ts","lib/membership-lifecycle.ts","lib/supabase-server.ts"];
+  for(const path of gone)await assert.rejects(access(new URL(`../${path}`,import.meta.url)),`${path} should be deleted`);
+  const [perks,membership,pkg]=await Promise.all([source("app/perks/page.tsx"),source("app/membership/page.tsx"),source("package.json")]);
+  assert.doesNotMatch(perks,/PODUR|Cali's|PodurVerification|ULISOC20|ULISOC10|<iframe|output=embed/);
+  assert.match(membership,/redirect\("\/perks"\)/);
+  assert.doesNotMatch(pkg,/@supabase\//);
 });
 
 test("site-wide browser protections include CSP and anti-framing",async()=>{

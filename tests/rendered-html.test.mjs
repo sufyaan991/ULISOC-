@@ -31,25 +31,29 @@ test("Next.js serves public pages without a database and disables unfinished ser
     server.stdout.on("data", read);
     server.stderr.on("data", read);
   });
-  for (const route of ["/", "/about", "/contact", "/discounts", "/membership", "/admin", "/admin/jummah", "/admin/discounts"]) {
+  for (const route of ["/", "/about", "/contact", "/perks", "/prayer", "/admin", "/admin/jummah"]) {
     const response = await fetch(`${base}${route}`);
     assert.equal(response.status, 200, route);
     assert.match(response.headers.get("content-type"), /text\/html/);
     assert.equal(response.headers.get("x-content-type-options"), "nosniff");
   }
-  for (const route of ["/api/admin/jummah", "/api/jummah", "/api/membership/verify-pass"]) {
+  for (const route of ["/api/admin/jummah", "/api/jummah"]) {
     const response = await fetch(`${base}${route}`);
     assert.equal(response.status, 503, route);
     assert.match((await response.json()).error, /temporarily unavailable/);
     assert.match(response.headers.get("cache-control"), /no-store/);
   }
-  for (const route of ["/api/admin/login", "/api/member/request-code", "/api/member/verify-code", "/api/discounts/code", "/api/membership/create-pass"]) {
-    const response = await fetch(`${base}${route}`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
-    assert.equal(response.status, 503, route);
+  const login = await fetch(`${base}/api/admin/login`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+  assert.equal(login.status, 503, "/api/admin/login");
+  // Old links keep working: memberships were removed and discounts became perks.
+  for (const route of ["/membership", "/discounts"]) {
+    const response = await fetch(`${base}${route}`, { redirect: "manual" });
+    assert.ok([303, 307, 308].includes(response.status), `${route} should redirect (got ${response.status})`);
+    assert.match(response.headers.get("location") ?? "", /\/perks$/, `${route} should redirect to /perks`);
   }
-  const membership = await (await fetch(`${base}/membership`)).text();
-  assert.match(membership, /Digital membership temporarily unavailable/);
-  assert.doesNotMatch(membership, /Email me a code/);
+  const perks = await (await fetch(`${base}/perks`)).text();
+  assert.match(perks, /YOUR PERKS\./);
+  assert.doesNotMatch(perks, /Get your digital card|Not a member yet|PODUR|YOUR CARD\./);
   const admin = await (await fetch(`${base}/admin`)).text();
   assert.match(admin, /Committee tools temporarily unavailable/);
   assert.doesNotMatch(admin, /Committee password/);
