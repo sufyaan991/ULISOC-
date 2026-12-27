@@ -19,5 +19,5 @@ export const RAMADAN_APPEAL_URL = "https://www.muslimgiving.org/Ramadan2027";
 
 // Google Forms for the Contact page. Leave empty until the forms exist:
 // the buttons fall back to a pre-filled email to the committee.
-export const GET_INVOLVED_FORM_URL = "";
-export const RAMADAN_VOLUNTEER_FORM_URL = "";
+export const GET_INVOLVED_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfGN-MviqJQZ7DvBcTRdNCTLIOsSBhkhbl3t8TfLwfIKMSn8Q/viewform";
+export const RAMADAN_VOLUNTEER_FORM_URL = "https://forms.gle/mEpG7WLEkG259JeM9";

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { getPrayerTimetable } from "@/lib/prayer-times";
-import { londonClock, mins } from "@/components/prayer-dashboard";
+import { londonClock, mins } from "@/lib/london-clock";
 import { findRamadan, type RamadanDates } from "@/components/home/ramadan-appeal";
 import { Ticker } from "@/components/home/ticker";
 
@@ -53,7 +53,7 @@ export function HeroLive() {
         <span>Next prayer</span>
         <strong>{now ? (next ? <Ticker value={`${next.name} · ${next.time}`} /> : "See timetable") : "\u00a0"}</strong>
       </a>
-      <a className="hx-live-item" href="/prayer">
+      <a className="hx-live-item" href="#prayer">
         <span>Jumu&apos;ah</span>
         <strong>Every Friday</strong>
       </a>

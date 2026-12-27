@@ -52,6 +52,7 @@ export const homeFriendlyStyles = String.raw`
 .wl-photo-0{--rot:-5deg;left:0;top:40px;width:60%;aspect-ratio:4/3;z-index:2}
 .wl-photo-1{--rot:6deg;right:0;top:0;width:50%;aspect-ratio:4/5;z-index:1}
 .wl-photo-2{--rot:-2deg;left:24%;bottom:0;width:56%;aspect-ratio:16/10;z-index:3}
+.wl-photo-1 figcaption{top:12px;bottom:auto}
 @media(hover:hover) and (pointer:fine){.wl-photo:hover{rotate:0deg;scale:1.04;z-index:4;box-shadow:0 40px 70px -30px #000,0 0 0 1px #ffffff26}}
 
 /* Who turns up: polaroid fan + hadith */

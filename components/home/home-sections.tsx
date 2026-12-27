@@ -215,7 +215,7 @@ export function JoinPanels() {
         <div className="hx-join-grid">
           <div className="hx-join-card" data-reveal>
             <h3>
-              <MessageCircle aria-hidden="true" /> Get in the group chats
+              <MessageCircle aria-hidden="true" /> Join the group chats
             </h3>
             <p>Email the committee and we&rsquo;ll send you the right brothers&rsquo; or sisters&rsquo; WhatsApp chat.</p>
             <div className="hx-join-actions">
@@ -288,7 +288,7 @@ export function Faq() {
             <span className="hx-line"><span className="hx-red">here?</span></span>
           </h2>
           <p data-reveal>
-            Still unsure? <Link href="/contact">Get in touch</Link> and a committee member will get back to you.
+            Still unsure? <Link href="/get-involved#contact">Get in touch</Link> and a committee member will get back to you.
           </p>
         </div>
         <div className="faq-list" data-reveal>

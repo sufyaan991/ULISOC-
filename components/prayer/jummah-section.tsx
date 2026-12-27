@@ -230,3 +230,90 @@ export function JummahSection({ schedule }: { schedule: JummahSchedule | null })
     </section>
   );
 }
+
+// Home page: Jumu'ah as one strip inside the prayer times section.
+export function JummahStrip({ schedule }: { schedule: JummahSchedule | null }) {
+  const today = londonToday();
+  const date = schedule?.fridayDate ?? nextFriday(today);
+  const isToday = date === today;
+  const noCampus = schedule?.venue === "no-campus";
+  const venue: Venue | null = schedule && !noCampus ? (venues[schedule.venue as keyof typeof venues] ?? null) : null;
+  const times = schedule
+    ? [
+        { name: "1st Jumu’ah", khutbah: schedule.firstKhutbah, salah: schedule.firstSalah },
+        { name: "2nd Jumu’ah", khutbah: schedule.secondKhutbah, salah: schedule.secondSalah },
+      ]
+    : [
+        { name: "1st Jumu’ah", khutbah: usualTimes.first.khutbah, salah: usualTimes.first.salah },
+        { name: "2nd Jumu’ah", khutbah: usualTimes.second.khutbah, salah: usualTimes.second.salah },
+      ];
+  const places: Venue[] = venue ? [venue] : Object.values(venues);
+  return (
+    <div className="js" id="jummah" data-reveal>
+      <div className="js-head">
+        <p className="js-kicker">{isToday ? "Jumu’ah today" : "Friday Jumu’ah"}</p>
+        <strong className="js-date">{formatFriday(date)}</strong>
+        {!schedule && !noCampus && <span className="js-note">Usual times. In the holidays, check the group chats first.</span>}
+      </div>
+      {noCampus ? (
+        <p className="js-off">No on-campus Jumu’ah this week. Pray at your local masjid.</p>
+      ) : (
+        <>
+          <ul className="js-times">
+            {times.map((t) => (
+              <li key={t.name}>
+                <small>{t.name}</small>
+                <strong>{t.salah}</strong>
+                <span>Khutbah {t.khutbah}</span>
+              </li>
+            ))}
+          </ul>
+          <ul className="js-places">
+            {places.map((v) => (
+              <li key={v.name}>
+                <a href={v.maps} target="_blank" rel="noreferrer">
+                  <MapPin aria-hidden="true" />
+                  <span>{v.name}</span>
+                  <ArrowUpRight aria-hidden="true" className="js-arrow" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      {schedule?.announcement && (
+        <p className="js-announce">
+          <Info aria-hidden="true" />
+          {schedule.announcement}
+        </p>
+      )}
+    </div>
+  );
+}
+
+export const jummahStripStyles = String.raw`
+.js{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.1fr);gap:var(--s-6);align-items:center;margin-top:var(--s-5);padding:var(--s-6);border:1px solid var(--hx-line);border-radius:16px;background:var(--hx-raised)}
+.js-kicker{margin:0 0 var(--s-2);color:var(--hx-gold);font-size:14px;font-weight:600}
+.js-date{display:block;color:var(--hx-ink);font:500 clamp(24px,2.4vw,30px)/1.15 var(--hx-display)}
+.js-note{display:block;margin-top:var(--s-2);color:var(--hx-soft);font-size:14px;line-height:1.5}
+.js-times{display:flex;gap:var(--s-6);margin:0;padding:0 var(--s-6);list-style:none;border-inline:1px solid var(--hx-line)}
+.js-times li{display:grid;gap:2px}
+.js-times small{color:var(--hx-soft);font-size:13px;font-weight:600}
+.js-times strong{color:var(--hx-ink);font:500 clamp(30px,3vw,40px)/1.1 var(--hx-display);font-variant-numeric:tabular-nums}
+.js-times span{color:var(--hx-muted);font-size:14px}
+.js-places{display:grid;gap:var(--s-2);margin:0;padding:0;list-style:none}
+.js-places a{display:flex;align-items:center;gap:var(--s-3);padding:12px 14px;border:1px solid var(--hx-line);border-radius:12px;color:var(--hx-ink);font-size:15px;font-weight:600;transition:border-color .2s ease,transform .3s var(--ease-out)}
+.js-places a>svg:first-child{width:17px;height:17px;flex:none;color:var(--hx-red-text)}
+.js-places span{flex:1}
+.js-arrow{width:16px;height:16px;color:var(--hx-soft);transition:translate .3s var(--ease-out),color .2s ease}
+.js-places a:active{transform:scale(.98)}
+@media(hover:hover) and (pointer:fine){.js-places a:hover{border-color:#4a4545}.js-places a:hover .js-arrow{translate:2px -2px;color:var(--hx-ink)}}
+.js-off{margin:0;grid-column:span 2;color:var(--hx-muted);font-size:16px}
+.js-announce{grid-column:1/-1;display:flex;gap:var(--s-2);margin:0;color:var(--hx-muted);font-size:14px}
+.js-announce svg{width:16px;height:16px;flex:none;color:var(--hx-gold)}
+@media(max-width:960px){
+  .js{grid-template-columns:1fr;gap:var(--s-5);padding:var(--s-5)}
+  .js-times{padding:var(--s-5) 0;border-inline:0;border-block:1px solid var(--hx-line)}
+  .js-off{grid-column:auto}
+}
+`;

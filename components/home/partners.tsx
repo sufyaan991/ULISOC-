@@ -32,7 +32,7 @@ export function Partners() {
     <section className="pt" aria-labelledby="pt-title">
       <style>{partnerStyles}</style>
       <div className="wrap pt-head">
-        <h2 id="pt-title">In good company</h2>
+        <h2 id="pt-title">You’re in good company</h2>
         <p>Charities, organisations and teachers we&apos;ve worked with.</p>
       </div>
       <div className="pt-marquee">

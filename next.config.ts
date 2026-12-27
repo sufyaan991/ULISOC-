@@ -1,10 +1,17 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The Prayer and Contact pages were folded into About (#prayer) and Get involved (#contact).
+  async redirects() {
+    return [
+      { source: "/prayer", destination: "/about#prayer", permanent: false },
+      { source: "/contact", destination: "/get-involved#contact", permanent: false },
+    ];
+  },
   async headers() {
     const csp = "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' 'unsafe-inline'" +
       (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "") +
-      "; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; frame-src 'self'";
+      "; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob: https://cdn.islamic.network; frame-src 'self'";
     return [
       {
         source: "/:path*",

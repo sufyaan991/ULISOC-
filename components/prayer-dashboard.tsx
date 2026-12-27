@@ -3,6 +3,7 @@ import Link from "next/link";
 import { createPortal } from "react-dom";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { londonClock, mins, type LondonClock } from "@/lib/london-clock";
 import { getPrayerTimetable, TIMETABLE_COMING_SOON, type MonthRow, type PrayerTimetable } from "@/lib/prayer-times";
 import { homeStyles } from "@/components/home/home-styles";
 import { prayerStyles } from "@/components/prayer/prayer-styles";
@@ -10,6 +11,8 @@ import { pageStyles } from "@/components/site/page-styles";
 import { PrayerNav } from "@/components/prayer/prayer-nav";
 import { homeWorldStyles } from "@/components/home/home-world-styles";
 import { Moon, MoonStar, Sun, SunDim, Sunrise, Sunset, type LucideIcon } from "lucide-react";
+
+export { londonClock, mins, type LondonClock };
 
 type Choice = "early" | "late";
 type PrayerRoom = {
@@ -527,10 +530,6 @@ const roomInformation: Record<
 //   "Dhū al-Qaʿdah",
 //   "Dhū al-Ḥijjah",
 // ];
-export function mins(value: string) {
-  const [h, m] = value.split(":").map(Number);
-  return h * 60 + m;
-}
 // Disabled Dec 2026: using hardcoded timetable
 // function formatHijriDate(date: Date) {
 //   const parts = new Intl.DateTimeFormat("en-GB-u-ca-islamic-umalqura", {
@@ -542,35 +541,6 @@ export function mins(value: string) {
 //   const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((item) => item.type === type)?.value ?? "";
 //   return `${part("day")} ${hijriMonths[Number(part("month")) - 1]} ${part("year")} AH`;
 // }
-export type LondonClock = {
-  year: number;
-  month: number;
-  day: number;
-  weekday: number;
-  seconds: number;
-};
-// Prayer times are for Leicester, so read the clock in UK time whatever the visitor's device is set to.
-export function londonClock(now: Date): LondonClock {
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/London",
-    year: "numeric",
-    month: "numeric",
-    day: "numeric",
-    weekday: "short",
-    hour: "numeric",
-    minute: "numeric",
-    second: "numeric",
-    hourCycle: "h23",
-  }).formatToParts(now);
-  const value = (type: Intl.DateTimeFormatPartTypes) => parts.find((item) => item.type === type)?.value ?? "";
-  return {
-    year: Number(value("year")),
-    month: Number(value("month")),
-    day: Number(value("day")),
-    weekday: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(value("weekday")),
-    seconds: Number(value("hour")) * 3600 + Number(value("minute")) * 60 + Number(value("second")),
-  };
-}
 const placeholderRow: MonthRow = {
   day: 0,
   hijri: "",
@@ -616,12 +586,15 @@ function untilShort(clock: LondonClock | null, target: string) {
 export function PrayerDashboard({
   timetable: initialTimetable,
   compact = false,
+  roomsOnly = false,
   hero,
   jummah,
   after,
 }: {
   timetable: PrayerTimetable | null;
   compact?: boolean;
+  /** About page: just Jumu'ah and the prayer rooms (with their detail sheets). */
+  roomsOnly?: boolean;
   hero?: ReactNode;
   jummah?: ReactNode;
   after?: ReactNode;
@@ -768,8 +741,8 @@ export function PrayerDashboard({
         <style dangerouslySetInnerHTML={{ __html: homeStyles + homeWorldStyles + pageStyles + prayerStyles }} />
       )}
       {hero}
-      {!compact && <PrayerNav />}
-      {!compact && (
+      {!compact && !roomsOnly && <PrayerNav />}
+      {!compact && !roomsOnly && (
         <section className="wrap pz-sec" id="today" aria-labelledby="today-title">
           <header className="pz-side" data-reveal>
             <h2 className="pz-title" id="today-title">
@@ -896,7 +869,7 @@ export function PrayerDashboard({
                   Monthly timetable <span aria-hidden="true">↗</span>
                 </button>
               )}
-              <a className="feature-link" href={compact ? "/prayer" : "#rooms"}>
+              <a className="feature-link" href={compact ? "/about#rooms" : "#rooms"}>
                 Find a prayer room <span aria-hidden="true">↓</span>
               </a>
             </div>
@@ -934,9 +907,16 @@ export function PrayerDashboard({
               )}
               <div className="feature-actions">
                 {compact ? (
-                  <Link className="feature-btn" href="/prayer">
-                    Find a prayer room <span aria-hidden="true">→</span>
-                  </Link>
+                  <>
+                    {timetable && (
+                      <button className="feature-btn" type="button" onClick={() => setTimetableOpen(true)}>
+                        Monthly timetable <span aria-hidden="true">↗</span>
+                      </button>
+                    )}
+                    <Link className="feature-link" href="/about#rooms">
+                      Find a prayer room <span aria-hidden="true">→</span>
+                    </Link>
+                  </>
                 ) : (
                   <>
                     {timetable && (
@@ -995,9 +975,10 @@ export function PrayerDashboard({
             </ol>
           </div>
         )}
+        {jummah}
       </section>
       )}
-      {jummah}
+      {!compact && jummah}
       {!compact && (
         <section className="wrap pz-sec" id="rooms" aria-labelledby="rooms-title">
           <header className="pz-side" data-reveal>

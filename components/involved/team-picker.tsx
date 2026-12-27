@@ -1,16 +1,16 @@
 "use client";
 import { useState, type CSSProperties } from "react";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, BookOpen, Camera, Check, Code2, HandHeart, PartyPopper, Wallet, type LucideIcon } from "lucide-react";
 import { GET_INVOLVED_FORM_URL } from "@/lib/links";
 
 const EMAIL = "ulisocsec@gmail.com";
-const teams = [
-  { id: "volunteer", name: "Volunteers", blurb: "Set up, serve and help on the day at events" },
-  { id: "media", name: "Media", blurb: "Photos, video, design and Instagram" },
-  { id: "tech", name: "Tech", blurb: "This website and our digital tools" },
-  { id: "education", name: "Education", blurb: "Talks, Roots and study circles" },
-  { id: "finance", name: "Finance", blurb: "Budgets, fundraising and Charity Week" },
-  { id: "socials", name: "Socials", blurb: "Events, trips and get-togethers" },
+const teams: { id: string; name: string; blurb: string; Icon: LucideIcon }[] = [
+  { id: "volunteer", name: "Volunteers", blurb: "Set up, serve and help out on the day", Icon: HandHeart },
+  { id: "media", name: "Media", blurb: "Photos, video, design and Instagram", Icon: Camera },
+  { id: "education", name: "Education", blurb: "Halaqahs, Roots classes and talks", Icon: BookOpen },
+  { id: "socials", name: "Socials", blurb: "Socials, trips and get-togethers", Icon: PartyPopper },
+  { id: "finance", name: "Finance", blurb: "Budgets and charity campaigns", Icon: Wallet },
+  { id: "tech", name: "Tech", blurb: "This website and our digital tools", Icon: Code2 },
 ];
 
 const mailto = (subject: string, body: string) =>
@@ -29,17 +29,20 @@ export function TeamPicker() {
     );
   return (
     <div className="tp">
-      <ul className="tp-list" aria-label="Teams">
-        {teams.map((t, i) => {
-          const on = picked.includes(t.id);
+      <ul className="tp-grid" aria-label="Teams">
+        {teams.map(({ id, name, blurb, Icon }, i) => {
+          const on = picked.includes(id);
           return (
-            <li key={t.id} data-reveal style={{ "--d": i } as CSSProperties}>
-              <button type="button" className="tp-row" aria-pressed={on} onClick={() => toggle(t.id)}>
-                <span className="tp-box" aria-hidden="true">
+            <li key={id} data-reveal style={{ "--d": i * 0.6 } as CSSProperties}>
+              <button type="button" className="tp-tile" aria-pressed={on} onClick={() => toggle(id)}>
+                <span className="tp-ico" aria-hidden="true">
+                  <Icon />
+                </span>
+                <span className="tp-check" aria-hidden="true">
                   <Check />
                 </span>
-                <strong>{t.name}</strong>
-                <span className="tp-blurb">{t.blurb}</span>
+                <strong>{name}</strong>
+                <span className="tp-blurb">{blurb}</span>
               </button>
             </li>
           );
@@ -50,9 +53,10 @@ export function TeamPicker() {
           {names.length ? (
             <span key={names.join()}>
               Applying for <b>{names.join(", ")}</b>
+              {GET_INVOLVED_FORM_URL && ". Choose the same on the form."}
             </span>
           ) : (
-            <span>Not sure yet? Apply anyway and tell us what you’d like to do.</span>
+            <span>{GET_INVOLVED_FORM_URL ? "Applications go through a short Google Form." : "Nothing picked yet. That’s fine too."}</span>
           )}
         </p>
         <a className="hx-btn hx-btn-red" href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer">

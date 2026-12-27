@@ -119,7 +119,7 @@ export function JoinCards() {
             <span className="jc-ico">
               <MessageCircle aria-hidden="true" />
             </span>
-            <h3>Get in the group chats</h3>
+            <h3>Join the group chats</h3>
             <p>Email the committee and we’ll send you the right brothers’ or sisters’ WhatsApp chat.</p>
             <div className="jc-actions">
               <a className="hx-btn hx-btn-cream" href={WHATSAPP_BROTHERS_URL}>

@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import { DoorOpen, HeartHandshake, MoonStar, Users } from "lucide-react";
 import { WHATSAPP_BROTHERS_URL, WHATSAPP_SISTERS_URL } from "@/lib/links";
-import { HeroLive } from "@/components/home/hero-live";
 
 export function Hero() {
   return (
@@ -20,7 +19,7 @@ export function Hero() {
             welcome.
           </p>
           <div className="hx-join" role="group" aria-labelledby="hx-join-label">
-            <span className="hx-join-label" id="hx-join-label">Get the group chat</span>
+            <span className="hx-join-label" id="hx-join-label">Join the group chat</span>
             <a className="hx-join-opt" href={WHATSAPP_BROTHERS_URL}>Brothers</a>
             <a className="hx-join-opt" href={WHATSAPP_SISTERS_URL}>Sisters</a>
           </div>
@@ -36,7 +35,6 @@ export function Hero() {
           ))}
         </div>
       </div>
-      <HeroLive />
     </section>
   );
 }
