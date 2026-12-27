@@ -1,60 +1,55 @@
 import type { CSSProperties } from "react";
-import { SU_TICKETS_URL } from "@/lib/links";
+import { DoorOpen, HeartHandshake, MoonStar, Users } from "lucide-react";
+import { WHATSAPP_BROTHERS_URL, WHATSAPP_SISTERS_URL } from "@/lib/links";
+import { HeroLive } from "@/components/home/hero-live";
 
 export function Hero() {
   return (
-    <section className="hero" data-spot aria-labelledby="hero-title">
-      <div className="hero-bg" aria-hidden="true">
-        <div className="hero-grid" />
-        <div className="hero-callig" data-parallax="0.22" />
-        <div className="hero-glow" />
-        <div className="hero-spot" />
-        <span className="hero-arabic" data-parallax="-0.1">أهلاً وسهلاً</span>
-      </div>
-      <div className="wrap hero-inner">
-        <div className="hero-copy">
-          <p className="eyebrow hero-eyebrow">
-            <span className="pulse-dot" aria-hidden="true" />
-            University of Leicester Islamic Society
+    <section className="hx-hero" aria-labelledby="hero-title">
+      <div className="wrap hx-hero-inner">
+        <div className="hx-hero-copy">
+          <p className="hx-greet">
+            <span lang="ar" dir="rtl">السلام عليكم</span> Assalamu alaykum
           </p>
-          <h1 className="display hero-title" id="hero-title" aria-label="Your home on campus">
-            <SplitLine text="YOUR HOME" offset={0} />
-            <SplitLine text="ON CAMPUS" offset={9} className="red" />
+          <h1 className="hx-hero-title" id="hero-title">
+            <span className="hx-line"><span>Your home</span></span>
+            <span className="hx-line"><span className="hx-red">on campus.</span></span>
           </h1>
-          <p className="hero-lede">
-            Brothers, sisters and anyone curious, Muslim or not. Prayer, knowledge, charity
-            and a community that feels like family.
+          <p className="hx-hero-lede">
+            Prayer, classes, socials and charity for students at the University of Leicester. Muslim or not, you’re
+            welcome.
           </p>
-          <div className="hero-ctas">
-            <a className="btn btn-red" data-magnet href={SU_TICKETS_URL} target="_blank" rel="noopener noreferrer">
-              <span>Get your tickets</span> <b aria-hidden="true">↗</b>
-            </a>
+          <div className="hx-join" role="group" aria-labelledby="hx-join-label">
+            <span className="hx-join-label" id="hx-join-label">Get the group chat</span>
+            <a className="hx-join-opt" href={WHATSAPP_BROTHERS_URL}>Brothers</a>
+            <a className="hx-join-opt" href={WHATSAPP_SISTERS_URL}>Sisters</a>
           </div>
+          <p className="hx-join-note">Email the committee and we&apos;ll send you the right WhatsApp link.</p>
         </div>
-        <div className="hero-visual">
+        <div className="hx-hero-visual">
           <ArchPortal />
+          {chips.map(({ label, Icon, pos }, i) => (
+            <span className={`hx-chip hx-chip-${pos}`} key={label} style={{ "--i": i } as CSSProperties}>
+              <Icon aria-hidden="true" />
+              {label}
+            </span>
+          ))}
         </div>
       </div>
-      <a className="scroll-cue" href="#week" aria-label="Scroll to what we get up to">
-        <span />
-      </a>
+      <HeroLive />
     </section>
   );
 }
 
-function SplitLine({ text, offset, className }: { text: string; offset: number; className?: string }) {
-  return (
-    <span className={className ? `split-line ${className}` : "split-line"} aria-hidden="true">
-      {Array.from(text).map((ch, i) => (
-        <span className="char" key={i} style={{ "--i": offset + i } as CSSProperties}>
-          {ch === " " ? "\u00a0" : ch}
-        </span>
-      ))}
-    </span>
-  );
-}
-// Mihrab-style pointed arch: nested arches draw in, a night sky with crescent and stars sits inside,
-// two lanterns sway from the apex.
+// Friendly facts that float around the arch.
+const chips = [
+  { label: "Jumu’ah every Friday", Icon: Users, pos: "tl" },
+  { label: "Four prayer rooms", Icon: DoorOpen, pos: "r" },
+  { label: "Free iftars in Ramadan", Icon: MoonStar, pos: "bl" },
+  { label: "Everyone welcome", Icon: HeartHandshake, pos: "br" },
+];
+
+// Mihrab-style pointed arch: nested arches with a night sky, crescent and two lanterns inside.
 const archPath = (inset: number) => {
   const l = 40 + inset;
   const r = 360 - inset;
@@ -74,24 +69,18 @@ function ArchPortal() {
           <clipPath id="arch-inner">
             <path d={archPath(44)} />
           </clipPath>
-          <radialGradient id="arch-sky" cx="50%" cy="78%" r="75%">
-            <stop offset="0" stopColor="#5e0f15" />
-            <stop offset=".55" stopColor="#1c0b0d" />
-            <stop offset="1" stopColor="#0a0909" />
-          </radialGradient>
-          <radialGradient id="moon-glow">
-            <stop offset=".35" stopColor="#d6b777" stopOpacity=".35" />
-            <stop offset="1" stopColor="#d6b777" stopOpacity="0" />
-          </radialGradient>
           <mask id="crescent">
             <rect width="400" height="500" fill="#fff" />
             <circle cx="214" cy="124" r="22" fill="#000" />
           </mask>
+          <radialGradient id="lantern-glow">
+            <stop offset="0" stopColor="#e0a25a" stopOpacity=".45" />
+            <stop offset="1" stopColor="#e0a25a" stopOpacity="0" />
+          </radialGradient>
         </defs>
         <g clipPath="url(#arch-inner)">
-          <rect width="400" height="500" fill="url(#arch-sky)" />
-          <circle className="arch-moon-glow" cx="196" cy="132" r="46" fill="url(#moon-glow)" />
-          <circle cx="200" cy="132" r="24" fill="#d6b777" mask="url(#crescent)" />
+          <rect className="arch-sky" width="400" height="500" />
+          <circle className="arch-moon" cx="200" cy="132" r="24" mask="url(#crescent)" />
           {skyStars.map(([x, y, r, delay], i) => (
             <circle key={i} className="arch-star" cx={x} cy={y} r={r} style={{ animationDelay: `${delay}s` }} />
           ))}
@@ -101,12 +90,14 @@ function ArchPortal() {
         <path className="arch-line arch-mid" d={archPath(22)} pathLength={1} />
         <path className="arch-line arch-inner" d={archPath(44)} pathLength={1} />
         <g className="lantern lantern-left">
+          <circle cx="150" cy="186" r="26" className="lantern-glow" fill="url(#lantern-glow)" />
           <line x1="150" y1="80" x2="150" y2="168" />
           <path d="M141 168 h18 l5 10 -5 22 h-18 l-5 -22 z" />
           <path d="M146 200 h8 l-4 8 z" />
           <circle cx="150" cy="186" r="4" className="lantern-flame" />
         </g>
         <g className="lantern lantern-right">
+          <circle cx="250" cy="164" r="26" className="lantern-glow" fill="url(#lantern-glow)" />
           <line x1="250" y1="80" x2="250" y2="146" />
           <path d="M241 146 h18 l5 10 -5 22 h-18 l-5 -22 z" />
           <path d="M246 178 h8 l-4 8 z" />

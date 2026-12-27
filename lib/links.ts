@@ -7,6 +7,9 @@ export const TIKTOK_URL = "https://www.tiktok.com/@ulisoc";
 export const YOUTUBE_URL = "https://www.youtube.com/@ulisoc";
 export const FACEBOOK_URL = "https://www.facebook.com/ulisoc/";
 export const WHATSAPP_REQUEST_URL = "mailto:ulisocsec@gmail.com?subject=Request%20for%20ULISOC%20WhatsApp%20link";
+// Same committee inbox, with the subject saying which group chat is wanted.
+export const WHATSAPP_BROTHERS_URL = "mailto:ulisocsec@gmail.com?subject=Request%20for%20the%20ULISOC%20brothers%27%20WhatsApp%20link";
+export const WHATSAPP_SISTERS_URL = "mailto:ulisocsec@gmail.com?subject=Request%20for%20the%20ULISOC%20sisters%27%20WhatsApp%20link";
 export const EMAIL_URL = "mailto:ulisocsec@gmail.com";
 // Placeholder until the real mailing list signup exists: swap this for the Mailchimp (or similar) form URL.
 export const MAILING_LIST_URL = "mailto:ulisocsec@gmail.com?subject=Add%20me%20to%20the%20ULISOC%20mailing%20list";

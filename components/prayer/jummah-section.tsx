@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { ArrowUpRight, Info, MapPin, Users } from "lucide-react";
+import { ArrowUpRight, Info, MapPin } from "lucide-react";
 import { WHATSAPP_REQUEST_URL } from "@/lib/links";
 import type { JummahSchedule } from "@/lib/jummah";
 import { DirectionsVideo } from "@/components/prayer/directions-video";
@@ -110,160 +110,123 @@ export function JummahSection({ schedule }: { schedule: JummahSchedule | null })
         },
       ];
 
+  // One row per step, one column per service; a step only one service has shows a dash in the other.
+  const labels = Array.from(new Set(services.flatMap((sv) => sv.steps.map((st) => st.label))));
+  const shownVenues: Venue[] = venue ? [venue] : Object.values(venues);
   return (
-    <section className="wrap jm" id="jummah" aria-labelledby="jummah-title">
-      <div className="jm-head" data-reveal>
-        <div>
-          <p className="eyebrow">
-            {isToday ? <span className="jm-today">Today</span> : "This Friday"} · {formatFriday(date)}
-          </p>
-          <h2 className="display section-title" id="jummah-title">
-            FRIDAY
-            <br />
-            <span className="red">JUMU’AH</span>
-          </h2>
-        </div>
-        <p className="jm-head-copy">
+    <section className="wrap pz-sec" id="jummah" aria-labelledby="jummah-title">
+      <header className="pz-side" data-reveal>
+        <h2 className="pz-title" id="jummah-title">
+          Friday <span className="red">Jumu’ah.</span>
+        </h2>
+        <p className="pz-meta">
+          {isToday ? <span className="jm-today">Today</span> : "This Friday"} · {formatFriday(date)}
+        </p>
+        <p className="pz-intro">
           Two Jumu’ahs on campus every Friday in term, so you can make it between lectures. Brothers and sisters welcome.
         </p>
-      </div>
-
-      <div className="jm-banner" data-reveal>
-        <img src="/images/events/jummah.jpg" alt="Students praying Jumu’ah on campus" />
-        <span className="jm-banner-ar" lang="ar" aria-hidden="true">
-          الجمعة
-        </span>
-        <div className="jm-banner-copy">
-          {venue ? (
-            <>
-              <span className="jm-pill">
-                <MapPin aria-hidden="true" /> This week
-              </span>
-              <strong>{venue.name}</strong>
-              <span>{venue.detail}</span>
-            </>
-          ) : noCampus ? (
-            <>
-              <span className="jm-pill">University holidays</span>
-              <strong>No on-campus Jumu’ah this week</strong>
-              <span>Jumu’ah returns when term starts. Pray at your local masjid in the meantime.</span>
-            </>
-          ) : (
-            <>
-              <span className="jm-pill">Every Friday in term</span>
-              <strong>Two Jumu’ahs on campus</strong>
-              <span>
-                Usually in the Charles Wilson Sports Hall or Percy Gee Studio 0.13. We confirm the venue on the WhatsApp group chats
-                each week.{" "}
-                <a className="jm-join" href={WHATSAPP_REQUEST_URL}>
-                  Join now <span aria-hidden="true">→</span>
-                </a>
-              </span>
-            </>
-          )}
-        </div>
-        {venue && (
-          <span className="jm-banner-actions">
-            {venue.video && (
-              <DirectionsVideo
-                src={venue.video.src}
-                poster={venue.video.poster}
-                title={`Walking to ${venue.name}`}
-                className="jm-directions jm-directions-ghost"
-              />
-            )}
-            <a className="jm-directions" href={venue.maps} target="_blank" rel="noreferrer">
-              Map <ArrowUpRight aria-hidden="true" />
-            </a>
-          </span>
+        {!schedule && (
+          <p className="pz-note">In the university holidays, check the WhatsApp chats before you come.</p>
         )}
-      </div>
+        <a className="pz-side-link" href={WHATSAPP_REQUEST_URL}>
+          Join the WhatsApp group chats <span aria-hidden="true">→</span>
+        </a>
+      </header>
 
-      {!noCampus && (
-        <div className="jm-services">
-          {services.map((service, i) => (
-            <article className="jm-service" key={service.name} data-reveal data-spot style={{ "--d": i } as CSSProperties}>
-              <header className="jm-service-head">
-                <span className="jm-num display">{service.name}</span>
-                <span className="jm-service-label">Jumu’ah</span>
-                <span className="jm-salah">
-                  <small>Salah</small>
-                  <strong className="display">{service.salah}</strong>
-                </span>
-              </header>
-              <ol className="jm-steps">
-                {service.steps.map((step) => (
-                  <li key={step.label} className={step.label === "Salah" ? "is-salah" : undefined}>
-                    <span className="jm-step-node" aria-hidden="true" />
-                    <span className="jm-step-label">{step.label}</span>
-                    <b className={isTime(step.time) ? "jm-step-time" : "jm-step-text"}>{step.time}</b>
-                  </li>
+      <div className="pz-body">
+        {noCampus ? (
+          <div className="pz-notice" data-reveal>
+            <strong>No on-campus Jumu’ah this week</strong>
+            <span>Jumu’ah returns when term starts. Pray at your local masjid in the meantime.</span>
+          </div>
+        ) : (
+          <table className="pz-jt" data-reveal>
+            <caption className="sr-only">Jumu’ah times</caption>
+            <thead>
+              <tr>
+                <td />
+                {services.map((sv) => (
+                  <th scope="col" key={sv.name}>
+                    {sv.name} Jumu’ah
+                  </th>
                 ))}
-              </ol>
-            </article>
-          ))}
-        </div>
-      )}
-      {!venue && !noCampus && (
-        <div className="jm-usual">
-          <p className="jm-usual-title" data-reveal>
-            Usually held at
-          </p>
-          <div className="jm-usual-grid">
-            {Object.values(venues).map((v, i) => (
-              <article className="jm-usual-card" key={v.name} data-reveal style={{ "--d": i } as CSSProperties}>
-                <a className="jm-usual-photo" href={v.maps} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
-                  <img src={v.photo} alt="" loading="lazy" />
-                </a>
-                <div className="jm-usual-body">
-                  <strong>{v.name}</strong>
-                  <span>{v.detail}</span>
-                  <small>{v.sisters}</small>
-                  <span className="jm-usual-actions">
-                    <a className="jm-usual-link" href={v.maps} target="_blank" rel="noreferrer">
-                      Map <ArrowUpRight aria-hidden="true" />
+              </tr>
+            </thead>
+            <tbody>
+              {labels.map((label) => (
+                <tr key={label} className={label === "Salah" ? "is-salah" : undefined}>
+                  <th scope="row">{label}</th>
+                  {services.map((sv) => {
+                    const t = sv.steps.find((st) => st.label === label)?.time;
+                    return (
+                      <td key={sv.name} className={t && !isTime(t) ? "is-text" : undefined}>
+                        {t ?? "–"}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+
+        {!noCampus && (
+          <div className="pz-venues">
+            <h3 className="pz-sub" data-reveal>
+              {venue ? "Where this week" : "Usually held at"}
+            </h3>
+            <ul>
+              {shownVenues.map((v, i) => (
+                <li className="pz-venue" key={v.name} data-reveal style={{ "--d": i } as CSSProperties}>
+                  <span className="pz-venue-photo">
+                    <img src={v.photo} alt="" loading="lazy" />
+                  </span>
+                  <span className="pz-venue-body">
+                    <strong>{v.name}</strong>
+                    <span>{v.detail}</span>
+                    <small>{v.sisters}</small>
+                    {v.credit && (
+                      <a className="pz-credit" href={v.credit.href} target="_blank" rel="noopener noreferrer">
+                        {v.credit.text}
+                      </a>
+                    )}
+                  </span>
+                  <span className="pz-venue-links">
+                    <a href={v.maps} target="_blank" rel="noreferrer">
+                      <MapPin aria-hidden="true" /> Map <ArrowUpRight aria-hidden="true" className="pz-arrow" />
                     </a>
                     {v.video && (
                       <DirectionsVideo
                         src={v.video.src}
                         poster={v.video.poster}
                         title={`Walking to ${v.name}`}
-                        className="jm-usual-link jm-video-btn"
+                        className="pz-venue-video"
                       />
                     )}
                   </span>
-                </div>
-                {v.credit && (
-                  <a className="jm-credit" href={v.credit.href} target="_blank" rel="noopener noreferrer">
-                    {v.credit.text}
-                  </a>
-                )}
-              </article>
-            ))}
+                </li>
+              ))}
+            </ul>
+            {!venue && (
+              <p className="pz-note" data-reveal>
+                We confirm the venue on the WhatsApp group chats each week.
+              </p>
+            )}
           </div>
-          <a className="feature-link jm-insta" href={WHATSAPP_REQUEST_URL} data-reveal>
-            Join the WhatsApp group chats <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      )}
+        )}
 
-      {(venue || schedule?.announcement) && (
-        <div className="jm-notes" data-reveal>
-          {schedule?.announcement && (
-            <p className="jm-announce">
-              <Info aria-hidden="true" />
-              {schedule.announcement}
-            </p>
-          )}
-          {venue && (
-            <p>
-              <Users aria-hidden="true" />
-              {venue.sisters}
-            </p>
-          )}
-          {venue && <p className="jm-small">Khutbah and salah times are approximate. Try to arrive ten minutes early.</p>}
-        </div>
-      )}
+        {(venue || schedule?.announcement) && (
+          <div className="pz-note" data-reveal>
+            {schedule?.announcement && (
+              <p className="jm-announce">
+                <Info aria-hidden="true" />
+                {schedule.announcement}
+              </p>
+            )}
+            {venue && <p>Khutbah and salah times are approximate. Try to arrive ten minutes early.</p>}
+          </div>
+        )}
+      </div>
     </section>
   );
 }

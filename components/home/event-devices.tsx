@@ -17,6 +17,7 @@ export function EventDevices() {
   const [i, setI] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [visible, setVisible] = useState(false);
+  const [seen, setSeen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const n = events.length;
   const p = (i + Math.ceil(n / 2)) % n;
@@ -24,7 +25,7 @@ export function EventDevices() {
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), {threshold: 0.25});
+    const io = new IntersectionObserver(([e]) => { setVisible(e.isIntersecting); if (e.isIntersecting) setSeen(true); }, {threshold: 0.25});
     io.observe(el);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const t = setTimeout(() => { if (reduce) setPlaying(false); }, 0);
@@ -40,17 +41,15 @@ export function EventDevices() {
   const go = (d: number) => setI(v => (v + d + n) % n);
   const cur = events[i];
 
-  return <div className={visible ? "ev-stage is-in" : "ev-stage"} ref={root}>
-    <div className="ev-orbit" aria-hidden="true"/>
-    <div className="ev-devices" data-tilt>
+  return <div className={seen ? "ev-stage is-in" : "ev-stage"} ref={root}>
+    <div className="ev-devices">
     <div className="ev-laptop">
       <div className="ev-lid">
         <div className="ev-screen">
-          <span className="ev-glare" aria-hidden="true"/>
           <div className="ev-bar" aria-hidden="true">
             <span className="ev-dots"><i/><i/><i/></span>
             <span className="ev-url">ULISOC · Events</span>
-            <span className="ev-live"><b/>On campus</span>
+            <span className="ev-live">On campus</span>
           </div>
           <div className="ev-view">
             {events.map((e, k) => <Shot key={e.src} src={e.src} alt={e.alt} active={k === i}/>)}
@@ -68,7 +67,6 @@ export function EventDevices() {
     <div className="ev-phone" aria-hidden="true">
       <div className="ev-notch"/>
       <div className="ev-phone-screen">
-        <span className="ev-glare" aria-hidden="true"/>
         <div className="ev-stories">{events.map((e, k) => <span key={k === p ? `${e.src}-${i}` : e.src} className={k < p ? "done" : k === p ? (playing && visible ? "run" : "done") : ""} style={k === p ? {animationDuration: `${STEP}ms`} : undefined}/>)}</div>
         {events.map((e, k) => <Shot key={e.src} src={e.src} alt="" active={k === p}/>)}
         <div className="ev-phone-cap"><img src="/images/brand/isoc-emblem.png" alt=""/><span>ulisoc</span><em>{events[p].title}</em></div>

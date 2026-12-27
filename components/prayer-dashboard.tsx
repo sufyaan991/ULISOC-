@@ -6,6 +6,9 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getPrayerTimetable, TIMETABLE_COMING_SOON, type MonthRow, type PrayerTimetable } from "@/lib/prayer-times";
 import { homeStyles } from "@/components/home/home-styles";
 import { prayerStyles } from "@/components/prayer/prayer-styles";
+import { pageStyles } from "@/components/site/page-styles";
+import { PrayerNav } from "@/components/prayer/prayer-nav";
+import { homeWorldStyles } from "@/components/home/home-world-styles";
 import { Moon, MoonStar, Sun, SunDim, Sunrise, Sunset, type LucideIcon } from "lucide-react";
 
 type Choice = "early" | "late";
@@ -524,7 +527,7 @@ const roomInformation: Record<
 //   "Dhū al-Qaʿdah",
 //   "Dhū al-Ḥijjah",
 // ];
-function mins(value: string) {
+export function mins(value: string) {
   const [h, m] = value.split(":").map(Number);
   return h * 60 + m;
 }
@@ -539,7 +542,7 @@ function mins(value: string) {
 //   const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((item) => item.type === type)?.value ?? "";
 //   return `${part("day")} ${hijriMonths[Number(part("month")) - 1]} ${part("year")} AH`;
 // }
-type LondonClock = {
+export type LondonClock = {
   year: number;
   month: number;
   day: number;
@@ -547,7 +550,7 @@ type LondonClock = {
   seconds: number;
 };
 // Prayer times are for Leicester, so read the clock in UK time whatever the visitor's device is set to.
-function londonClock(now: Date): LondonClock {
+export function londonClock(now: Date): LondonClock {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Europe/London",
     year: "numeric",
@@ -760,11 +763,94 @@ export function PrayerDashboard({
   // const islamicDate = now ? formatHijriDate(now) : "";
   const islamicDate = row?.hijri ?? "";
   return (
-    <div className={compact ? "prayer-compact" : "home prayer-page"}>
+    <div className={compact ? "prayer-compact" : "home prayer-page hx"}>
       {!compact && (
-        <style dangerouslySetInnerHTML={{ __html: homeStyles + prayerStyles }} />
+        <style dangerouslySetInnerHTML={{ __html: homeStyles + homeWorldStyles + pageStyles + prayerStyles }} />
       )}
       {hero}
+      {!compact && <PrayerNav />}
+      {!compact && (
+        <section className="wrap pz-sec" id="today" aria-labelledby="today-title">
+          <header className="pz-side" data-reveal>
+            <h2 className="pz-title" id="today-title">
+              Today&apos;s <span className="red">times.</span>
+            </h2>
+            <p className="pz-meta">
+              {date}
+              {islamicDate && (
+                <>
+                  <br />
+                  {islamicDate}
+                </>
+              )}
+            </p>
+            <p className="pz-intro">Start times for Leicester. Early or late changes Fajr, Asr and Isha.</p>
+            <div className="prayer-pref">
+              <Tabs value={choice} onValueChange={(v) => setChoice(v as Choice)}>
+                <TabsList className="choice-list" aria-label="Timing">
+                  <TabsTrigger value="early" className="choice">
+                    Early
+                  </TabsTrigger>
+                  <TabsTrigger value="late" className="choice">
+                    Late
+                  </TabsTrigger>
+                </TabsList>
+              </Tabs>
+            </div>
+          </header>
+          <div className="pz-body">
+            {unavailable ? (
+              <p className="prayer-unavailable" data-reveal>
+                {TIMETABLE_COMING_SOON}
+              </p>
+            ) : (
+              <ol
+                className="prayer-list"
+                aria-label="Today's prayer times and sunrise"
+                style={{ "--progress": progress } as CSSProperties}
+                data-reveal
+              >
+                <span className="prayer-rail" aria-hidden="true">
+                  <span />
+                </span>
+                {displayedTimes.map((p, i) => {
+                  const meta = prayerMeta[p.short];
+                  const Icon = meta.icon;
+                  const isActive = !nextMissing && i === activeDisplay;
+                  const passed = !isActive && (tomorrow || nodeTimes[i] <= nowMinutes);
+                  const state = isActive ? " active" : passed ? " passed" : p.short === "Sunrise" ? " sunrise" : "";
+                  const status = isActive
+                    ? `Next${tomorrow ? " · tomorrow" : ""} · ${untilShort(clock, next.begins)}`
+                    : p.short === "Sunrise"
+                      ? passed
+                        ? "Fajr ended"
+                        : "Fajr ends"
+                      : passed
+                        ? "Passed"
+                        : "Upcoming";
+                  return (
+                    <li className={`prayer-row${state}`} key={p.short}>
+                      <span className="row-node" aria-hidden="true" />
+                      <Icon aria-hidden="true" className="row-icon" />
+                      <span className="row-name">
+                        {p.short}
+                        <small>{status}</small>
+                      </span>
+                      <span className="row-ar" lang="ar">
+                        {meta.arabic}
+                      </span>
+                      <strong className="row-time">{isActive ? next.begins : p.begins}</strong>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
+            <button className="pz-more" type="button" onClick={() => setTimetableOpen(true)} disabled={!timetable}>
+              See the whole month <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </section>
+      )}
       {compact && (
       <section className="wrap prayer-section" id={compact ? "prayer" : "today"} aria-labelledby="prayer-title">
         <div className="prayer-head" data-reveal>
@@ -776,7 +862,7 @@ export function PrayerDashboard({
             <h2 className="display section-title" id="prayer-title">
               {compact ? (
                 <>
-                  PRAYER <span className="red">TIMES</span>
+                  Prayer <span className="red">times.</span>
                 </>
               ) : (
                 <>
@@ -817,10 +903,8 @@ export function PrayerDashboard({
           </>
         ) : (
           <div className="prayer-layout">
-            <div className="prayer-feature" data-reveal data-spot>
-              <div className="feature-bg" aria-hidden="true" />
+            <div className="prayer-feature" data-reveal>
               <p className="feature-kicker">
-                <span className="pulse-dot" aria-hidden="true" />
                 {tomorrow ? "Next prayer · tomorrow" : "Next prayer"}
               </p>
               {nextMissing ? (
@@ -915,19 +999,16 @@ export function PrayerDashboard({
       )}
       {jummah}
       {!compact && (
-        <section className="wrap info-grid" id="rooms" aria-labelledby="rooms-title">
-          <div className="rooms-intro" data-reveal>
-            <p className="eyebrow">On campus</p>
-            <h2 className="display section-title" id="rooms-title">
-              WHERE TO
-              <br />
-              <span className="red">PRAY</span>
+        <section className="wrap pz-sec" id="rooms" aria-labelledby="rooms-title">
+          <header className="pz-side" data-reveal>
+            <h2 className="pz-title" id="rooms-title">
+              Prayer <span className="red">rooms.</span>
             </h2>
-            <p className="rooms-copy">
+            <p className="pz-intro">
               Four prayer spaces across campus. Tap a room for access details, wudhu facilities and directions.
             </p>
-          </div>
-          <div className="room-grid">
+          </header>
+          <div className="pz-body room-grid">
             {prayerRooms.map((room, index) => (
               <button
                 className="room-card"
@@ -935,13 +1016,12 @@ export function PrayerDashboard({
                 key={room.id}
                 onClick={() => setActiveRoom(room)}
                 data-reveal
-                data-tilt
+               
                 style={{ "--d": index } as CSSProperties}
               >
                 {room.image && (
                   <span className="room-photo" style={{ backgroundImage: `url(${room.image})` }} aria-hidden="true" />
                 )}
-                <span className="room-number">0{index + 1}</span>
                 <span className="room-campus">{room.campus}</span>
                 <strong>{room.name}</strong>
                 <span className="room-chips">
@@ -981,28 +1061,27 @@ export function PrayerDashboard({
         .preference {
           border: 1px solid var(--border);
           padding: 12px 14px;
-          background: #100e0e;
+          background: #1c1b1b;
           min-width: 210px;
         }
         .preference-label {
           display: block;
-          color: #8c8480;
-          font-size: 11px;
-          text-transform: uppercase;
-          letter-spacing: 0.12em;
+          color: #9c9692;
+          font-size: 13px;
+          letter-spacing: 0;
           margin-bottom: 8px;
         }
         .preference-help {
           display: block;
-          color: #8c8480;
+          color: #9c9692;
           margin-top: 9px;
-          font-size: 11px;
+          font-size: 13px;
         }
         .countdown-card {
-          border: 1px solid #4e2024;
-          padding: 30px;
-          background: linear-gradient(145deg, #170e0f, #100e0e);
-          box-shadow: inset 4px 0 #b3222d;
+          border: 1px solid #2e2c2c;
+          padding: 28px;
+          background: #1c1b1b;
+          box-shadow: inset 4px 0 #b8393a;
         }
         .countdown {
           font-family: var(--font-display);
@@ -1018,7 +1097,7 @@ export function PrayerDashboard({
           align-items: end;
           border-top: 1px solid var(--border);
           padding-top: 18px;
-          color: #aaa;
+          color: #9c9692;
         }
         .target strong {
           font-family: var(--font-display);
@@ -1044,11 +1123,10 @@ export function PrayerDashboard({
           border: 0;
         }
         .prayer-cell span {
-          text-transform: uppercase;
-          color: #8c8480;
+          color: #9c9692;
           font-size: 12px;
           font-weight: 400;
-          letter-spacing: 0.16em;
+          letter-spacing: 0;
         }
         .prayer-cell strong {
           font-family: var(--font-display);
@@ -1057,7 +1135,7 @@ export function PrayerDashboard({
           line-height: 1;
         }
         .prayer-cell.active {
-          background: #b3222d;
+          background: #b8393a;
         }
         .prayer-cell.active span {
           color: #fff;
@@ -1075,17 +1153,16 @@ export function PrayerDashboard({
           align-items: center;
           border: 1px solid var(--border);
           padding: 19px 22px;
-          text-transform: uppercase;
-          font: 700 13px var(--font-body);
-          letter-spacing: 0.08em;
+          font: 500 13px var(--font-body);
+          letter-spacing: 0;
           color: #fff;
           background: transparent;
           cursor: pointer;
           text-align: left;
         }
         .red-action {
-          background: #b3222d;
-          border-color: #b3222d;
+          background: #b8393a;
+          border-color: #b8393a;
         }
         .jummah {
           margin: 0 0 100px;
@@ -1094,8 +1171,8 @@ export function PrayerDashboard({
         }
         .jummah.featured {
           margin-bottom: 54px;
-          background: #b3222d;
-          border-color: #b3222d;
+          background: #b8393a;
+          border-color: #b8393a;
         }
         .jummah-head {
           display: flex;
@@ -1120,11 +1197,11 @@ export function PrayerDashboard({
         }
         .jummah-venue {
           font-size: 22px;
-          font-weight: 800;
+          font-weight: 500;
           margin: 0 0 5px;
         }
         .jummah-detail {
-          color: #aaa;
+          color: #9c9692;
           margin: 0;
         }
         .featured .jummah-detail {
@@ -1143,9 +1220,8 @@ export function PrayerDashboard({
         .directions {
           display: inline-block;
           margin-top: 14px;
-          text-transform: uppercase;
           font-size: 12px;
-          font-weight: 900;
+          font-weight: 500;
           border-bottom: 2px solid currentColor;
           padding-bottom: 4px;
         }
@@ -1166,11 +1242,10 @@ export function PrayerDashboard({
           border-bottom-color: rgba(255, 255, 255, 0.25);
         }
         .jummah-table thead th {
-          color: #c52028;
-          text-transform: uppercase;
-          letter-spacing: 0.12em;
+          color: #e46f62;
+          letter-spacing: 0;
           font-size: 12px;
-          font-weight: 900;
+          font-weight: 500;
           padding-top: 22px;
           padding-bottom: 12px;
         }
@@ -1179,8 +1254,8 @@ export function PrayerDashboard({
         }
         .jummah-table tbody th {
           width: 34%;
-          color: #aaa;
-          font-weight: 600;
+          color: #9c9692;
+          font-weight: 500;
         }
         .featured .jummah-table tbody th {
           color: #fff;
@@ -1195,7 +1270,7 @@ export function PrayerDashboard({
         .jummah-table td.text-cell {
           font-family: inherit;
           font-size: 16px;
-          font-weight: 700;
+          font-weight: 500;
           line-height: 1.3;
         }
         .jummah-table .salah-row th,
@@ -1205,7 +1280,6 @@ export function PrayerDashboard({
         }
         .jummah-table .salah-row th {
           color: #fff;
-          box-shadow: inset 4px 0 #b3222d;
         }
         .featured .jummah-table .salah-row th,
         .featured .jummah-table .salah-row td {
@@ -1232,10 +1306,10 @@ export function PrayerDashboard({
         }
         .jummah-announcement {
           margin: 14px 0 0;
-          font-weight: 700;
+          font-weight: 500;
         }
         .pending {
-          color: #aaa;
+          color: #9c9692;
         }
         .info-grid {
           display: grid;
@@ -1262,7 +1336,7 @@ export function PrayerDashboard({
           grid-row: 1/3;
           grid-column: 2;
           align-self: center;
-          color: #c52028;
+          color: #e46f62;
         }
         @media (max-width: 760px) {
           .prayer-hero {
@@ -1329,7 +1403,7 @@ export function PrayerDashboard({
           margin: 0;
         }
         .islamic-date {
-          color: #c9a96e;
+          color: #d4b27a;
         }
         .target {
           align-items: center;
@@ -1337,8 +1411,8 @@ export function PrayerDashboard({
         }
         .target span {
           font-size: 16px;
-          font-weight: 700;
-          color: #f5f0ed;
+          font-weight: 500;
+          color: #f2ede8;
           letter-spacing: 0.01em;
         }
         .unavailable-link {
@@ -1360,10 +1434,10 @@ export function PrayerDashboard({
           margin-bottom: 64px;
         }
         .prayer-cell.sunrise {
-          background: #100e0e;
+          background: #1c1b1b;
         }
         .prayer-cell.sunrise span {
-          color: #c9a96e;
+          color: #d4b27a;
         }
         .table-row {
           grid-template-columns: 1.4fr repeat(6, 1fr);
@@ -1398,7 +1472,7 @@ export function PrayerDashboard({
           min-height: 250px;
           border: 1px solid var(--border);
           border-radius: 0;
-          background: linear-gradient(145deg, #151011, #0c0a0a);
+          background: #1c1b1b;
           color: #fff;
           padding: 22px;
           text-align: left;
@@ -1406,13 +1480,10 @@ export function PrayerDashboard({
           grid-template-columns: 1fr auto;
           align-content: space-between;
           cursor: pointer;
-          transition:
-            transform 0.2s ease,
-            border-color 0.2s ease;
+          transition: border-color 0.15s ease;
         }
         .room-card:hover {
-          transform: translateY(-3px);
-          border-color: #8d2429;
+          border-color: #4a4748;
         }
         .room-photo {
           position: absolute;
@@ -1420,7 +1491,6 @@ export function PrayerDashboard({
           inset: 0;
           background-size: cover;
           background-position: center 45%;
-          transition: transform 0.35s ease;
         }
         .room-photo:after {
           content: "";
@@ -1430,22 +1500,18 @@ export function PrayerDashboard({
             180deg,
             rgba(8, 7, 7, 0.12) 4%,
             rgba(8, 7, 7, 0.45) 42%,
-            #090808 96%
+            #0f0f0f 96%
           );
         }
-        .room-card:hover .room-photo {
-          transform: scale(1.035);
-        }
         .room-number {
-          color: #e2252e;
-          font-weight: 900;
+          color: #c94546;
+          font-weight: 500;
           text-shadow: 0 1px 8px #000;
         }
         .room-campus {
-          color: #eee5e2;
+          color: #d6d1cc;
           font-size: 12px;
-          text-transform: uppercase;
-          letter-spacing: 0.09em;
+          letter-spacing: 0;
           text-shadow: 0 1px 8px #000;
         }
         .room-card strong {
@@ -1461,13 +1527,12 @@ export function PrayerDashboard({
           justify-content: space-between;
           border-top: 1px solid #ffffff3d;
           padding-top: 15px;
-          color: #ddd4d1;
-          text-transform: uppercase;
+          color: #d6d1cc;
           font-size: 12px;
-          font-weight: 800;
+          font-weight: 500;
         }
         .room-open b {
-          color: #e2252e;
+          color: #c94546;
         }
         @media (max-width: 760px) {
           .room-grid {
@@ -1549,7 +1614,7 @@ function PrayerRoomDetail({ room, onClose, closing }: { room: PrayerRoom; onClos
           overflow: auto;
           border: 1px solid #443738;
           border-radius: 0;
-          background: #090808;
+          background: #0f0f0f;
           padding: 26px;
           display: grid;
           grid-template-columns: minmax(220px, 300px) 1fr;
@@ -1588,24 +1653,23 @@ function PrayerRoomDetail({ room, onClose, closing }: { room: PrayerRoom; onClos
           height: 44px;
           border: 1px solid #ffffff47;
           border-radius: 50%;
-          background: #0b0909dd;
+          background: #0f0f0fdd;
           color: #fff;
           font-size: 28px;
           cursor: pointer;
         }
         .room-close:hover {
-          background: #b3222d;
+          background: #b8393a;
         }
         .room-video {
           position: relative;
           aspect-ratio: 9/16;
           width: 100%;
           max-height: 570px;
-          border: 1px solid #5b292c;
+          border: 1px solid #2e2c2c;
           border-radius: 0;
-          background: #090808;
+          background: #0f0f0f;
           overflow: hidden;
-          box-shadow: inset 4px 0 #b3222d;
         }
         .room-video video {
           display: block;
@@ -1619,14 +1683,13 @@ function PrayerRoomDetail({ room, onClose, closing }: { room: PrayerRoom; onClos
           right: 12px;
           top: 12px;
           border-radius: 0;
-          background: #090808d9;
+          background: #0f0f0fd9;
           border: 1px solid #ffffff35;
           color: #fff;
           padding: 9px 12px;
           text-align: center;
-          text-transform: uppercase;
-          font-size: 10px;
-          font-weight: 900;
+          font-size: 12px;
+          font-weight: 500;
           letter-spacing: 0.05em;
           pointer-events: none;
         }
@@ -1636,7 +1699,7 @@ function PrayerRoomDetail({ room, onClose, closing }: { room: PrayerRoom; onClos
           margin: 10px 0 22px;
         }
         .room-copy > p:not(.eyebrow) {
-          color: #aaa;
+          color: #9c9692;
           line-height: 1.65;
           font-size: 16px;
         }
@@ -1664,7 +1727,7 @@ function PrayerRoomDetail({ room, onClose, closing }: { room: PrayerRoom; onClos
           line-height: 1.4;
         }
         .room-facts .facility-yes {
-          color: #f5f0ed;
+          color: #f2ede8;
         }
         .room-facts .facility-no {
           color: #d7ae65;
@@ -1677,21 +1740,20 @@ function PrayerRoomDetail({ room, onClose, closing }: { room: PrayerRoom; onClos
           background: transparent;
           color: #776f6c;
           padding: 14px 19px;
-          text-transform: uppercase;
           font-size: 12px;
-          font-weight: 900;
+          font-weight: 500;
         }
         .room-copy button {
           cursor: not-allowed;
         }
         .room-map {
-          background: #b3222d;
-          border-color: #b3222d;
+          background: #b8393a;
+          border-color: #b8393a;
           color: #fff;
           transition: background 0.2s ease;
         }
         .room-map:hover {
-          background: #d10a13;
+          background: #b8393a;
         }
         @media (max-width: 720px) {
           .room-backdrop {
@@ -1743,8 +1805,7 @@ function MonthlyTimetable({
   closing: boolean;
 }) {
   const title = new Date(Date.UTC(year, month - 1, 1))
-    .toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" })
-    .toUpperCase();
+    .toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
   // Attached to <body> so printing can hide the rest of the page.
   return createPortal(
     <div className={`timetable-backdrop${closing ? " closing" : ""}`} role="presentation" onMouseDown={onClose}>
@@ -1852,8 +1913,8 @@ function MonthlyTimetable({
           min-height: calc(100vh - 56px);
           margin: auto;
           background: #f7f3ef;
-          color: #100e0e;
-          border-top: 9px solid #b3222d;
+          color: #1c1b1b;
+          border-top: 9px solid #b8393a;
           padding: 30px 34px;
           box-shadow: 0 30px 90px #000;
           animation: window-rise-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -1908,10 +1969,10 @@ function MonthlyTimetable({
           line-height: 1;
         }
         .monthly-brand small {
-          font-size: 10px;
-          letter-spacing: 0.075em;
+          font-size: 12px;
+          letter-spacing: 0;
           margin-bottom: 6px;
-          font-weight: 800;
+          font-weight: 500;
         }
         .monthly-brand strong {
           font-size: 19px;
@@ -1924,15 +1985,14 @@ function MonthlyTimetable({
         }
         .monthly-actions button {
           border: 0;
-          background: #b3222d;
+          background: #b8393a;
           color: #fff;
           padding: 13px 16px;
-          text-transform: uppercase;
-          font-weight: 800;
+          font-weight: 500;
           cursor: pointer;
         }
         .monthly-actions .close-timetable {
-          background: #171313;
+          background: #1f1e1e;
         }
         .monthly-scroll {
           overflow-x: auto;
@@ -1950,9 +2010,8 @@ function MonthlyTimetable({
           font-size: 14px;
         }
         thead th {
-          background: #b3222d;
+          background: #b8393a;
           color: #fff;
-          text-transform: uppercase;
           font-size: 12px;
           letter-spacing: 0.03em;
         }
@@ -1965,9 +2024,9 @@ function MonthlyTimetable({
         }
         .friday th,
         .friday td {
-          background: #971016;
+          background: #a33233;
           color: #fff;
-          font-weight: 800;
+          font-weight: 500;
         }
         .monthly-note {
           display: flex;
@@ -1978,7 +2037,7 @@ function MonthlyTimetable({
           color: #6b615d;
         }
         .monthly-note strong {
-          color: #b3222d;
+          color: #b8393a;
         }
         @media (max-width: 760px) {
           .timetable-backdrop {
@@ -2001,7 +2060,7 @@ function MonthlyTimetable({
             height: 52px;
           }
           .monthly-brand small {
-            font-size: 8px;
+            font-size: 12px;
           }
           .monthly-brand strong {
             font-size: 15px;
@@ -2011,7 +2070,7 @@ function MonthlyTimetable({
             flex-direction: column;
           }
           .monthly-actions button {
-            font-size: 11px;
+            font-size: 13px;
           }
           .monthly-scroll {
             margin-inline: -14px;
@@ -2101,14 +2160,14 @@ function MonthlyTimetable({
           th,
           td {
             padding: 2px 4px;
-            font-size: 8.5px;
+            font-size: 12px;
           }
           thead th {
-            font-size: 8px;
+            font-size: 12px;
           }
           .monthly-note {
             margin-top: 8px;
-            font-size: 8px;
+            font-size: 12px;
           }
         }
       ` }} />

@@ -1,13 +1,39 @@
 import {SiteFrame} from "@/components/site-frame";
 import {Hero} from "@/components/home/hero";
-import {JoinPanels,Marquee} from "@/components/home/home-sections";
-import {homeStyles} from "@/components/home/home-styles";
+import {Faq} from "@/components/home/home-sections";
+import {JoinCards,Welcome,WelcomeBand,WhoTurnsUp} from "@/components/home/home-friendly";
+import {homeFriendlyStyles} from "@/components/home/home-friendly-styles";
+import {homeWorldStyles} from "@/components/home/home-world-styles";
 import {EventShowcase} from "@/components/home/event-showcase";
 import {Partners} from "@/components/home/partners";
 import {RamadanAppeal} from "@/components/home/ramadan-appeal";
 import {PrayerDashboard} from "@/components/prayer-dashboard";
+import {AyahOfTheDay} from "@/components/home/ayah-of-the-day";
+import {ayahIndexFor} from "@/lib/ayat";
 import {currentLondonMonth,getPrayerTimetable} from "@/lib/prayer-times";
 
 export const dynamic="force-dynamic";
 
-export default async function Home(){const {year,month}=currentLondonMonth();/* Disabled Dec 2026: using hardcoded timetable: const timetable=await getPrayerTimetable(year,month).catch(()=>null); */const timetable=getPrayerTimetable(year,month);return <SiteFrame active="home" flush><div className="home home-index"><style>{homeStyles}</style><Hero/><Marquee/><RamadanAppeal/><PrayerDashboard timetable={timetable} compact/><EventShowcase/><Partners/><JoinPanels/></div></SiteFrame>}
+export default async function Home(){
+  const {year,month}=currentLondonMonth();
+  /* Disabled Dec 2026: using hardcoded timetable: const timetable=await getPrayerTimetable(year,month).catch(()=>null); */
+  const timetable=getPrayerTimetable(year,month);
+  const now=new Date();
+  const ayahDate=now.toLocaleDateString("en-GB",{day:"numeric",month:"long",timeZone:"Europe/London"});
+  return <SiteFrame active="home" flush>
+    <div className="hx">
+      <style>{homeWorldStyles+homeFriendlyStyles}</style>
+      <Hero/>
+      <WelcomeBand/>
+      <Welcome/>
+      <Partners/>
+      <RamadanAppeal/>
+      <PrayerDashboard timetable={timetable} compact/>
+      <AyahOfTheDay initial={ayahIndexFor(now)} dateLabel={ayahDate}/>
+      <EventShowcase/>
+      <WhoTurnsUp/>
+      <Faq/>
+      <JoinCards/>
+    </div>
+  </SiteFrame>;
+}

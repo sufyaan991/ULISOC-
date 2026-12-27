@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { BookOpen, HandHeart, Mail, MessageCircle, Moon, Sparkles, Users, UtensilsCrossed } from "lucide-react";
-import { MAILING_LIST_URL, WHATSAPP_REQUEST_URL } from "@/lib/links";
+import { ArrowRight, BookOpen, HandHeart, Mail, MessageCircle, Moon, Sparkles, Users, UtensilsCrossed } from "lucide-react";
+import { MAILING_LIST_URL, SU_TICKETS_URL, WHATSAPP_BROTHERS_URL, WHATSAPP_SISTERS_URL } from "@/lib/links";
 
 const d = (n: number) => ({ "--d": n }) as CSSProperties;
 
@@ -80,14 +80,14 @@ export function WeekByWeek() {
       icon: BookOpen,
       when: "Weekly",
       title: "Roots",
-      body: "Grounded, relaxed classes on the deen. Ask the questions you’ve always wanted to ask.",
+      body: "Classes on the deen with Roots Academy, with time for your questions.",
       photo: { src: "/images/events/roots.jpg", alt: "Roots Academy logo", caption: "Roots Academy", square: true },
     },
     {
       icon: Users,
       when: "Termly",
       title: "Brothers’ events",
-      body: "Sports, games nights and food. Come for the vibes, stay for the brotherhood.",
+      body: "Sports, games nights and food with the brothers.",
       photo: {
         src: "/images/events/brothers-circle.jpg",
         alt: "Brothers sitting together in a circle at a ULISOC gathering",
@@ -100,7 +100,7 @@ export function WeekByWeek() {
       icon: Sparkles,
       when: "Termly",
       title: "Sisters’ events",
-      body: "Socials, circles and trips built by sisters, for sisters. A space to unwind and connect.",
+      body: "Socials, circles and trips run by sisters, for sisters.",
       photo: {
         src: "/images/events/sisters-henna.jpg",
         alt: "Sisters showing henna designs at a ULISOC charity henna stall",
@@ -111,7 +111,7 @@ export function WeekByWeek() {
       icon: HandHeart,
       when: "Every year",
       title: "Charity Week",
-      body: "A week of challenges, bake sales and auctions raising thousands for children worldwide.",
+      body: "A week of challenges, bake sales and auctions raising money for children worldwide.",
       photo: {
         src: "/images/events/charity-week-dinner.jpg",
         alt: "ULISOC members celebrating together at a Charity Week dinner",
@@ -123,7 +123,7 @@ export function WeekByWeek() {
       icon: UtensilsCrossed,
       when: "Every Ramadan",
       title: "Free iftars",
-      body: "Break your fast with hundreds of students. Nobody on campus should open their fast alone.",
+      body: "Free iftar on campus with other students, every night of Ramadan.",
       photo: {
         src: "/images/events/iftar.jpg",
         alt: "Students sitting together on the floor sharing iftar on campus",
@@ -134,7 +134,7 @@ export function WeekByWeek() {
   return (
     <section className="wrap week" id="week" aria-labelledby="week-title">
       <SectionHead
-        aside={<p>Whatever you’re looking for (faith, friendship or just a good time), there’s a place for you here.</p>}
+        aside={<p>Prayer, classes, socials and charity. All welcome.</p>}
       >
         <span id="week-title">
           WHAT WE
@@ -149,8 +149,8 @@ export function WeekByWeek() {
             key={item.title}
             data-reveal
             style={d(i % 3)}
-            data-tilt
-            data-spot
+           
+           
           >
             <div className="week-card-top">
               <span className="week-icon">
@@ -186,47 +186,80 @@ export function WeekByWeek() {
   );
 }
 
+// The close: a soft red field where the star pattern finally tiles the whole surface,
+// individuals become one pattern. Two ways in: the group chats and the mailing list.
 export function JoinPanels() {
   return (
-    <section className="wrap join-block" aria-labelledby="join-title">
-      <h2 className="display join-title" id="join-title" data-reveal>
-        COME FOR THE EVENTS.
-        <br />
-        <span className="red">STAY FOR THE FAMILY.</span>
-      </h2>
-      <div className="join-grid">
-        <a className="join-card" href={WHATSAPP_REQUEST_URL} data-reveal data-spot>
-          <span className="join-card-head">
-            <MessageCircle aria-hidden="true" /> Get in the group chats
-          </span>
-          <span className="join-copy">Email the committee and we’ll send you the right brothers’ or sisters’ WhatsApp chat.</span>
-          <span className="join-link">
-            Request the link <b aria-hidden="true">→</b>
-          </span>
-        </a>
-        <a className="join-card" href={MAILING_LIST_URL} data-reveal style={d(1)} data-spot>
-          <span className="join-card-head">
-            <Mail aria-hidden="true" /> Join the mailing list
-          </span>
-          <span className="join-copy">The big announcements, straight to your inbox. No spam.</span>
-          <span className="join-link">
-            Subscribe <b aria-hidden="true">→</b>
-          </span>
-        </a>
+    <section className="hx-join-block" aria-labelledby="join-title">
+      <div className="hx-tiling" data-reveal aria-hidden="true">
+        <svg width="100%" height="100%">
+          <defs>
+            <pattern id="hx-girih" width="60" height="60" patternUnits="userSpaceOnUse">
+              <g fill="none" stroke="currentColor" strokeWidth="1">
+                <circle cx="0" cy="0" r="30" />
+                <circle cx="60" cy="0" r="30" />
+                <circle cx="0" cy="60" r="30" />
+                <circle cx="60" cy="60" r="30" />
+                <circle cx="30" cy="30" r="30" />
+              </g>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#hx-girih)" />
+        </svg>
+      </div>
+      <div className="wrap hx-join-inner">
+        <h2 className="hx-title hx-join-title" id="join-title" data-reveal>
+          <span className="hx-line"><span>Come for the events.</span></span>
+          <span className="hx-line"><span>Stay for the family.</span></span>
+        </h2>
+        <div className="hx-join-grid">
+          <div className="hx-join-card" data-reveal>
+            <h3>
+              <MessageCircle aria-hidden="true" /> Get in the group chats
+            </h3>
+            <p>Email the committee and we&rsquo;ll send you the right brothers&rsquo; or sisters&rsquo; WhatsApp chat.</p>
+            <div className="hx-join-actions">
+              <a className="hx-btn hx-btn-cream" href={WHATSAPP_BROTHERS_URL}>
+                <span>Brothers&rsquo; chat</span> <ArrowRight aria-hidden="true" />
+              </a>
+              <a className="hx-btn hx-btn-line" href={WHATSAPP_SISTERS_URL}>
+                <span>Sisters&rsquo; chat</span> <ArrowRight aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+          <div className="hx-join-card" data-reveal style={d(1)}>
+            <h3>
+              <Mail aria-hidden="true" /> Join the mailing list
+            </h3>
+            <p>Event announcements by email.</p>
+            <div className="hx-join-actions">
+              <a className="hx-btn hx-btn-line" href={MAILING_LIST_URL}>
+                <span>Email us to join</span> <ArrowRight aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
 
+// "New here?": the questions people actually ask before turning up.
 export function Faq() {
-  const faqs = [
+  const faqs: { q: string; a: ReactNode }[] = [
     {
       q: "Do I have to be Muslim to come along?",
       a: "Not at all. Our events are open to everyone. If you’re curious about Islam, come say salam. Nobody will put you on the spot.",
     },
     {
       q: "Where do I buy event tickets?",
-      a: "When we run a ticketed event, tickets go on sale through our Leicester SU society page and we announce it on Instagram.",
+      a: (
+        <>
+          When we run a ticketed event, tickets go on sale through our{" "}
+          <a href={SU_TICKETS_URL} target="_blank" rel="noopener noreferrer">Leicester SU society page</a> and we announce it
+          on Instagram.
+        </>
+      ),
     },
     {
       q: "Is there space for sisters at Jumu’ah?",
@@ -238,38 +271,39 @@ export function Faq() {
     },
     {
       q: "Can I help run events or join the committee?",
-      a: "Absolutely. We’re always looking for volunteers. Message us on Instagram or get in touch through the contact page.",
+      a: (
+        <>
+          Yes. Pick a team and apply on the <Link href="/get-involved">Get involved page</Link>, or volunteer at iftar in
+          Ramadan.
+        </>
+      ),
     },
   ];
   return (
-    <section className="wrap faq" aria-labelledby="faq-title">
-      <SectionHead
-        eyebrow="New here?"
-        aside={
-          <p>
+    <section className="hx-sec faq" aria-labelledby="faq-title">
+      <div className="wrap faq-grid">
+        <div className="faq-head">
+          <h2 className="hx-title" id="faq-title" data-reveal>
+            <span className="hx-line"><span>New</span></span>
+            <span className="hx-line"><span className="hx-red">here?</span></span>
+          </h2>
+          <p data-reveal>
             Still unsure? <Link href="/contact">Get in touch</Link> and a committee member will get back to you.
           </p>
-        }
-      >
-        <span id="faq-title">
-          GOOD
-          <br />
-          <span className="red">QUESTIONS</span>
-        </span>
-      </SectionHead>
-      <div className="faq-list">
-        {faqs.map((f, i) => (
-          <details key={f.q} data-reveal style={d(i % 3)}>
-            <summary>
-              <span className="faq-num">{String(i + 1).padStart(2, "0")}</span>
-              <span className="faq-q">{f.q}</span>
-              <span className="faq-plus" aria-hidden="true" />
-            </summary>
-            <div className="faq-a">
-              <p>{f.a}</p>
-            </div>
-          </details>
-        ))}
+        </div>
+        <div className="faq-list" data-reveal>
+          {faqs.map((f) => (
+            <details key={f.q}>
+              <summary>
+                <span className="faq-q">{f.q}</span>
+                <span className="faq-plus" aria-hidden="true" />
+              </summary>
+              <div className="faq-a">
+                <p>{f.a}</p>
+              </div>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );

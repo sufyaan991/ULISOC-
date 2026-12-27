@@ -1,84 +1,57 @@
 // Home page styles, rendered inline so they always ship with the page HTML (no separately cached CSS file).
 export const homeStyles = String.raw`
 /* Home page. Scoped under .home so it wins over the dashboard's inline base styles. */
-.home{--ease:cubic-bezier(.16,1,.3,1);--gold:#c9a96e;overflow-x:clip}
+.home{--ease:cubic-bezier(.16,1,.3,1);--gold:#d4b27a;overflow-x:clip}
 .home .section-title{font-size:clamp(58px,8vw,118px);line-height:.84}
 
 /* Home page only (.home-index is not on /prayer, which shares this file).
    One 4px spacing scale. Sections own half the gap each, so two neighbours add up to 2 x --section-y:
    112px desktop, 88px tablet, 64px mobile. */
 .home-index{--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--section-y:56px;--head-gap:var(--s-7);--col-gap:var(--s-7);--stack-gap:var(--s-6);--btn-h:52px;--ctl:44px}
-.home.home-index .btn,.home-index :is(.feature-btn,.feature-link){min-height:var(--btn-h);padding:0 var(--s-5);gap:var(--s-4);font-size:13px;letter-spacing:.12em}
+.home.home-index .btn,.home-index :is(.feature-btn,.feature-link){min-height:48px;padding:0 var(--s-5);gap:var(--s-4);font-size:15px}
 
 /* ---------- Hero ---------- */
-.home .hero{position:relative;isolation:isolate;min-height:min(calc(100svh - 82px),960px);display:flex;align-items:center;padding:var(--s-8) 0 var(--section-y);overflow:hidden}
-.hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.hero-grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 70% 65% at 65% 40%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse 70% 65% at 65% 40%,#000 15%,transparent 75%);animation:grid-pan 24s linear infinite}
-.hero-callig{position:absolute;left:0;right:0;bottom:-40px;height:336px;background:url(/images/brand/hero-banner.png) repeat-x 0 0/1032px 336px;opacity:.075;translate:0 var(--py,0px);-webkit-mask-image:linear-gradient(to top,#000 20%,transparent);mask-image:linear-gradient(to top,#000 20%,transparent);animation:callig-drift 70s linear infinite}
-.hero-glow{position:absolute;width:62vmax;height:62vmax;right:-18vmax;top:-24vmax;background:radial-gradient(closest-side,#b3222d5c,transparent);animation:glow-float 13s ease-in-out infinite alternate}
-.hero-glow:after{content:"";position:absolute;width:70%;height:70%;left:-70%;top:85%;background:radial-gradient(closest-side,#c9a96e1f,transparent);animation:glow-float 17s ease-in-out infinite alternate-reverse}
-.hero-spot{position:absolute;inset:0;background:radial-gradient(520px circle at var(--mx,70%) var(--my,35%),#b3222d26,transparent 55%);transition:background .2s}
-.hero-arabic{position:absolute;right:-2vw;bottom:2vh;font-size:clamp(120px,21vw,340px);line-height:1;color:transparent;-webkit-text-stroke:1px #f3efec12;white-space:nowrap;direction:rtl;translate:0 var(--py,0px);font-family:"Geeza Pro","Noto Naskh Arabic","Segoe UI",serif}
+.home .hero{position:relative;min-height:min(calc(100svh - 120px),880px);display:flex;align-items:center;padding:var(--s-8) 0 calc(var(--section-y) * 2)}
 .hero-inner{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.85fr);gap:var(--col-gap);align-items:center}
-.hero-eyebrow{display:flex;align-items:center;gap:12px;margin:0;animation:fade-up .9s var(--ease) .05s backwards}
-.pulse-dot{position:relative;display:inline-block;width:8px;height:8px;border-radius:50%;background:#ef4b3f;flex:none}
-.pulse-dot:after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:pulse-ring 1.8s var(--ease) infinite}
-/* Each title line is ~3.53em wide (one span per letter for the animation), so size it from
-   the copy column (27cqi) as well as the viewport: otherwise wide windows (e.g. 1536px laptops)
-   push "YOUR HOME" past the column and it breaks between letters. */
-.hero-copy{container-type:inline-size}
-.hero-title{font-size:clamp(86px,min(13.2vw,27cqi),214px);line-height:.84;margin:0 0 var(--s-5);letter-spacing:.005em}
-.split-line{display:block;overflow:hidden;white-space:nowrap;padding:.04em 0 .02em;margin-bottom:-.04em}
-.split-line .char{display:inline-block;animation:char-in 1s var(--ease) calc(var(--i) * 42ms + 120ms) backwards}
-.hero-lede{max-width:520px;margin:0 0 var(--s-6);font-size:18px;line-height:1.65;color:#b9b0ac;animation:fade-up 1s var(--ease) .75s backwards}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:var(--s-3);animation:fade-up 1s var(--ease) .9s backwards}
+.hero-eyebrow{margin:0 0 var(--s-5);color:#9c9692;font-size:15px;font-weight:500}
+/* Sized from the copy column (cqi) as well as the viewport so "YOUR HOME" never wraps on wide laptops. */
+.hero-copy{container-type:inline-size;animation:fade-up .45s var(--ease) both}
+.hero-title{font-size:clamp(86px,min(13.2vw,27cqi),200px);line-height:.86;margin:0 0 var(--s-5)}
+.hero-line{display:block;white-space:nowrap}
+.hero-lede{max-width:520px;margin:0 0 var(--s-6);font-size:18px;line-height:1.6;color:#bcb6b1}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:var(--s-3)}
 
 /* Buttons */
-.home .btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:22px;padding:19px 26px;font:800 13px/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;transform:translate3d(var(--tx,0px),var(--ty,0px),0);transition:transform .4s var(--ease),color .35s ease,border-color .35s ease}
-.home .btn:before{content:"";position:absolute;inset:0;z-index:-1;transform:scaleY(0);transform-origin:50% 100%;transition:transform .5s var(--ease)}
-.home .btn:hover:before,.home .btn:focus-visible:before{transform:scaleY(1)}
-.home .btn b{display:inline-block;transition:transform .4s var(--ease)}
-.home .btn:hover b{transform:translate(3px,-3px) scale(1.15)}
-.btn-red{background:#b3222d;color:#fff}
-.btn-red:before{background:#f3efec}
-.btn-red:hover,.btn-red:focus-visible{color:#0a0909}
-.btn-red:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,#ffffff40 50%,transparent 65%);transform:translateX(-120%);animation:sheen 3.6s ease-in-out 2s infinite}
-.btn-ghost{border:1px solid #f3efec4d;color:#f3efec}
-.btn-ghost:before{background:#b3222d}
-.btn-ghost:hover,.btn-ghost:focus-visible{border-color:#b3222d;color:#fff}
+.home .btn{display:inline-flex;align-items:center;gap:16px;padding:0 24px;min-height:48px;font:500 15px/1 var(--font-body);transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .12s ease}
+.home .btn:active{transform:scale(.98)}
+.btn-red{background:#b8393a;color:#fff}
+.btn-red:hover,.btn-red:focus-visible{background:#a33233}
+.btn-ghost{border:1px solid #f2ede833;color:#f2ede8}
+.btn-ghost:hover,.btn-ghost:focus-visible{border-color:#f2ede880}
 
 /* Arch portal */
-.hero-visual{position:relative;width:100%;max-width:440px;aspect-ratio:4/5;justify-self:end;animation:fade-in 1.4s ease .3s backwards}
-.hero-visual:before{content:"";position:absolute;inset:10% 0 0;background:radial-gradient(closest-side,#b3222d40,transparent);animation:breathe 7s ease-in-out infinite}
+.hero-visual{position:relative;width:100%;max-width:420px;aspect-ratio:4/5;justify-self:end}
 .arch-portal{position:absolute;inset:0;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
 .arch-portal svg{width:100%;height:100%;overflow:visible}
 .arch-line{fill:none;stroke-linecap:round}
-.arch-outer{stroke:#b3222d;stroke-width:2.2}
-.arch-mid{stroke:#c9a96e;stroke-width:1.2;opacity:.8}
-.arch-inner{stroke:#f3efec;stroke-width:1;opacity:.35}
-.arch-floor{stroke:#c9a96e;stroke-width:1;opacity:.35}
-.arch-star{fill:#f3efec;animation:twinkle 3.6s ease-in-out infinite}
-.arch-moon-glow{animation:twinkle 6s ease-in-out infinite}
-.lantern{fill:none;stroke:#c9a96e;stroke-width:1.2;transform-box:view-box;animation:lantern-sway 5s ease-in-out infinite}
-.lantern-left{transform-origin:150px 80px}
-.lantern-right{transform-origin:250px 80px;animation-duration:6.2s;animation-delay:-1.4s}
-.lantern path:first-of-type{fill:#c9a96e1a}
-.lantern-flame{fill:#ef8a3f;stroke:none;filter:drop-shadow(0 0 6px #ef8a3f);animation:flicker 1.8s ease-in-out infinite alternate}
-.arch-emblem{position:absolute;left:50%;top:70%;width:26%;translate:-50% -50%;opacity:.95;filter:drop-shadow(0 0 24px #b3222dcc);animation:float 6s ease-in-out infinite}
-@keyframes twinkle{50%{opacity:.2}}
-@keyframes lantern-sway{0%,100%{rotate:-3deg}50%{rotate:3deg}}
-@keyframes flicker{to{opacity:.6;r:3.4}}
-.scroll-cue{position:absolute;left:50%;bottom:0;width:1px;height:calc(var(--section-y) - var(--s-2));background:#ffffff26;overflow:hidden}
-.scroll-cue span{position:absolute;left:0;top:0;width:1px;height:40%;background:#ef4b3f;animation:scroll-line 2s var(--ease) infinite}
+.arch-outer{stroke:#b8393a;stroke-width:2}
+.arch-mid{stroke:#d4b27a;stroke-width:1.2;opacity:.7}
+.arch-inner{stroke:#f2ede8;stroke-width:1;opacity:.3}
+.arch-floor{stroke:#d4b27a;stroke-width:1;opacity:.3}
+.arch-star{fill:#f2ede8;opacity:.7}
+.lantern{fill:none;stroke:#d4b27a;stroke-width:1.2}
+.lantern path:first-of-type{fill:#d4b27a1a}
+.lantern-flame{fill:#e0a25a;stroke:none}
+.arch-emblem{position:absolute;left:50%;top:70%;width:26%;translate:-50% -50%}
 
 /* ---------- Marquee ---------- */
 .marquee{position:relative;padding:0;overflow:hidden}
-.marquee-band{position:relative;margin:0;overflow:hidden;background:#b3222d;padding:13px 0;box-shadow:0 18px 40px #0008}
+.marquee-band{position:relative;margin:0;overflow:hidden;background:#b8393a;padding:12px 0}
 .marquee-track{display:flex;width:max-content;animation:marquee 60s linear infinite}
 .marquee:hover .marquee-track{animation-play-state:paused}
 .marquee-group{display:flex;flex:none}
-.marquee-group span{display:inline-flex;align-items:center;font-family:var(--font-display);font-size:clamp(26px,3vw,40px);line-height:1;text-transform:uppercase;white-space:nowrap;color:#fff}
-.marquee-group i{font-style:normal;font-size:.5em;margin:0 26px;color:#0a0909}
+.marquee-group span{text-transform:uppercase;display:inline-flex;align-items:center;font-family:var(--font-display);font-size:clamp(26px,3vw,40px);line-height:1;white-space:nowrap;color:#fff}
+.marquee-group i{font-style:normal;font-size:.5em;margin:0 26px;color:#141414}
 
 /* ---------- Prayer ---------- */
 .home .prayer-section{padding:var(--section-y) 0}
@@ -87,170 +60,129 @@ export const homeStyles = String.raw`
 .prayer-head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-5) var(--col-gap);flex-wrap:wrap;margin-bottom:var(--head-gap)}
 .prayer-head .section-title{margin-top:0}
 .prayer-pref{display:flex;align-items:center;gap:var(--s-3)}
-.prayer-pref-label{color:#8c8480;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-.prayer-unavailable{margin:0 0 var(--s-4);padding:var(--s-5);border:1px solid #4e2024;box-shadow:inset 3px 0 #b3222d;background:#100d0d;color:#e9e1dc;font-size:16px;line-height:1.6}
+.prayer-pref-label{color:#9c9692;font-size:14px;font-weight:500}
+.prayer-unavailable{margin:0 0 var(--s-4);padding:var(--s-5);border:1px solid #2e2c2c;box-shadow:inset 3px 0 #b8393a;background:#100d0d;color:#d6d1cc;font-size:16px;line-height:1.6}
 .prayer-links{display:flex;gap:var(--s-3);flex-wrap:wrap}
 .prayer-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:var(--col-gap);align-items:stretch}
 
 /* Next-prayer feature panel */
-.prayer-feature{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-height:464px;padding:var(--s-6);border:1px solid #b3222d;background:linear-gradient(150deg,#b3222d,#6d1018 68%,#3a0a0e);box-shadow:0 30px 70px #b3222d30}
-.feature-bg{position:absolute;inset:-20% -10%;z-index:-1;background:url(/images/brand/hero-banner.png) repeat 0 0/720px auto;opacity:.08;animation:callig-drift 90s linear infinite}
-.prayer-feature:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(380px circle at var(--mx,80%) var(--my,20%),#ffffff1f,transparent 60%)}
-.feature-kicker{display:flex;align-items:center;gap:var(--s-2);margin:0;color:#fff;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
-.feature-kicker .pulse-dot{background:#fff}
+.prayer-feature{position:relative;display:flex;flex-direction:column;min-height:464px;padding:var(--s-6);background:#b8393a}
+.feature-kicker{margin:0;color:#ffffffd9;font-size:15px;font-weight:500}
 .feature-main{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-4) var(--s-5);flex-wrap:wrap}
 .feature-name h3{margin:0;font-size:clamp(90px,10vw,156px);line-height:.8;color:#fff}
-.feature-ar{display:block;margin-top:var(--s-3);font-family:"Geeza Pro","Noto Naskh Arabic","Segoe UI",serif;font-size:30px;line-height:1;color:#f3d9a8}
+.feature-ar{display:block;margin-top:var(--s-3);font-family:"Geeza Pro","Noto Naskh Arabic","Segoe UI",serif;font-size:30px;line-height:1;color:#d4b27a}
 .feature-time{text-align:right}
 .feature-time strong{display:block;font-size:clamp(58px,6vw,92px);line-height:.85;color:#fff;font-variant-numeric:tabular-nums}
-.feature-time span{display:inline-block;margin-top:var(--s-3);padding:var(--s-1) var(--s-2);background:#0a0909;color:#fff;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.feature-time span{display:inline-block;margin-top:var(--s-3);color:#ffffffd9;font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
 .feature-bar{margin:var(--s-5) 0;height:3px;background:#ffffff2e}
-.feature-bar span{display:block;height:100%;background:#fff;box-shadow:0 0 12px #fff9;transition:width 1s linear}
+.feature-bar span{display:block;height:100%;background:#fff;transition:width 1s linear}
 .feature-actions{display:flex;gap:var(--s-3);flex-wrap:wrap}
-.feature-btn,.feature-link{display:inline-flex;align-items:center;gap:16px;padding:15px 18px;font:800 12px/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background-color .3s ease,color .3s ease,border-color .3s ease}
-.feature-btn{appearance:none;border:1px solid #f3efec;background:#f3efec;color:#0a0909}
-.feature-btn:hover,.feature-btn:focus-visible{background:#0a0909;border-color:#0a0909;color:#fff}
+.feature-btn,.feature-link{display:inline-flex;align-items:center;gap:16px;padding:0 20px;min-height:48px;font:500 15px/1 var(--font-body);cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+.feature-btn{appearance:none;border:1px solid #f2ede8;background:#f2ede8;color:#141414}
+.feature-btn:hover,.feature-btn:focus-visible{background:#fff;border-color:#fff}
 .feature-link{border:1px solid #ffffff66;color:#fff}
 .feature-link:hover,.feature-link:focus-visible{background:#ffffff1a;border-color:#fff}
-.feature-btn span,.feature-link span{transition:transform .4s var(--ease)}
-.feature-btn:hover span{transform:translate(3px,-3px)}
-.feature-link:hover span{transform:translateY(3px)}
 
 /* Vertical prayer list with day rail */
 .home .prayer-list{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-rows:repeat(6,1fr)}
-.prayer-rail{position:absolute;left:34px;top:0;bottom:0;width:1px;background:#2a2525}
-.prayer-rail span{position:absolute;left:0;top:0;width:100%;height:calc(var(--progress,0) * 100%);background:linear-gradient(#5e0f15,#ef4b3f);transition:height 1s linear}
-.prayer-row{position:relative;display:grid;grid-template-columns:68px 24px minmax(0,1fr) auto auto;align-items:center;gap:0 var(--s-4);min-height:72px;padding-right:var(--s-5);border-bottom:1px solid #1c1818;transition:background-color .3s ease}
+.prayer-rail{position:absolute;left:34px;top:0;bottom:0;width:1px;background:#2e2c2c}
+.prayer-rail span{position:absolute;left:0;top:0;width:100%;height:100%;background:#b8393a;transform-origin:50% 0;transform:scaleY(var(--progress,0));transition:transform 1s linear}
+.prayer-row{position:relative;display:grid;grid-template-columns:68px 24px minmax(0,1fr) auto auto;align-items:center;gap:0 var(--s-4);min-height:72px;padding-right:var(--s-5);border-bottom:1px solid #232222;transition:background-color .15s ease}
 .prayer-row:last-child{border-bottom:0}
-.prayer-row:hover{background:#141011}
-.row-node{justify-self:center;width:9px;height:9px;rotate:45deg;background:#0a0909;border:1px solid #4a3f3d;position:relative;z-index:1;transition:all .4s ease}
-.prayer-row.passed .row-node{background:#b3222d;border-color:#b3222d}
-.prayer-row.active .row-node{width:13px;height:13px;background:#fff;border-color:#fff;box-shadow:0 0 0 4px #b3222d66,0 0 16px #ef4b3f}
-.row-icon{width:20px;height:20px;color:#ef4b3f;stroke-width:1.8}
-.row-name{display:flex;flex-direction:column;font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#f3efec}
-.row-name small{margin-top:5px;font-size:10px;letter-spacing:.16em;color:#6f6764}
+.prayer-row:hover{background:#1d1c1c}
+.row-node{justify-self:center;width:9px;height:9px;rotate:45deg;background:#141414;border:1px solid #4a4748;position:relative;z-index:1}
+.prayer-row.passed .row-node{background:#b8393a;border-color:#b8393a}
+.prayer-row.active .row-node{width:13px;height:13px;background:#fff;border-color:#fff}
+.row-icon{width:18px;height:18px;color:#9c9692;stroke-width:1.5}
+.row-name{display:flex;flex-direction:column;font-size:16px;font-weight:500;color:#f2ede8}
+.row-name small{margin-top:4px;font-size:13px;font-weight:400;color:#9c9692}
 .row-ar{font-family:"Geeza Pro","Noto Naskh Arabic","Segoe UI",serif;font-size:18px;color:var(--gold)}
-.row-time{font-family:var(--font-display);font-weight:400;font-size:42px;line-height:1;font-variant-numeric:tabular-nums;color:#f5f0ed;min-width:2.6em;text-align:right}
+.row-time{font-family:var(--font-display);font-weight:400;font-size:42px;line-height:1;font-variant-numeric:tabular-nums;color:#f2ede8;min-width:2.6em;text-align:right}
 .prayer-row.passed :is(.row-time,.row-name,.row-icon,.row-ar){opacity:.38}
 .prayer-row.sunrise :is(.row-icon,.row-name){color:var(--gold)}
-.prayer-row.active{background:linear-gradient(90deg,#b3222d38,transparent 85%);box-shadow:inset 3px 0 #b3222d}
-.prayer-row.active .row-name small{color:#ef4b3f}
+.prayer-row.active{background:#221f1f;box-shadow:inset 3px 0 #b8393a}
+.prayer-row.active .row-name small{color:#e46f62}
+.prayer-row.active .row-icon{color:#e46f62}
 .prayer-row.active .row-time{color:#fff}
 .home .jummah{margin-bottom:0}
 
 /* ---------- Shared section heads ---------- */
 .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px 60px;flex-wrap:wrap;margin-bottom:48px}
 .section-head .section-title{margin-top:14px}
-.section-aside p,.rooms-copy{max-width:380px;margin:0;color:#a29a96;font-size:16px;line-height:1.65}
-.section-aside a{color:#fff;border-bottom:1px solid #b3222d}
+.section-aside p,.rooms-copy{max-width:380px;margin:0;color:#bcb6b1;font-size:16px;line-height:1.6}
+.section-aside a{color:#fff;border-bottom:1px solid #b8393a}
 @media(scripting:enabled) and (prefers-reduced-motion:no-preference){
-  .home .is-in .section-title{animation:wipe 1.15s cubic-bezier(.77,0,.18,1) .1s backwards}
 }
 
 /* ---------- Week by week ---------- */
 .home .week,.home .faq{padding-top:130px}
 .home .prayer-section+.week{padding-top:150px}
 .week-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.week-card{position:relative;isolation:isolate;overflow:hidden;min-height:0;padding:28px;display:flex;flex-direction:column;border:1px solid var(--border);background:linear-gradient(160deg,#151011,#0b0a0a);transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,border-color .35s ease}
-.week-card:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),#b3222d38,transparent 60%);opacity:0;transition:opacity .35s}
-.week-card:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#b3222d;transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease)}
-.week-card:hover{border-color:#5a2226}
-.week-card:hover:before{opacity:1}
-.week-card:hover:after{transform:scaleX(1)}
+.week-card{position:relative;min-height:0;padding:24px;display:flex;flex-direction:column;border:1px solid var(--border);background:#1c1b1b;transition:border-color .15s ease}
+.week-card:hover{border-color:#4a4748}
 .week-card-top{display:flex;justify-content:space-between;align-items:flex-start;height:196px}
-.week-icon{width:52px;height:52px;display:grid;place-items:center;border:1px solid #4e2024;color:#ef4b3f;transition:background-color .4s ease,color .4s ease,transform .6s var(--ease)}
-.week-icon svg{width:22px;height:22px}
-.week-card:hover .week-icon{background:#b3222d;color:#fff;transform:rotate(-8deg) scale(1.06)}
-.week-num{font-family:var(--font-display);font-size:28px;color:#3a3030;transition:color .4s}
-.week-card:hover .week-num{color:#b3222d}
+.week-icon{width:40px;height:40px;display:grid;place-items:center;border:1px solid #2e2c2c;color:#9c9692}
+.week-icon svg{width:18px;height:18px;stroke-width:1.5}
+.week-num{font-family:var(--font-display);font-size:28px;color:#3a3838}
 /* Polaroid photo pinned to a card: tilted at rest, straightens and lifts on hover. */
-.week-polaroid{position:relative;z-index:2;width:128px;margin:-6px -6px 0 0;padding:6px 6px 0;background:#f3efec;box-shadow:0 14px 30px #000a,0 2px 6px #0006;rotate:6deg;transform-origin:50% 0;transition:rotate .7s var(--ease),scale .7s var(--ease),translate .7s var(--ease),box-shadow .5s;animation:sway 6s ease-in-out infinite}
+.week-polaroid{position:relative;z-index:2;width:128px;margin:-6px -6px 0 0;padding:6px 6px 0;background:#f2ede8;box-shadow:0 14px 30px #000a,0 2px 6px #0006;rotate:6deg;transform-origin:50% 0;transition:rotate .7s var(--ease),scale .7s var(--ease),translate .7s var(--ease),box-shadow .5s}
 .polaroid-photo{position:relative;display:block;isolation:isolate;overflow:hidden}
 .week-polaroid img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:var(--focus,50% 40%)}
 /* Grey layer blended over the colour photo; fading its opacity is repainted reliably in every browser (filter changes are not in Safari). */
 .polaroid-fade{position:absolute;inset:0;background:#808080;mix-blend-mode:saturation;opacity:.9;transition:opacity .7s ease;pointer-events:none}
-.week-polaroid figcaption{padding:7px 2px 9px;text-align:center;color:#2a1f1f;font-size:10.5px;font-weight:700;letter-spacing:.04em}
-.polaroid-tape{position:absolute;left:50%;top:-10px;width:54px;height:18px;translate:-50% 0;rotate:-4deg;background:#b3222dcc;box-shadow:0 2px 4px #0004}
-.week-card.has-photo:hover .week-polaroid{animation-play-state:paused;rotate:-2deg;scale:1.12;translate:-8px 6px;box-shadow:0 26px 50px #000c,0 0 0 1px #c9a96e}
+.week-polaroid figcaption{padding:8px 4px;text-align:center;color:#2a1f1f;font-size:12px;font-weight:500}
+.polaroid-tape{position:absolute;left:50%;top:-10px;width:54px;height:18px;translate:-50% 0;rotate:-4deg;background:#b8393acc;box-shadow:0 2px 4px #0004}
+
 .week-card.has-photo:hover .polaroid-fade,.week-card.has-photo:focus-within .polaroid-fade{opacity:0}
-.week-card.has-photo:before{background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),#c9a96e2e,transparent 60%)}
-.week-polaroid.landscape{width:184px;rotate:-5deg;animation-name:sway-left}
+.week-polaroid.landscape{width:184px;rotate:-5deg}
 .week-polaroid.landscape img{aspect-ratio:16/10;object-position:var(--focus,62% 50%)}
-.week-card.has-photo:hover .week-polaroid.landscape{rotate:1deg;translate:-6px 8px}
 .week-polaroid.square{width:142px;rotate:4deg}
 .week-polaroid.square img{aspect-ratio:1}
-@keyframes sway{50%{rotate:3deg}}
-@keyframes sway-left{50%{rotate:-2deg}}
 @media(hover:none){.polaroid-fade{opacity:0}}
-.week-when{margin:0;padding-top:14px;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.week-when{margin:0;padding-top:16px;color:var(--gold);font-size:14px;font-weight:500}
 .week-card h3{font-size:clamp(42px,4vw,56px);line-height:.9;margin:10px 0 12px}
-.week-body{margin:0;color:#a29a96;font-size:15px;line-height:1.6}
+.week-body{margin:0;color:#9c9692;font-size:15px;line-height:1.6}
 
 /* ---------- Join ---------- */
 .home .join-block{padding:var(--section-y) 0}
 .join-title{margin:0 0 var(--head-gap);text-align:left;font-size:clamp(52px,7.4vw,108px);line-height:.88}
 .join-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--col-gap)}
 .join-copy{max-width:440px;font-size:17px;line-height:1.6;color:inherit;opacity:.88}
-.join-link b{transition:transform .4s var(--ease)}
-.join-card:hover .join-link b{transform:translateX(5px)}
 /* Open columns: no box, the grid gap does the separating. */
-.join-card{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-4);color:#d5ccca}
+.join-card{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-4);color:#d6d1cc}
 .join-card:hover .join-link,.join-card:focus-visible .join-link{text-decoration:underline;text-underline-offset:4px}
-.join-card-head{display:flex;align-items:center;gap:var(--s-3);font-family:var(--font-display);font-size:clamp(32px,3vw,42px);line-height:1;color:#fff;text-transform:uppercase}
-.join-card-head svg{width:24px;height:24px;color:#ef4b3f;flex:none}
+.join-card-head{text-transform:uppercase;display:flex;align-items:center;gap:var(--s-3);font-family:var(--font-display);font-size:clamp(32px,3vw,42px);line-height:1;color:#fff;}
+.join-card-head svg{width:22px;height:22px;color:#9c9692;stroke-width:1.5;flex:none}
 .join-card .join-copy{font-size:15px}
-.join-link{display:inline-flex;align-items:center;gap:var(--s-3);color:#ef4b3f;font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.join-link{display:inline-flex;align-items:center;gap:var(--s-2);color:#e46f62;font-size:15px;font-weight:500}
 
 /* ---------- FAQ ---------- */
 .faq-list{border-top:1px solid var(--border)}
 .faq-list details{border-bottom:1px solid var(--border);interpolate-size:allow-keywords}
 .faq-list details::details-content{height:0;overflow:clip;transition:height .5s var(--ease),content-visibility .5s allow-discrete}
 .faq-list details[open]::details-content{height:auto}
-.faq-list summary{display:grid;grid-template-columns:64px 1fr 32px;align-items:center;gap:12px;padding:26px 0;cursor:pointer;list-style:none;transition:color .3s}
+.faq-list summary{display:grid;grid-template-columns:64px 1fr 32px;align-items:center;gap:12px;padding:24px 0;cursor:pointer;list-style:none;transition:color .15s}
 .faq-list summary::-webkit-details-marker{display:none}
-.faq-list summary:hover{color:#ef4b3f}
-.faq-num{font-family:var(--font-display);font-size:22px;color:#b3222d}
-.faq-q{font-size:clamp(18px,2vw,24px);font-weight:700;line-height:1.3}
+.faq-list summary:hover{color:#e46f62}
+.faq-num{font-family:var(--font-display);font-size:22px;color:#b8393a}
+.faq-q{font-size:clamp(18px,2vw,22px);font-weight:500;line-height:1.3}
 .faq-plus{position:relative;width:22px;height:22px;justify-self:end;transition:transform .5s var(--ease)}
 .faq-plus:before,.faq-plus:after{content:"";position:absolute;left:50%;top:50%;width:100%;height:2px;background:currentColor;translate:-50% -50%}
 .faq-plus:after{rotate:90deg;transition:rotate .5s var(--ease)}
-details[open] .faq-plus{transform:rotate(180deg);color:#ef4b3f}
+details[open] .faq-plus{transform:rotate(180deg);color:#e46f62}
 details[open] .faq-plus:after{rotate:0deg}
-.faq-a p{margin:0;padding:0 44px 28px 76px;max-width:840px;color:#b9b0ac;font-size:16px;line-height:1.7}
+.faq-a p{margin:0;padding:0 44px 28px 76px;max-width:840px;color:#bcb6b1;font-size:16px;line-height:1.7}
 
 /* ---------- Where to pray ---------- */
 .home .info-grid{padding:130px 0 40px;margin-top:130px}
 .rooms-intro{align-self:start;position:sticky;top:110px}
 .rooms-intro .section-title{margin:14px 0 26px}
-.home .room-card{min-height:300px;transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,border-color .35s ease}
-.home .room-card:hover{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));border-color:#b3222d}
-.home .room-photo{transition:transform .9s var(--ease)}
-.home .room-card:hover .room-photo{transform:scale(1.08)}
-.home .room-open b{transition:transform .4s var(--ease)}
-.home .room-card:hover .room-open b{transform:translate(3px,-3px)}
+.home .room-card{min-height:300px;transition:border-color .15s ease}
+.home .room-card:hover{border-color:#4a4748}
 
 /* ---------- Keyframes ---------- */
-@keyframes char-in{from{transform:translateY(112%) rotate(7deg);opacity:0}}
-@keyframes fade-up{from{opacity:0;transform:translateY(24px)}}
-@keyframes fade-in{from{opacity:0}}
-@keyframes wipe{from{clip-path:inset(0 0 100% 0);transform:translateY(40px)}to{clip-path:inset(0 0 -10% 0)}}
-@keyframes spin{to{rotate:360deg}}
-@keyframes float{50%{translate:-50% calc(-50% - 10px)}}
-@keyframes breathe{50%{transform:scale(1.12);opacity:.7}}
-@keyframes glow-float{to{transform:translate3d(-8vmax,6vmax,0) scale(1.1)}}
-@keyframes grid-pan{to{background-position:72px 72px,72px 72px}}
-@keyframes callig-drift{to{background-position:-1032px 0}}
-@keyframes pulse-ring{to{transform:scale(3.2);opacity:0}}
-@keyframes sheen{0%{transform:translateX(-120%)}45%,100%{transform:translateX(120%)}}
-@keyframes scroll-line{0%{transform:translateY(-100%)}100%{transform:translateY(260%)}}
+@keyframes fade-up{from{opacity:0;transform:translateY(8px)}}
 @keyframes marquee{to{transform:translateX(-50%)}}
-@keyframes draw{to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:no-preference){
-  .arch-line{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s cubic-bezier(.65,0,.35,1) .2s forwards}
-  .arch-mid{animation-delay:.5s}
-  .arch-inner{animation-delay:.8s}
-}
-
 
 /* ---------- Responsive ---------- */
 @media(max-width:1020px){
@@ -271,6 +203,7 @@ details[open] .faq-plus:after{rotate:0deg}
   .hero-title{font-size:clamp(68px,20vw,120px)}
   .hero-lede{font-size:16px}
   .hero-ctas .btn{flex:1 1 100%;justify-content:space-between}
+  .home .hero{min-height:auto}
   .home-index{--section-y:32px;--head-gap:var(--s-6)}
   .home .hero{padding-top:var(--s-6)}
   .marquee{padding:24px 0}
@@ -282,7 +215,7 @@ details[open] .faq-plus:after{rotate:0deg}
   .prayer-rail{left:24px}
   .prayer-row{grid-template-columns:48px 20px minmax(0,1fr) auto auto;gap:0 var(--s-3);min-height:64px;padding-right:var(--s-4)}
   .row-icon{width:17px;height:17px}
-  .row-name{font-size:12px;letter-spacing:.12em}
+  .row-name{font-size:15px}
   .row-ar{font-size:15px}
   .row-time{font-size:32px}
   .marquee-band{padding:10px 0}
@@ -309,20 +242,11 @@ details[open] .faq-plus:after{rotate:0deg}
   .home [data-reveal]{opacity:1!important}
 }
 
-/* ── Restyle: original dark bg · red + warm cream palette · no glows ── */
-/* Remove decorative glows, calligraphy layers, marquee, red eyebrows */
-.hero-grid,.hero-callig,.hero-glow,.hero-glow:after,.hero-spot,.hero-arabic{display:none!important}
-.hero-visual:before,.feature-bg,.prayer-feature:after{display:none!important}
-.home .eyebrow{display:none!important}
+/* Palette: cream headings, warm body text, nothing under 12px. */
 .marquee{display:none!important}
-/* Headings: warm cream instead of stark white — red accent spans stay red */
-.home .section-title,.home .join-title,.home .hero-title{color:#e8d8c0}
-/* Body text warmer/softer */
-.hero-lede{color:#c4b6a0}
-.week-body,.section-aside p,.rooms-copy,.faq-a p{color:#b4a492}
-/* Nothing under 12px */
-.row-name small,.prayer-pref-label,.week-when,.feature-kicker,.feature-time span,.week-polaroid figcaption{font-size:12px}
-/* Focus outlines: clearly visible on every background */
-.home *:focus-visible{outline:2px solid #b3222d;outline-offset:3px;box-shadow:0 0 0 4px #fff3,0 0 0 1px #0003}
-.home .btn-red:focus-visible{outline-color:#fff}
+.home .section-title,.home .join-title,.home .hero-title{color:#f2ede8}
+.hero-lede{color:#bcb6b1}
+.week-body,.section-aside p,.rooms-copy,.faq-a p{color:#bcb6b1}
+.week-polaroid figcaption{font-size:12px}
+.home .eyebrow{display:none!important}
 `;

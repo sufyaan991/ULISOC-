@@ -119,22 +119,16 @@ export function ReelRoom() {
   };
 
   return <section className="rr" ref={sectionRef} aria-labelledby="rr-title">
-    <div className="rr-ambient" aria-hidden="true">
-      <img key={current.slug} src={reelPoster(current.slug)} alt=""/>
-    </div>
-    <div className="rr-grain" aria-hidden="true"/>
 
     <div className="wrap rr-head">
       <div>
-        <p className="eyebrow rr-eyebrow"><span/>Our year, on film</p>
-        <h2 className="display rr-title" id="rr-title">THE REEL <span className="red">ROOM</span></h2>
+        <h2 className="pz-title rr-title" id="rr-title">Our year <span className="red">on film.</span></h2>
       </div>
       <div className="rr-intro">
-        <p>Iftars for hundreds, talks that filled the theatre, sunrise hikes and late-night henna. Pull up a seat and scroll through the moments that made this society.</p>
+        <p>Iftars, talks, hikes and henna nights from the past year. Pick a category or swipe through.</p>
         <dl className="rr-stats">
           <div><dt>Films</dt><dd>{reels.length}</dd></div>
           <div><dt>Minutes</dt><dd>{totalMinutes}</dd></div>
-          <div><dt>Memories</dt><dd>∞</dd></div>
         </dl>
       </div>
     </div>

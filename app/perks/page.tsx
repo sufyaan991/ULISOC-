@@ -3,6 +3,9 @@
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { ArrowUpRight, BadgePercent, Store, Utensils } from "lucide-react";
 import { SiteFrame } from "@/components/site-frame";
+import { homeWorldStyles } from "@/components/home/home-world-styles";
+import { pageStyles } from "@/components/site/page-styles";
+import { PageHero } from "@/components/site/page-hero";
 
 const offers = [
   ["15% OFF", "La Maison Cafe", "Food & drink", "", "/images/perks/la-maison-cafe.png", "43 Abbey St, Leicester · LE1 3TE"],
@@ -23,7 +26,7 @@ const placeDetails = {
     saving: "15% OFF",
     name: "La Maison Cafe",
     description:
-      "A Leicester favourite for halal breakfast and brunch, known for generous plates, indulgent French toast and a relaxed city-centre atmosphere.",
+      "Halal breakfast and brunch in the city centre, known for its French toast.",
     offer: "Full redemption details are being finalised. Check back before visiting.",
     hours: (
       <>
@@ -47,7 +50,7 @@ const placeDetails = {
     saving: "TBC",
     name: "Tribez Steak Grill",
     description:
-      "A lively London Road steakhouse built for serious cravings, serving flame-grilled steaks and generous comfort-food plates in a relaxed setting.",
+      "Steakhouse on London Road serving flame-grilled steaks and grill plates.",
     offer: "The discount and full redemption details are being finalised. Check back before visiting.",
     hours: (
       <>
@@ -71,7 +74,7 @@ const placeDetails = {
     saving: "TBC",
     name: "Chai Green",
     description:
-      "A colourful South Asian street-food spot serving loaded breakfasts, warming karak chai, signature curry bowls and burgers made for proper comfort-food cravings.",
+      "South Asian street food on Evington Road: breakfasts, karak chai, curry bowls and burgers.",
     offer: "The discount and full redemption details are being finalised. Check back before visiting.",
     hours: (
       <>
@@ -95,7 +98,7 @@ const placeDetails = {
     saving: "10% OFF",
     name: "Vivace Cafe & Pizzeria",
     description:
-      "An Italian-inspired halal café where stone-baked pizzas, fresh pasta, proper espresso and indulgent desserts meet a warm, lively atmosphere.",
+      "Halal Italian café in Birmingham with stone-baked pizza, fresh pasta, coffee and desserts.",
     offer: "10% off. Full redemption details are being finalised, so check back before visiting.",
     hours: (
       <>
@@ -119,7 +122,7 @@ const placeDetails = {
     saving: "15% OFF",
     name: "Mango Twist",
     description:
-      "A bright little tropical escape bringing South American flavours to Leicester through fresh fruit, loaded açaí bowls, vibrant smoothies and wildly addictive spicy-sweet mango creations.",
+      "Fresh fruit with South American flavours: açaí bowls, smoothies and spicy-sweet mango.",
     offer: "15% off. Full redemption details are being finalised, so check back before visiting.",
     hours: (
       <>
@@ -143,7 +146,7 @@ const placeDetails = {
     saving: "10% OFF",
     name: "Karak Chaii",
     description:
-      "A stylish home for proper South Asian comfort food, pairing richly brewed karak chaii with street-food favourites, loaded breakfasts and desserts worth staying for.",
+      "Karak chai with South Asian street food, breakfasts and desserts.",
     offer: "10% off. Full redemption details are being finalised, so check back before visiting.",
     hours: (
       <>
@@ -166,7 +169,7 @@ const placeDetails = {
   6: {
     saving: "15% OFF",
     name: "Rae's Cafe & Deli",
-    description: "A welcoming independent café and deli serving fresh food and drinks in the heart of Leicester.",
+    description: "Independent café and deli on Cork Street serving fresh food and drinks.",
     offer: "15% off any drink",
     hours: (
       <>
@@ -196,7 +199,7 @@ const placeDetails = {
     saving: "20% OFF",
     name: "Royal Oud",
     description:
-      "A city-centre fragrance destination packed with rich Arabian ouds, contemporary perfumes, oils and gift-worthy scents that smell considerably more expensive than they need to.",
+      "Fragrance shop in the Clock Tower Mall selling Arabian oud, perfumes and oils.",
     offer: "20% off. Full redemption details are being finalised, so check back before visiting.",
     hours: (
       <>
@@ -220,7 +223,7 @@ const placeDetails = {
     saving: "20% OFF",
     name: "Maki & Ramen",
     description:
-      "An award-winning Japanese spot bringing bold bowls of ramen, beautifully made sushi and comforting donburi to Highcross in a bright, modern setting.",
+      "Japanese restaurant in Highcross serving ramen, sushi and donburi.",
     offer: "20% off. Full redemption details are being finalised, so check back before visiting.",
     hours: (
       <>
@@ -244,7 +247,7 @@ const placeDetails = {
     saving: "20% OFF",
     name: "JusT",
     description:
-      "A late-opening Leicester café built for every kind of craving, from fresh doughnuts and desserts to hot drinks and easy comfort-food favourites.",
+      "Late-opening café on Narborough Road with doughnuts, desserts, hot drinks and comfort food.",
     offer: "20% off. Full redemption details are being finalised, so check back before visiting.",
     hours: (
       <>
@@ -268,7 +271,7 @@ const placeDetails = {
     saving: "TBC",
     name: "Ma-Chaii",
     description:
-      "A beautifully considered matcha and chai bar serving precision-made drinks, playful flavour combinations and the kind of calm city-centre aesthetic that makes every cup camera-ready.",
+      "Matcha and chai bar in the city centre.",
     offer: "The discount and full redemption details are still being confirmed. Check back before visiting.",
     hours: (
       <>
@@ -362,44 +365,30 @@ export default function Perks() {
   }, [activeDetail]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <SiteFrame active="perks">
-      <div className="wrap pk">
-        <section className="pk-hero">
-          <div className="pk-hero-copy">
-            <p className="eyebrow" data-reveal>
-              Student perks
-            </p>
-            <h1 className="display pk-title">
-              <span className="pk-line" style={{ "--d": 0 } as CSSProperties}>
-                <span>YOUR PERKS.</span>
+    <SiteFrame active="perks" flush>
+      <div className="hx pk">
+        <PageHero
+          first="Student"
+          second="perks."
+          lede={`Discounts at ${perks.length} local businesses, mostly food in Leicester. Tap one for the offer, opening hours and directions.`}
+          photo={{ src: "/images/perks/maki-and-ramen.png", alt: "A bowl of ramen at Maki & Ramen, one of the perks partners", caption: "Maki & Ramen · Highcross" }}
+          badge={
+            <>
+              <span>
+                <small>Up to</small>
+                <b>{best}% off</b>
               </span>
-              <span className="pk-line" style={{ "--d": 1 } as CSSProperties}>
-                <span className="red">YOUR CITY.</span>
+              <span className="pk-badge-sep" aria-hidden="true" />
+              <span>
+                <small>Places</small>
+                <b>{perks.length}</b>
               </span>
-            </h1>
-            <p className="pk-lede" data-reveal>
-              Save money at {perks.length} spots, from late-night burgers to proper karak and oud.
-            </p>
-          </div>
+            </>
+          }
+        />
 
-          <dl className="pk-stats" data-reveal>
-            <div>
-              <dt>Up to</dt>
-              <dd className="display">
-                {best}%<small>off</small>
-              </dd>
-            </div>
-            <div>
-              <dt>Partners</dt>
-              <dd className="display">{perks.length}</dd>
-            </div>
-          </dl>
-        </section>
-
-        <div className="pk-bar" data-reveal>
-          <h2 className="display pk-bar-title">
-            THE <span className="red">PERKS</span>
-          </h2>
+        <div className="wrap pk-bar" data-reveal>
+          <h2 className="sr-only">Perks</h2>
           <div className="pk-filters" role="tablist" aria-label="Filter perks">
             {filters.map(({ id, label, icon: Icon }) => (
               <button
@@ -417,7 +406,7 @@ export default function Perks() {
           </div>
         </div>
 
-        <section className="pk-grid" key={filter}>
+        <section className="wrap pk-grid" key={filter}>
           {shown.map((p, i) => (
             <article
               className="pk-voucher"
@@ -468,17 +457,14 @@ export default function Perks() {
           ))}
         </section>
 
-        <section className="pk-partner" data-reveal>
-          <div>
-            <p className="eyebrow">Own a business?</p>
-            <h2 className="display">
-              WANT YOUR SPOT <span className="red">ON THIS PAGE?</span>
-            </h2>
-          </div>
-          <a className="pk-partner-btn" href="mailto:ulisocsec@gmail.com?subject=Becoming%20a%20ULISOC%20perks%20partner">
+        <aside className="wrap pz-fix pk-fix" data-reveal>
+          <p>
+            <strong>Run a business in Leicester?</strong> Offer students a discount and we’ll list you here.
+          </p>
+          <a className="hx-btn hx-btn-line" href="mailto:ulisocsec@gmail.com?subject=Becoming%20a%20ULISOC%20perks%20partner">
             Become a partner <ArrowUpRight aria-hidden="true" />
           </a>
-        </section>
+        </aside>
 
         {detail && (
           <div
@@ -498,7 +484,6 @@ export default function Perks() {
                 ×
               </button>
               <div className="detail-panel">
-                <div className="detail-kicker">ULISOC perk</div>
                 <div className="display detail-saving">{detail.saving}</div>
                 <h2 id="place-detail-title">{detail.name}</h2>
                 <p className="description">{detail.description}</p>
@@ -528,7 +513,7 @@ export default function Perks() {
             </section>
           </div>
         )}
-        <style>{perkStyles}</style>
+        <style>{homeWorldStyles + pageStyles + perkStyles}</style>
       </div>
     </SiteFrame>
   );
@@ -536,77 +521,67 @@ export default function Perks() {
 
 const perkStyles = String.raw`
 .pk{--ease:cubic-bezier(.16,1,.3,1)}
-/* Hero */
-.pk-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px 60px;align-items:end;padding:10px 0 70px;border-bottom:1px solid var(--border)}
-.pk-title{margin:16px 0 0;font-size:clamp(72px,10vw,150px);line-height:.84}
-.pk-line{display:block;overflow:hidden;padding-bottom:.04em}
-.pk-line>span{display:block;animation:pk-rise 1.1s var(--ease) both;animation-delay:calc(.12s + var(--d,0) * .12s)}
-@keyframes pk-rise{from{transform:translateY(105%)}to{transform:none}}
-.pk-lede{max-width:470px;margin:26px 0 0;color:#bdb4b0;font-size:17px;line-height:1.65}
-.pk-stats{display:flex;gap:0;margin:0;border:1px solid var(--border);width:max-content;max-width:100%}
-.pk-stats div{padding:16px 24px;border-right:1px solid var(--border)}
+.hx.pk{--font-display:var(--hx-display);--border:var(--hx-line)}
+.pk-badge-sep{align-self:stretch;width:1px;background:var(--hx-line)}
+.pk-stats{display:flex;margin:0;border:1px solid var(--hx-line);width:max-content;max-width:100%;justify-self:end}
+.pk-stats div{padding:var(--s-4) var(--s-5);border-right:1px solid var(--hx-line)}
 .pk-stats div:last-child{border-right:0}
-.pk-stats dt{color:#8c8480;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-.pk-stats dd{margin:6px 0 0;font-size:46px;line-height:.9;color:#fff}
-.pk-stats dd small{margin-left:4px;font-size:.42em;color:#ef4b3f}
-
+.pk-stats dt{color:var(--hx-soft);font-size:14px;font-weight:500}
+.pk-stats dd{margin:var(--s-2) 0 0;font:500 44px/1 var(--hx-display);color:var(--hx-ink);font-variant-numeric:tabular-nums}
+.pk-stats dd small{font-size:.4em;color:var(--hx-muted)}
 
 /* Filter bar */
-.pk-bar{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap;margin:90px 0 26px}
-.pk-bar-title{margin:0;font-size:clamp(58px,7vw,100px);line-height:.84}
-.pk-filters{display:flex;flex-wrap:wrap;gap:8px}
-.pk-filter{display:inline-flex;align-items:center;gap:9px;padding:12px 14px;border:1px solid #ffffff2e;background:transparent;color:#cfc6c2;font:800 11.5px/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background-color .3s ease,color .3s ease,border-color .3s ease}
-.pk-filter svg{width:15px;height:15px;color:#ef4b3f;transition:color .3s ease}
-.pk-count{min-width:22px;padding:3px 6px;background:#ffffff14;color:#f3efec;font-size:10.5px;text-align:center}
-.pk-filter:hover{border-color:#f3efec80;color:#fff}
-.pk-filter.is-on{background:#b3222d;border-color:#b3222d;color:#fff}
-.pk-filter.is-on svg{color:#fff}
-.pk-filter.is-on .pk-count{background:#0a090933}
+.pk-bar{display:flex;justify-content:flex-start;gap:var(--s-4);padding-top:var(--s-6);margin-bottom:var(--s-5);border-top:1px solid var(--hx-line)}
+.pk-filters{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.pk-filter{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--hx-line);background:transparent;color:var(--hx-muted);font:500 14px/1 var(--hx-body);cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease,transform .16s var(--ease-out)}
+.pk-filter:active{transform:scale(.97)}
+.pk-filter svg{width:16px;height:16px;stroke-width:1.5;color:var(--hx-soft)}
+.pk-count{color:var(--hx-soft);font-size:13px;font-variant-numeric:tabular-nums}
+@media(hover:hover) and (pointer:fine){.pk-filter:hover{border-color:#5a5656;color:var(--hx-ink)}}
+.pk-filter.is-on{background:var(--hx-ink);border-color:var(--hx-ink);color:var(--hx-ground)}
+.pk-filter.is-on svg,.pk-filter.is-on .pk-count{color:#141414b3}
 
 /* Voucher cards */
 .pk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.pk-voucher{--notch:13px;position:relative;display:grid;grid-template-columns:132px 0 1fr;min-height:236px;background:#100e0e;border:1px solid var(--border);cursor:pointer;
+.pk-voucher{--notch:13px;position:relative;display:grid;grid-template-columns:132px 0 1fr;min-height:236px;background:#1c1b1b;border:1px solid var(--border);cursor:pointer;
   -webkit-mask:radial-gradient(circle var(--notch) at 132px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--notch) at 132px 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
   mask:radial-gradient(circle var(--notch) at 132px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--notch) at 132px 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
-  animation:pk-deal .7s var(--ease) both;animation-delay:calc(var(--d,0) * .06s);transition:transform .5s var(--ease),border-color .3s ease}
-@keyframes pk-deal{from{opacity:0;transform:translateY(24px) rotate(-1deg)}to{opacity:1;transform:none}}
-.pk-voucher:hover{transform:translateY(-5px);border-color:#6b2a2e}
-.pk-voucher:focus-visible{outline:2px solid #ef4b3f;outline-offset:4px}
-.pk-stub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(160deg,#c52832,#8e1820);color:#fff;transition:background .5s ease,transform .6s var(--ease);transform-origin:100% 50%}
-.pk-stub:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff40 50%,transparent 65%);transform:translateX(-120%);transition:transform .9s var(--ease)}
-.pk-voucher:hover .pk-stub{transform:rotate(-3deg) translateX(-4px)}
-.pk-voucher:hover .pk-stub:after{transform:translateX(120%)}
-.pk-pct{font-size:66px;line-height:.82}
+  animation:pk-deal .4s var(--ease) both;animation-delay:calc(min(var(--d,0),6) * .05s);transition:border-color .15s ease}
+@keyframes pk-deal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pk-voucher{transition:border-color .2s ease,transform .3s var(--ease-out),box-shadow .3s var(--ease-out)}
+.pk-voucher:active{transform:scale(.985)}
+.pk-img{transition:opacity .3s ease,transform .8s var(--ease-out)}
+@media(hover:hover) and (pointer:fine){
+  .pk-voucher:hover{border-color:#4a4748;transform:translateY(-4px);box-shadow:0 22px 40px -24px #000}
+  .pk-voucher:hover .pk-img{transform:scale(1.06)}
+  .pk-voucher:hover .pk-cta svg{translate:3px -3px}
+}
+.pk-cta svg{transition:translate .25s var(--ease-out)}
+.pk-voucher:focus-visible{outline:2px solid var(--hx-gold);outline-offset:4px}
+.pk-stub{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--hx-red-field);color:#fff}
+.pk-pct{font:600 60px/.9 var(--hx-display);letter-spacing:-.02em}
 .pk-pct sup{font-size:.42em;vertical-align:top;position:relative;top:.15em}
-.pk-off{font-size:12px;font-weight:900;letter-spacing:.3em;text-transform:uppercase}
-.pk-perf{position:relative;width:0;margin-left:-1px;border-left:2px dashed #0a0909;z-index:2}
+.pk-off{font-size:13px;font-weight:500}
+.pk-perf{position:relative;width:0;margin-left:-1px;border-left:2px dashed var(--hx-ground);z-index:2}
 .pk-body{position:relative;display:flex;flex-direction:column;padding:20px 22px 18px;overflow:hidden}
-.pk-img{position:absolute;inset:0 0 0 40%;background-size:cover;background-position:center;opacity:.55;transition:opacity .5s ease,scale .8s var(--ease)}
-.pk-img:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100e0e 0%,#100e0ecc 30%,#100e0e33 100%)}
-.pk-voucher:hover .pk-img{opacity:.8;scale:1.05}
+.pk-img{position:absolute;inset:0 0 0 40%;background-size:cover;background-position:center;opacity:.55;transition:opacity .2s ease}
+.pk-img:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1c1b1b 0%,#1c1b1bcc 30%,#1c1b1b33 100%)}
+@media(hover:hover) and (pointer:fine){.pk-voucher:hover .pk-img{opacity:.75}}
 .pk-tags{position:relative;display:flex;flex-wrap:wrap;gap:6px}
-.pk-tags span{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid #ffffff2e;background:#0a0909b3;color:#cfc6c2;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-.pk-tags .pk-tag-gold{border-color:#c9a96e80;color:#e6c98f}
-.pk-tags svg{width:11px;height:11px}
-.pk-body h3{position:relative;margin:auto 0 0;padding-top:22px;font-size:24px;line-height:1.1;max-width:14ch}
-.pk-addr{position:relative;margin:8px 0 0;color:#9c9490;font-size:13px;line-height:1.4;max-width:26ch}
-.pk-addr span{color:#6f6764;white-space:nowrap}
-.pk-cta{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--border);color:#e7dfdb;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
-.pk-cta svg{width:14px;height:14px;color:#ef4b3f;transition:transform .4s var(--ease)}
-.pk-voucher:hover .pk-cta svg{transform:translate(3px,-3px)}
+.pk-tags span{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid #ffffff2e;background:#141414b3;color:#d6d1cc;font-size:12px;font-weight:500}
+.pk-tags .pk-tag-gold{border-color:#d4b27a80;color:#d4b27a}
+.pk-tags svg{width:12px;height:12px}
+.pk-body h3{position:relative;margin:auto 0 0;padding-top:22px;font:500 26px/1.1 var(--hx-display);max-width:14ch}
+.pk-addr{position:relative;margin:8px 0 0;color:#9c9692;font-size:13px;line-height:1.4;max-width:26ch}
+.pk-addr span{color:#7a7471;white-space:nowrap}
+.pk-cta{position:relative;display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--border);color:#f2ede8;font-size:14px;font-weight:500}
+.pk-cta svg{width:16px;height:16px;stroke-width:1.5;color:#e46f62}
 
-/* Partner CTA */
-.pk-partner{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-top:90px;padding:44px;border:1px solid #5b292c;background:linear-gradient(120deg,#1d0d0f,#0c0a0a 70%)}
-.pk-partner .eyebrow{margin:0}
-.pk-partner h2{margin:12px 0 0;font-size:clamp(40px,5vw,70px);line-height:.9;max-width:16ch}
-.pk-partner-btn{display:inline-flex;align-items:center;gap:12px;padding:18px 24px;background:#b3222d;color:#fff;font:800 12px/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;transition:background-color .3s ease,color .3s ease}
-.pk-partner-btn svg{width:16px;height:16px;transition:transform .4s var(--ease)}
-.pk-partner-btn:hover{background:#f3efec;color:#0a0909}
-.pk-partner-btn:hover svg{transform:translate(3px,-3px)}
+.pk-fix{margin-top:var(--section-y)}
 
 /* Offer pop-up (unchanged behaviour) */
 .modal-backdrop{position:fixed;z-index:1000;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);display:grid;place-items:center;padding:28px;animation:window-fade-in .28s ease-out both}
-          .place-modal{position:relative;width:min(1120px,100%);max-height:min(760px,92vh);min-height:620px;background:#090808;border:1px solid #3b3533;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,.9fr);overflow:hidden;box-shadow:0 30px 100px rgba(0,0,0,.55);animation:window-rise-in .38s cubic-bezier(.22,1,.36,1) both}
+          .place-modal{position:relative;width:min(1120px,100%);max-height:min(760px,92vh);min-height:620px;background:#141414;border:1px solid #2e2c2c;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,.9fr);overflow:hidden;box-shadow:0 30px 100px rgba(0,0,0,.55);animation:window-rise-in .38s cubic-bezier(.22,1,.36,1) both}
           .place-modal.no-map{width:min(760px,100%);grid-template-columns:1fr}
           @keyframes window-fade-in{from{opacity:0}to{opacity:1}}
           @keyframes window-rise-in{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -615,26 +590,22 @@ const perkStyles = String.raw`
           @keyframes window-fade-out{to{opacity:0}}
           @keyframes window-retreat-out{to{opacity:0;transform:translateY(10px) scale(.99)}}
           .close-modal{position:absolute;z-index:4;top:18px;right:18px;width:44px;height:44px;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(9,8,8,.82);color:#fff;font-size:30px;line-height:1;cursor:pointer}
-          .close-modal:hover{background:#c52028;border-color:#c52028}
+          .close-modal:hover{border-color:#fff}
           .detail-panel{padding:52px;overflow:auto}
-          .detail-kicker,.detail-label{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:800;color:#a29a96}
-          .detail-saving{font-size:clamp(62px,8vw,104px);line-height:.86;color:#c52028;margin:28px 0 18px}
-          .detail-panel h2{font-size:38px;line-height:1;margin:0 0 20px}
-          .description{font-size:17px;line-height:1.65;color:#d3cdca;max-width:54ch;margin:0 0 32px}
-          .detail-block{border-top:1px solid #393432;padding-top:16px}
-          .detail-block p{font-size:15px;line-height:1.6;margin:8px 0 0;color:#ddd7d3}
+          .detail-kicker,.detail-label{font-size:13px;font-weight:500;color:#9c9692}
+          .detail-saving{font:600 clamp(56px,7vw,88px)/.95 var(--hx-display);letter-spacing:-.02em;color:var(--hx-red-text);margin:0 0 18px;text-transform:none}
+          .detail-panel h2{font:600 38px/1.05 var(--hx-display);letter-spacing:-.01em;margin:0 0 20px}
+          .description{font-size:17px;line-height:1.65;color:#d6d1cc;max-width:54ch;margin:0 0 32px}
+          .detail-block{border-top:1px solid #2e2c2c;padding-top:16px}
+          .detail-block p{font-size:15px;line-height:1.6;margin:8px 0 0;color:#d6d1cc}
           .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
           .detail-actions{display:flex;gap:12px;margin-top:34px}
-          .detail-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;background:#c52028;border:1px solid #c52028;color:#fff;text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:.04em}
-          .detail-actions .secondary-action{background:transparent;border-color:#4a4441}
-          .detail-actions a:hover{background:#fff;border-color:#fff;color:#090808}
+          .detail-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;background:#b8393a;border:1px solid #b8393a;color:#fff;font-size:15px;font-weight:500}
+          .detail-actions .secondary-action{background:transparent;border-color:#4a4748}
+          .detail-actions a:hover{background:#fff;border-color:#fff;color:#141414}
           
-@media(max-width:900px){
-  .pk-hero{grid-template-columns:1fr;gap:32px;padding-bottom:50px}
-}
+@media(max-width:960px){.pk-stats{justify-self:start}}
 @media(max-width:760px){
-  .pk-title{font-size:clamp(64px,19vw,100px)}
-  .pk-lede{font-size:16px}
   .pk-stats{width:100%}
   .pk-stats div{flex:1;padding:14px}
   .pk-stats dd{font-size:36px}
@@ -644,12 +615,9 @@ const perkStyles = String.raw`
     mask:radial-gradient(circle var(--notch) at 104px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--notch) at 104px 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
   .pk-pct{font-size:52px}
   .pk-body h3{font-size:21px}
-  .pk-bar{margin-top:64px}
-  .pk-partner{padding:30px 22px;margin-top:64px}
-  .pk-partner-btn{width:100%;justify-content:space-between}
   .modal-backdrop{padding:0;place-items:stretch}.place-modal{width:100%;max-height:none;min-height:100dvh;display:block;overflow:auto}.detail-panel{padding:76px 24px 32px}.detail-saving{font-size:64px;margin-top:22px}.detail-panel h2{font-size:31px}.detail-grid{grid-template-columns:1fr;gap:22px}.detail-actions{flex-direction:column}.detail-actions a{width:100%}.close-modal{position:fixed}
 }
 @media(prefers-reduced-motion:reduce){
-  .pk-line>span,.pk-voucher{animation:none}
+  .pk-voucher{animation:none}
 }
 `;

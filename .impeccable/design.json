@@ -1,0 +1,519 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T14:14:48.912498+00:00",
+  "title": "Design System: ULISOC",
+  "extensions": {
+    "colorMeta": {
+      "charcoal-ground": {
+        "role": "neutral",
+        "displayName": "Charcoal Ground",
+        "canonical": "#1a1415",
+        "tonalRamp": [
+          "#292424",
+          "#48373a",
+          "#654e51",
+          "#8a6a70",
+          "#a68c90",
+          "#c1aeb1",
+          "#dcd1d3",
+          "#f3f1f2"
+        ]
+      },
+      "charcoal-raised": {
+        "role": "neutral",
+        "displayName": "Charcoal Raised",
+        "canonical": "#221a1b",
+        "tonalRamp": [
+          "#292324",
+          "#483739",
+          "#654d50",
+          "#8b6a6e",
+          "#a78b8f",
+          "#c1aeb0",
+          "#dcd1d2",
+          "#f3f1f2"
+        ]
+      },
+      "charcoal-sunk": {
+        "role": "neutral",
+        "displayName": "Charcoal Sunk",
+        "canonical": "#151011",
+        "tonalRamp": [
+          "#292325",
+          "#48373b",
+          "#654d52",
+          "#8b6a70",
+          "#a78b91",
+          "#c1aeb2",
+          "#dcd1d3",
+          "#f3f1f2"
+        ]
+      },
+      "charcoal-row-active": {
+        "role": "neutral",
+        "displayName": "Charcoal Row Active",
+        "canonical": "#2a2021",
+        "tonalRamp": [
+          "#292324",
+          "#483739",
+          "#654d50",
+          "#8b6a6d",
+          "#a78b8e",
+          "#c1aeb0",
+          "#dcd1d2",
+          "#f3f1f1"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#3a2e2f",
+        "tonalRamp": [
+          "#292424",
+          "#47383a",
+          "#644f51",
+          "#896c6f",
+          "#a58d8f",
+          "#c0afb1",
+          "#dbd1d2",
+          "#f3f1f2"
+        ]
+      },
+      "hairline-soft": {
+        "role": "neutral",
+        "displayName": "Hairline Soft",
+        "canonical": "#2c2223",
+        "tonalRamp": [
+          "#292424",
+          "#483839",
+          "#654e50",
+          "#8a6b6e",
+          "#a68c8f",
+          "#c1aeb0",
+          "#dbd1d2",
+          "#f3f1f2"
+        ]
+      },
+      "node-edge": {
+        "role": "neutral",
+        "displayName": "Node Edge",
+        "canonical": "#6b5650",
+        "tonalRamp": [
+          "#292523",
+          "#493b37",
+          "#66524c",
+          "#8c7169",
+          "#a8918a",
+          "#c2b2ad",
+          "#dcd3d0",
+          "#f3f2f1"
+        ]
+      },
+      "construction-red": {
+        "role": "primary",
+        "displayName": "Construction Red",
+        "canonical": "#c4413f",
+        "tonalRamp": [
+          "#311b1b",
+          "#621f1e",
+          "#892b2a",
+          "#bb3b3a",
+          "#cf6563",
+          "#dd9392",
+          "#ecc1c1",
+          "#f6efef"
+        ]
+      },
+      "isoc-red-text": {
+        "role": "primary",
+        "displayName": "ISoc Red Text",
+        "canonical": "#e46f62",
+        "tonalRamp": [
+          "#351a17",
+          "#6d1c13",
+          "#98271a",
+          "#d13524",
+          "#e15f51",
+          "#ea8f85",
+          "#f3bfb9",
+          "#f7eeed"
+        ]
+      },
+      "isoc-red-button": {
+        "role": "primary",
+        "displayName": "ISoc Red Button",
+        "canonical": "#b8393a",
+        "tonalRamp": [
+          "#311b1b",
+          "#611e1f",
+          "#882a2b",
+          "#bb3a3b",
+          "#cf6364",
+          "#dd9293",
+          "#ecc1c1",
+          "#f6efef"
+        ]
+      },
+      "isoc-red-field": {
+        "role": "primary",
+        "displayName": "ISoc Red Field",
+        "canonical": "#8e2b2d",
+        "tonalRamp": [
+          "#321b1b",
+          "#621e1f",
+          "#89292b",
+          "#bc393c",
+          "#d06265",
+          "#de9193",
+          "#ecc0c1",
+          "#f6eeef"
+        ]
+      },
+      "gold-leaf": {
+        "role": "secondary",
+        "displayName": "Gold Leaf",
+        "canonical": "#d4b27a",
+        "tonalRamp": [
+          "#31291b",
+          "#60481f",
+          "#87642c",
+          "#b98a3c",
+          "#cda665",
+          "#dcc193",
+          "#ebdbc1",
+          "#f6f3ef"
+        ]
+      },
+      "cream-ink": {
+        "role": "neutral",
+        "displayName": "Cream Ink",
+        "canonical": "#efe4d6",
+        "tonalRamp": [
+          "#2f271d",
+          "#5c4324",
+          "#805e32",
+          "#b08145",
+          "#c69e6c",
+          "#d7bb98",
+          "#e8d8c4",
+          "#f5f3ef"
+        ]
+      },
+      "cream-paper": {
+        "role": "neutral",
+        "displayName": "Cream Paper",
+        "canonical": "#f6ece0",
+        "tonalRamp": [
+          "#32271b",
+          "#63431d",
+          "#8a5e28",
+          "#be8137",
+          "#d19e61",
+          "#dfbb90",
+          "#edd8c0",
+          "#f6f3ee"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "canonical": "#c2b3a3",
+        "tonalRamp": [
+          "#2b2622",
+          "#4d4033",
+          "#6b5a47",
+          "#937b62",
+          "#ae9a84",
+          "#c6b8a9",
+          "#ded6ce",
+          "#f4f2f1"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#a39385",
+        "tonalRamp": [
+          "#292623",
+          "#493f37",
+          "#66584d",
+          "#8c7969",
+          "#a7988b",
+          "#c2b7ae",
+          "#dcd6d0",
+          "#f3f2f1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles, two lines with the second in red."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Join cards and event captions."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Live values; tabular figures."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Hero and section ledes."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button labels."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Sentence-case labels, captions, notes in Ink Soft."
+      }
+    },
+    "shadows": [
+      {
+        "name": "join-lift",
+        "value": "0 18px 40px -18px #000c",
+        "purpose": "Hero join control only."
+      },
+      {
+        "name": "active-node-halo",
+        "value": "0 0 0 5px #d4b27a26",
+        "purpose": "Gold diamond of the current prayer."
+      },
+      {
+        "name": "photo-caption",
+        "value": "text-shadow: 0 4px 24px #0009",
+        "purpose": "Captions over photographs, with a bottom scrim linear-gradient(180deg,#0000 52%,#120d0ecc)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.23,1,0.32,1)",
+        "purpose": "Entrances, reveals, presses, ticker."
+      },
+      {
+        "name": "ease-io",
+        "value": "cubic-bezier(0.77,0,0.175,1)",
+        "purpose": "Line drawing, frame wipes, compass reveals, rail fill."
+      },
+      {
+        "name": "reveal-rise",
+        "value": "hx-rise .8s ease-out, 90ms stagger per --d",
+        "purpose": "Generic section reveal: rise 14px out of a 4px blur."
+      },
+      {
+        "name": "headline-line-up",
+        "value": "translate 108% to 0, 1s ease-out, second line +90ms",
+        "purpose": "Headlines rise out of their own baseline."
+      },
+      {
+        "name": "star-construction",
+        "value": "stroke-dashoffset draw, 0.25s to 3.1s sequence",
+        "purpose": "Hero star constructs: point, compass, diameters, rings, petals, squares, gild, Arabic greeting; then 240s slow spin."
+      },
+      {
+        "name": "seam-draw",
+        "value": "scaleX 1.2s ease-io, arc dash 1.1s, star node rotate -90deg to 0",
+        "purpose": "Section seams draw outward from their star node."
+      },
+      {
+        "name": "compass-reveal",
+        "value": "clip-path circle(0% to 150% at click origin) .95s ease-io",
+        "purpose": "Event photo change, with a gold ring sweeping outward."
+      },
+      {
+        "name": "ticker",
+        "value": "in .55s / out .45s ease-out, 60% translateY, blur 3px",
+        "purpose": "Live numbers turn over character by character."
+      },
+      {
+        "name": "tiling-spread",
+        "value": "radial mask --hx-r 0% to 130%, 2.6s ease-out",
+        "purpose": "Join close pattern spreads to tile the field."
+      },
+      {
+        "name": "press",
+        "value": "scale .97 (.95 small controls), .16s ease-out",
+        "purpose": "Active press feedback."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "durations .01ms; fades only for photo change and ticker",
+        "purpose": "prefers-reduced-motion: no movement anywhere."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "tablet",
+        "value": "960px"
+      },
+      {
+        "name": "phone",
+        "value": "760px"
+      },
+      {
+        "name": "legacy-chrome",
+        "value": "720px"
+      }
+    ],
+    "cssVariables": ":root{--hx-ground:#1a1415;--hx-raised:#221a1b;--hx-line:#3a2e2f;--hx-red:#c4413f;--hx-red-btn:#b8393a;--hx-red-field:#8e2b2d;--hx-gold:#d4b27a;--hx-ink:#efe4d6;--hx-muted:#c2b3a3;--hx-soft:#a39385}",
+    "scope": "Home route only (.hx). Other routes use the legacy Bebas Neue / #0a0909 system; see Migration note in DESIGN.md."
+  },
+  "components": [
+    {
+      "name": "Cream Button",
+      "kind": "button",
+      "refersTo": "button-cream",
+      "description": "Primary action on raised or red grounds (donate, join close).",
+      "html": "<button class=\"ds-btn ds-btn-cream\">Donate to the iftar appeal <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:14px;min-height:50px;padding:0 22px;border:0;border-radius:0;font:600 15px/1 'Manrope',system-ui,sans-serif;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,transform .16s cubic-bezier(0.23,1,0.32,1)}.ds-btn svg{width:18px;height:18px;transition:translate .25s cubic-bezier(0.23,1,0.32,1)}.ds-btn:hover svg{translate:3px 0}.ds-btn:active{transform:scale(.97)}.ds-btn:focus-visible{outline:2px solid #d4b27a;outline-offset:3px}.ds-btn-cream{background:#f6ece0;color:#5e1c1e}.ds-btn-cream:hover,.ds-btn-cream:focus-visible{background:#fff}"
+    },
+    {
+      "name": "Line Button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action; hairline border that firms on hover.",
+      "html": "<div class=\"ds-ground\"><button class=\"ds-btn-line\">Join the mailing list</button></div>",
+      "css": ".ds-ground{background:#1a1415;padding:24px}.ds-btn-line{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border:1px solid #efe4d666;border-radius:0;background:none;color:#efe4d6;font:600 15px/1 'Manrope',system-ui,sans-serif;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,transform .16s cubic-bezier(0.23,1,0.32,1)}.ds-btn-line:hover,.ds-btn-line:focus-visible{border-color:#efe4d6;background:#ffffff0f}.ds-btn-line:focus-visible{outline:2px solid #d4b27a;outline-offset:3px}.ds-btn-line:active{transform:scale(.97)}"
+    },
+    {
+      "name": "Join Control",
+      "kind": "custom",
+      "refersTo": "join-segment",
+      "description": "Hero primary action: label cell plus Brothers / Sisters segments.",
+      "html": "<div class=\"ds-ground\"><div class=\"ds-join\" role=\"group\"><span class=\"ds-join-label\">Get the group chat</span><a class=\"ds-join-opt\" href=\"#\">Brothers</a><a class=\"ds-join-opt\" href=\"#\">Sisters</a></div></div>",
+      "css": ".ds-ground{background:#1a1415;padding:32px}.ds-join{display:inline-flex;align-items:stretch;background:#221a1b;border:1px solid #4a3b3c;box-shadow:0 18px 40px -18px #000c;font-family:'Manrope',system-ui,sans-serif}.ds-join-label{display:flex;align-items:center;padding:0 20px;font-size:14px;font-weight:500;color:#a39385;border-right:1px solid #4a3b3c}.ds-join-opt{display:flex;align-items:center;min-height:56px;padding:0 26px;background:#33221f;color:#fff;font-weight:600;font-size:16px;text-decoration:none;transition:background-color .2s ease,transform .16s cubic-bezier(0.23,1,0.32,1)}.ds-join-opt+.ds-join-opt{border-left:1px solid #4a3b3c}.ds-join-opt:hover,.ds-join-opt:focus-visible{background:#b8393a}.ds-join-opt:focus-visible{outline:2px solid #d4b27a;outline-offset:-2px}.ds-join-opt:active{transform:scale(.97)}"
+    },
+    {
+      "name": "Live Strip",
+      "kind": "custom",
+      "refersTo": "live-value",
+      "description": "Hero foot: three live values; only the next prayer is gold.",
+      "html": "<div class=\"ds-live\"><div class=\"ds-live-item is-next\"><span>Next prayer</span><strong>Maghrib · 15:58</strong></div><div class=\"ds-live-item\"><span>Jumu'ah</span><strong>Every Friday</strong></div><div class=\"ds-live-item\"><span>Ramadan</span><strong>In 42 days</strong></div></div>",
+      "css": ".ds-live{display:grid;grid-template-columns:repeat(3,1fr);background:#1a1415;border-top:1px solid #3a2e2f;font-family:'Manrope',system-ui,sans-serif}.ds-live-item{display:flex;flex-direction:column;gap:6px;padding:24px}.ds-live-item+.ds-live-item{border-left:1px solid #3a2e2f}.ds-live-item span{font-size:13px;font-weight:500;color:#a39385}.ds-live-item strong{font:500 clamp(22px,2.2vw,30px)/1.1 'Reem Kufi','Manrope',sans-serif;color:#efe4d6;font-variant-numeric:tabular-nums}.ds-live-item.is-next strong{color:#d4b27a}.ds-live-item:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}"
+    },
+    {
+      "name": "Prayer Row",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Prayer list row with diamond node; active row in gold.",
+      "html": "<ul class=\"ds-pl\"><li class=\"ds-pr passed\"><span class=\"ds-node\"></span><span class=\"ds-nm\">Asr</span><span class=\"ds-ar\" lang=\"ar\">العصر</span><span class=\"ds-t\">13:41</span></li><li class=\"ds-pr active\"><span class=\"ds-node\"></span><span class=\"ds-nm\">Maghrib</span><span class=\"ds-ar\" lang=\"ar\">المغرب</span><span class=\"ds-t\">15:58</span></li><li class=\"ds-pr\"><span class=\"ds-node\"></span><span class=\"ds-nm\">Isha</span><span class=\"ds-ar\" lang=\"ar\">العشاء</span><span class=\"ds-t\">17:40</span></li></ul>",
+      "css": ".ds-pl{list-style:none;margin:0;padding:0;background:#1a1415;border-block:1px solid #3a2e2f;font-family:'Manrope',system-ui,sans-serif}.ds-pr{display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;align-items:center;gap:0 16px;min-height:72px;padding-right:24px;border-bottom:1px solid #2c2223;transition:background-color .2s ease}.ds-pr:last-child{border-bottom:0}.ds-pr:hover{background:#241c1d}.ds-node{justify-self:center;width:9px;height:9px;rotate:45deg;background:#1a1415;border:1px solid #6b5650}.ds-nm{font-size:16px;font-weight:500;color:#efe4d6}.ds-ar{font:500 18px/1 'Reem Kufi',sans-serif;color:#d4b27a;opacity:.8}.ds-t{font:500 34px/1 'Reem Kufi',sans-serif;color:#efe4d6;font-variant-numeric:tabular-nums}.ds-pr.passed .ds-node{background:#c4413f;border-color:#c4413f}.ds-pr.passed :is(.ds-nm,.ds-ar,.ds-t){color:#a39385;opacity:1}.ds-pr.active{background:#2a2021}.ds-pr.active .ds-node{width:13px;height:13px;background:#d4b27a;border-color:#d4b27a;box-shadow:0 0 0 5px #d4b27a26}.ds-pr.active .ds-t{color:#d4b27a}"
+    },
+    {
+      "name": "Event Window Frame",
+      "kind": "card",
+      "refersTo": "photo-tag",
+      "description": "Fixed photo window with eight-point corner nodes, origin tag and gold progress.",
+      "html": "<div class=\"ds-ground\"><div class=\"ds-ew\"><span class=\"ds-c tl\"></span><span class=\"ds-c tr\"></span><span class=\"ds-c bl\"></span><span class=\"ds-c br\"></span><div class=\"ds-view\"><div class=\"ds-cap\"><span class=\"ds-tag\">Charity Week dinner</span><strong>Charity Week</strong></div><span class=\"ds-prog\"></span></div></div></div>",
+      "css": ".ds-ground{background:#1a1415;padding:32px}.ds-ew{position:relative;padding:10px;border:1px solid #3a2e2f}.ds-c{position:absolute;z-index:2;width:14px;height:14px}.ds-c:before,.ds-c:after{content:'';position:absolute;inset:0;background:#1a1415;border:1px solid #c4413f}.ds-c:after{rotate:45deg}.ds-c.tl{left:-7px;top:-7px}.ds-c.tr{right:-7px;top:-7px}.ds-c.bl{left:-7px;bottom:-7px}.ds-c.br{right:-7px;bottom:-7px}.ds-view{position:relative;aspect-ratio:16/10;background:linear-gradient(180deg,#2a2021 52%,#120d0e);overflow:hidden}.ds-cap{position:absolute;left:24px;right:24px;bottom:20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}.ds-tag{padding:5px 9px;background:#efe4d6;color:#2a1d1c;font:600 13px/1.3 'Manrope',sans-serif}.ds-cap strong{font:600 clamp(28px,3.2vw,44px)/1 'Reem Kufi',sans-serif;color:#fff;text-shadow:0 4px 24px #0009}.ds-prog{position:absolute;left:0;bottom:0;height:2px;width:40%;background:#d4b27a}"
+    },
+    {
+      "name": "Icon Control",
+      "kind": "button",
+      "refersTo": "icon-control",
+      "description": "44px square previous/next control in the event window.",
+      "html": "<div class=\"ds-ground\"><button class=\"ds-ic\" aria-label=\"Next\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"><path d=\"m9 18 6-6-6-6\"/></svg></button></div>",
+      "css": ".ds-ground{background:#1a1415;padding:24px}.ds-ic{width:44px;height:44px;display:grid;place-items:center;border:1px solid #3a2e2f;border-radius:0;background:#221a1b;color:#efe4d6;cursor:pointer;transition:border-color .2s ease,transform .16s cubic-bezier(0.23,1,0.32,1)}.ds-ic svg{width:18px}.ds-ic:hover{border-color:#6b5650}.ds-ic:focus-visible{outline:2px solid #d4b27a;outline-offset:2px}.ds-ic:active{transform:scale(.95)}"
+    },
+    {
+      "name": "Partner Tile",
+      "kind": "card",
+      "refersTo": "partner-tile",
+      "description": "Cream logo tile on a hairline grid.",
+      "html": "<ul class=\"ds-pt\"><li class=\"ds-tile\"><b>FOSIS</b></li><li class=\"ds-tile\"><b>One Ummah</b></li><li class=\"ds-tile\"><b>Roots Academy</b></li></ul>",
+      "css": ".ds-pt{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#1a1415}.ds-tile{height:120px;display:grid;place-items:center;background:#efe4d6;outline:1px solid #3a2e2f}.ds-tile b{font:500 26px/1 'Reem Kufi',sans-serif;color:#1a1415;transition:scale .5s cubic-bezier(0.23,1,0.32,1)}.ds-tile:hover b{scale:1.06}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "",
+      "description": "Home chrome nav with gold wipe underline for hover and current page.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Home</a><a href=\"#\">Prayer</a><a href=\"#\">Perks</a><a href=\"#\">About Us</a><a href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav{display:flex;gap:28px;padding:28px;background:#1a1415f5;border-bottom:1px solid #2c2223;font:500 15px 'Manrope',sans-serif;color:#b3a395}.ds-nav a{position:relative;color:inherit;text-decoration:none}.ds-nav a[aria-current=page]{color:#efe4d6}.ds-nav a:after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;background:#d4b27a;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(0.23,1,0.32,1)}.ds-nav a:hover:after,.ds-nav a[aria-current=page]:after{transform:scaleX(1)}.ds-nav a:focus-visible{outline:2px solid #d4b27a;outline-offset:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Drawn by Compass",
+    "overview": "The site draws itself the way an Islamic geometric tile is drawn: one point, then a circle, then the radii, the petals, two squares, and finally a gilded eight-point star. That sequence is the metaphor for the society itself, individuals becoming a pattern. Every surface is a sheet of construction drawing on warm charcoal: thin soft-red compass lines, hairline rules, square corners, and gold that appears only where the drawing is complete or where something is live right now.\n\nThe world is warm and held, never loud. Black and red are softened (charcoal, not black; a brick-soft red, not a signal red) so the brand reads as a home rather than a gym or fight poster. Display type is Reem Kufi, a geometric Kufic with Latin and Arabic in one family, set in sentence case with tight tracking; Arabic greetings sit beside English at equal dignity. Text is Manrope.\n\nIt rejects the category default of mosque arches, crescents and lanterns, and it rejects condensed caps on black. Ornament is limited to what a compass and straightedge can make.",
+    "keyCharacteristics": [
+      "Warm charcoal ground with one raised and one sunk tone; depth comes from tone and hairlines, not shadow.",
+      "Construction lines in soft red at low opacity; gold leaf reserved for the completed star and the single live/active value.",
+      "Reem Kufi in sentence case for display and numerals; Manrope for everything read.",
+      "Square corners everywhere; hairline (1px) rules and frames.",
+      "Compass circles and eight-point (rotated-square) star nodes as the only ornament.",
+      "Motion that constructs: lines draw, circles open, numbers turn over; all of it collapses to stillness under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The Gold Is Earned Rule",
+        "body": "Gold leaf marks only something finished (the completed star, completed nights) or the one thing live now (next prayer, the current photo, the current page). If two unrelated gold things compete in one viewport, one of them is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Soft Contrast Rule",
+        "body": "Never pure black grounds or pure signal red. Ground is #1a1415, reading red is #e46f62; white (#fff) appears only on the red join segments and over photographs.",
+        "section": "colors"
+      },
+      {
+        "name": "The Red Draws, Gold Fills Rule",
+        "body": "Red is line work (strokes, rails, arcs, frames); gold is the fill and the finish. Red fills only on interaction (hovered join segment, active switch choice) and on the join field.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "All display and label text is sentence case with no added tracking. No uppercase, no letter-spaced small caps.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Scripts, One Family Rule",
+        "body": "Arabic is set in Reem Kufi with `lang=\"ar\"`, at display or title size, beside its English, never as decoration-only texture.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Not Plastic Rule",
+        "body": "No card shadows, no glows, no blur panels. A surface is lifted by a tone step and a hairline, never by a drop shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Compass and Straightedge Rule",
+        "body": "If an ornament cannot be drawn with a compass and a straightedge (circle, line, square, eight-point star), it does not belong.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** set every home surface on Charcoal Ground (#1a1415) with Cream Ink (#efe4d6) text and Ink Muted (#c2b3a3) for ledes.",
+      "**Do** draw ornament as construction: Construction Red (#c4413f) strokes at 1px and low opacity, circles, radii, squares and eight-point star nodes.",
+      "**Do** keep gold leaf (#d4b27a) for the completed star, completed nights and the single live or current value.",
+      "**Do** set display, numerals and Arabic in Reem Kufi, sentence case, with tabular figures for every live number.",
+      "**Do** keep corners square and frames at 1px hairlines (#3a2e2f).",
+      "**Do** let things construct themselves in motion (line draw via stroke-dashoffset, compass `clip-path: circle()` reveals, ticker turnovers) with `cubic-bezier(0.23,1,0.32,1)` for entrances and `cubic-bezier(0.77,0,0.175,1)` for drawing, and give every one a `prefers-reduced-motion` fallback that removes movement.",
+      "**Do** tag every photograph with its origin on a cream tag."
+    ],
+    "donts": [
+      "**Don't** use mosque arches, crescents or lanterns as ornament.",
+      "**Don't** set condensed uppercase display type on black; nothing in this world should read as a gym or fight poster.",
+      "**Don't** use pure black (#000) grounds or saturated signal red as a large fill outside the join field (#8e2b2d).",
+      "**Don't** add uppercase tracked labels, eyebrows or kickers above headlines.",
+      "**Don't** use rounded corners, drop-shadowed cards, glows or glass panels.",
+      "**Don't** spend gold on decoration, hover flourishes or more than one competing live item per view.",
+      "**Don't** invent numbers (members, money raised) or testimonials to fill a live slot."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "362b8a4885e28c7ea8448452dd387b31b54068166f5a2b2aa8f6f965b060b42b"
+  }
+}
